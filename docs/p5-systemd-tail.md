@@ -393,25 +393,43 @@ Server = https://pkgs.omarchy.org/stable/$arch
 ### 配置与主屏
 
 - `~/.config/hypr/` 换成 Omarchy 的骨架（`/usr/share/omarchy/config/hypr/*.lua`），`monitors.lua` 设 DSI-1 scale 2、`Virtual-1` 关闭，`looknfeel.lua` 末尾 `dofile("/usr/share/omamobile/shell/hypr/phone.lua")` 加载手机规则（窗口规则、状态栏、触摸手势）。旧的独立配置留成 `hyprland.apollo.lua`。
-- `~/.config/omamobile/home.json` 是主屏布局：4 列 × 6 行，首页 clock 小组件 + 16 个应用图标，后面是溢出页与 media/battery 页。
+- `~/.config/omamobile/home.json` 是主屏布局：4 列 × 6 行，首页 clock 小组件 + 15 个应用图标，第二页是 media 与 battery 小组件。
 - `omamobile-setup-user --adopt` 补齐 shell 的 profile、插件链接和一次性步骤；`omarchy-theme-set tokyo-night` 设主题（需要 `OMARCHY_PATH`，否则报 “theme does not exist”）。
+
+### 主屏上的应用
+
+shell 自带的只有八个（电话、短信、联系人、相机、地图、图库、设置、更新），其余靠仓库装：
+
+| 位置 | 应用 | 来源 |
+| --- | --- | --- |
+| 第二行 | 电话、短信、联系人、相机 | `omaphone`、`omamessages`、`omacam` |
+| 第三行 | 浏览器（Chromium）、地图、图库、音乐（Amberol） | `chromium`、`gnome-maps`、`loupe`、`amberol` |
+| 第四行 | 计算器、时钟、日历、记事 | `gnome-calculator`、`gnome-clocks`、`gnome-calendar`、`gnome-text-editor` |
+| 第五行 | 设置、更新、AI 助手 | `omamobile-settings`、`omamobile-update`、`omamobile-agent` |
+
+两个坑：
+
+1. **图标是空白方块**：Omarchy 主题把图标主题设成 `Yaru-*`，而 `yaru-icon-theme` 不在依赖里，于是所有用主题名的图标（更新、AI 助手、终端等）都画不出来；装 `yaru-icon-theme`（43 MiB）后全部出现。
+2. **浏览器要配一次**：`omamobile-browser-setup` 按面板几何给 Chromium 写移动端参数，登录时由 shell 自动跑；手动跑要给 `XDG_RUNTIME_DIR` 与 `HYPRLAND_INSTANCE_SIGNATURE`。
+
+这套 `home.json` 里已经没有任何开发工具：`qv4l2`、`qvidcap`、`uuctl`、`xgps`、`xgpspeed`、`cmake-gui`、`vim`、`foot` 都只在应用抽屉里，不进主屏。
 
 ### 实测
 
 | 观察 | 结果 |
 | --- | --- |
-| 主屏 | 图标网格 + 顶部时钟，触摸点图标即启动 |
-| 应用全屏 | 点 Foot 得到全屏 540×1112 逻辑分辨率终端，顶部状态栏、底部手势条都在 |
-| 返回 | 关闭窗口后回到应用抽屉，再从抽屉可再开应用 |
-| 会话 | `systemctl is-system-running` running，失败单元 0；`/run/user/1001` 由 `user@1001.service` 持有 |
+| 主屏 | 时钟 + 15 个图标，两页；触摸点图标即启动 |
+| 浏览器 | 点 Chromium 打开手机宽度的新标签页，状态栏与手势条都在 |
+| 计算器 | 点开即全屏，按键在 540 宽下可用 |
+| 会话 | `systemctl is-system-running` running，失败单元 0；`/run/user/1001` 由 `user@1001.service` 持有，电量随 `upower` 显示 |
 
-截图在本地 `artifacts/p5-evidence/desktop-hypr/omarchy-phone-2.png`（主屏）、`omarchy-phone-app2.png`（应用全屏）、`omarchy-phone-3.png`（抽屉），`artifacts/` 不入库。
+截图在本地 `artifacts/p5-evidence/desktop-hypr/`：`omarchy-phone-home-final.png`（主屏）、`omarchy-phone-app-chromium.png`、`omarchy-phone-app-calculator.png`，`artifacts/` 不入库。
 
 ### 已知缺口
 
-- 图标里混着 `qv4l2`、`qvidcap`、`uuctl`、`xgps`、`cmake-gui` 这类随包带进来的开发工具，主屏可读性一般；换图标只需改 `home.json`。
 - 首次登录会弹 “Setup Wi-Fi / Git” 之类的引导提示，本机没有无线也没有 git 身份，可以直接关掉。
 - `omatel-agent.service` 无法启用，原因与 `uwsm-app` 相同（`app.slice` 不存在）；它只影响 AI 助手入口，登录时会再试一次。
+- Chromium 走 llvmpipe，首页渲染约十几秒；能正常浏览，但不要指望流畅滚动视频。
 
 ### 固化
 

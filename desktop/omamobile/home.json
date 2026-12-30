@@ -5,7 +5,7 @@
     "rows": 6
   },
   "home": 0,
-  "nextId": 21,
+  "nextId": 19,
   "pages": [
     {
       "items": [
@@ -25,7 +25,7 @@
         {
           "id": "a2",
           "kind": "app",
-          "app": "omamobile-agent",
+          "app": "org.omamobile.Phone",
           "x": 0,
           "y": 2,
           "w": 1,
@@ -34,7 +34,7 @@
         {
           "id": "a3",
           "kind": "app",
-          "app": "omacam",
+          "app": "org.omamobile.Messages",
           "x": 1,
           "y": 2,
           "w": 1,
@@ -43,7 +43,7 @@
         {
           "id": "a4",
           "kind": "app",
-          "app": "cmake-gui",
+          "app": "org.omamobile.Contacts",
           "x": 2,
           "y": 2,
           "w": 1,
@@ -52,7 +52,7 @@
         {
           "id": "a5",
           "kind": "app",
-          "app": "org.omamobile.Contacts",
+          "app": "omacam",
           "x": 3,
           "y": 2,
           "w": 1,
@@ -61,7 +61,7 @@
         {
           "id": "a6",
           "kind": "app",
-          "app": "org.gnome.Loupe",
+          "app": "chromium",
           "x": 0,
           "y": 3,
           "w": 1,
@@ -79,7 +79,7 @@
         {
           "id": "a8",
           "kind": "app",
-          "app": "org.omamobile.Messages",
+          "app": "org.gnome.Loupe",
           "x": 2,
           "y": 3,
           "w": 1,
@@ -88,7 +88,7 @@
         {
           "id": "a9",
           "kind": "app",
-          "app": "org.omamobile.Phone",
+          "app": "io.bassi.Amberol",
           "x": 3,
           "y": 3,
           "w": 1,
@@ -97,7 +97,7 @@
         {
           "id": "a10",
           "kind": "app",
-          "app": "qv4l2",
+          "app": "org.gnome.Calculator",
           "x": 0,
           "y": 4,
           "w": 1,
@@ -106,7 +106,7 @@
         {
           "id": "a11",
           "kind": "app",
-          "app": "qvidcap",
+          "app": "org.gnome.clocks",
           "x": 1,
           "y": 4,
           "w": 1,
@@ -115,7 +115,7 @@
         {
           "id": "a12",
           "kind": "app",
-          "app": "org.omamobile.Settings",
+          "app": "org.gnome.Calendar",
           "x": 2,
           "y": 4,
           "w": 1,
@@ -124,7 +124,7 @@
         {
           "id": "a13",
           "kind": "app",
-          "app": "foot",
+          "app": "org.gnome.TextEditor",
           "x": 3,
           "y": 4,
           "w": 1,
@@ -133,7 +133,7 @@
         {
           "id": "a14",
           "kind": "app",
-          "app": "omamobile-update",
+          "app": "org.omamobile.Settings",
           "x": 0,
           "y": 5,
           "w": 1,
@@ -142,7 +142,7 @@
         {
           "id": "a15",
           "kind": "app",
-          "app": "uuctl",
+          "app": "omamobile-update",
           "x": 1,
           "y": 5,
           "w": 1,
@@ -151,40 +151,18 @@
         {
           "id": "a16",
           "kind": "app",
-          "app": "vim",
+          "app": "omamobile-agent",
           "x": 2,
           "y": 5,
           "w": 1,
           "h": 1
-        },
-        {
-          "id": "a17",
-          "kind": "app",
-          "app": "xgps",
-          "x": 3,
-          "y": 5,
-          "w": 1,
-          "h": 1
         }
       ]
     },
     {
       "items": [
         {
-          "id": "a18",
-          "kind": "app",
-          "app": "xgpsspeed",
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        }
-      ]
-    },
-    {
-      "items": [
-        {
-          "id": "w19",
+          "id": "w17",
           "kind": "widget",
           "type": "media",
           "x": 0,
@@ -194,7 +172,7 @@
           "config": {}
         },
         {
-          "id": "w20",
+          "id": "w18",
           "kind": "widget",
           "type": "battery",
           "x": 0,

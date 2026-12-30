@@ -24,6 +24,8 @@ Hyprland 只是合成器，界面来自 Omamobile 的 `omamobile-shell`：主屏
 | 启动桥 | `/usr/local/bin/uwsm-app` shim：会话不是 uwsm 拉起的，`app.slice` 不存在，原版会让每个应用都启动失败 |
 | 渲染 | 面板无 GPU 驱动，llvmpipe + `QT_QUICK_BACKEND=software` |
 | 配置 | Omarchy 骨架（`~/.config/hypr`）+ `monitors.lua`（DSI-1 scale 2）+ `phone.lua`（窗口规则、状态栏、触摸手势）；主屏布局是 `~/.config/omamobile/home.json` |
+| 应用 | 主屏 15 个：电话、短信、联系人、相机、Chromium、地图、图库、Amberol、计算器、时钟、日历、记事、设置、更新、AI 助手；开发工具（终端、vim、qv4l2 等）只留在应用抽屉里 |
+| 图标 | 主题把图标主题设成 `Yaru-*`，所以要装 `yaru-icon-theme`，否则更新、AI 助手这类图标是空白方块 |
 
 整套安装固化成 [scripts/install-omamobile-shell.sh](scripts/install-omamobile-shell.sh)，在设备上以 root 运行且幂等；[scripts/build-rootfs-image.sh](scripts/build-rootfs-image.sh) 会把同一批静态文件放进镜像。细节、坑与验证见 [P5 第十二轮](docs/p5-systemd-tail.md#第十二轮手机化界面omamobile-shell)。
 
