@@ -41,6 +41,9 @@ EXPECT = {
     'arch/arm64/kernel/relocate_kernel.S': '6f60ba56bc469f1267361087e8ac839508591647ddf176c35e7f8bd3d9f011ab',
 }
 
+EXTRA_EXPECT = {}  # variants may add further pristine files, {path: sha256}
+EXTRA_EDITS = {}   # variants may add further edits, {path: callable(base_text) -> text}
+
 MOUNT_H_CONSTANTS = r'''
 #ifndef APOLLO_MOUNT_API_CONSTANTS
 #define APOLLO_MOUNT_API_CONSTANTS
@@ -862,8 +865,10 @@ def patch_free_mnt_ns(text):
 
 
 def build():
+    expect = dict(EXPECT)
+    expect.update(EXTRA_EXPECT)
     originals = {}
-    for name, digest in EXPECT.items():
+    for name, digest in expect.items():
         f = SRC / name
         if not f.exists():
             raise ValueError('missing ' + name)
@@ -891,7 +896,7 @@ def build():
             (SRC / name).write_text(text)
         raise
 
-    base = {name: (SRC / name).read_text() for name in EXPECT}
+    base = {name: (SRC / name).read_text() for name in expect}
     base_shas = {name: sha(pp.ROOT / 'kernel' / name) for name in BASE_PATCHES}
 
     edits = {}
@@ -1064,8 +1069,11 @@ extern const struct file_operations fscontext_fops;
     # new file
     new_file = FSOPEN_C
 
+    for name, edit in EXTRA_EDITS.items():
+        edits[name] = edit(base[name])
+
     patch = ''
-    for name in EXPECT:
+    for name in expect:
         patch += ''.join(difflib.unified_diff(
             base[name].splitlines(True), edits[name].splitlines(True),
             'a/' + name, 'b/' + name))

@@ -108,6 +108,8 @@ def main():
     parser.add_argument('--p5-tail',action='store_true')
     parser.add_argument('--p5-mountapi',action='store_true')
     parser.add_argument('--initramfs-name',default='')
+    parser.add_argument('--kernel-name', default='',
+                        help='artifacts/<name> holding a diagnostic Image-UNTESTED')
     parser.add_argument('--output-name', default='persistent-boot')
     parser.add_argument('--extra-cmdline', default='',
                         help='validation-only suffix; the flashed images use none')
@@ -123,6 +125,10 @@ def main():
     if args.p5_spawn: args.p5_access=True
     if args.p5_access: args.p5_statx=True
     kernel_dir=ROOT/'artifacts'/('kernel-p5-mountapi' if args.p5_mountapi else 'kernel-p5-spawn' if args.p5_spawn else 'kernel-p5-access' if args.p5_access else 'kernel-p5-statx' if args.p5_statx else 'kernel-persistent')
+    if args.kernel_name:
+        if any(ch not in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for ch in args.kernel_name):
+            raise ValueError('Invalid kernel folder name')
+        kernel_dir=ROOT/'artifacts'/args.kernel_name
     kernel = (kernel_dir/'Image-UNTESTED').read_bytes()
     build = json.loads((kernel_dir/'kernel-build.json').read_text())
     audit = json.loads((kernel_dir/'config-audit.json').read_text())
