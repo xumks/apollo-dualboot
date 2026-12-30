@@ -73,12 +73,21 @@ def main():
     source = ROOT/'initramfs/persistent.c'
     out = ROOT/'artifacts'/name
     out.mkdir(parents=True, exist_ok=True)
+    if 'APOLLO_P5_ACCESS' in args.define:
+        script=(ROOT/'scripts/build-rootfs-image.sh').read_text().split('cat > "$STAGING/usr/local/lib/apollo/usb-gadget" <<',1)[1].split('\n',1)[1].split('\nSH\n',1)[0]+'\n'
+        if 'APOLLO_P5_LINK' in args.define and 'fe80::a11:0:0:2' not in script:
+            prefix='    ip link set apncm0 up'
+            if script.count(prefix)!=1: raise ValueError('Missing link step')
+            script=script.replace('    ip addr add 172.16.42.1/24', "    ip -6 addr add fe80::a11:0:0:2/64 dev apncm0 || say 'link-local failed'\n    ip addr add 172.16.42.1/24")
+        if not script.startswith('#!') or len(script)>8192: raise ValueError('Invalid gadget script')
+        (out/'p5_gadget.h').write_text('static const char gadget_script[]='+json.dumps(script)+';\n')
     version = subprocess.run([str(args.clang), '--version'], capture_output=True, text=True, check=True).stdout
     flags = ['--target=aarch64-linux-android28', '-static', '-O2', '-Wall', '-Wextra', '-Werror',
              '-fstack-protector-strong', '-D_FORTIFY_SOURCE=2', '-Wl,--build-id=none',
              '-Wl,-z,noexecstack', '-Wl,-z,max-page-size=4096',
              '-ffile-prefix-map=' + str(ROOT) + '=/src']
     flags.extend('-D' + item for item in args.define)
+    if 'APOLLO_P5_ACCESS' in args.define: flags.extend(['-I',str(out)])
     manifest = dict(schema=1, compiler=version, compiler_sha256=digest(args.clang.read_bytes()),
                     target='aarch64-linux-android28', flags=flags,
                     rescue_seconds=args.rescue_seconds,
@@ -87,6 +96,7 @@ def main():
                     provisioned=provision['provisioned'],
                     kernel_config_sha256=digest(config_text.encode()),
                     variants={}, runtime_ready=False)
+    if 'APOLLO_P5_ACCESS' in args.define: manifest['gadget_sha256']=digest(script.encode())
     for mode, purpose in VARIANTS:
         folder = out/mode
         folder.mkdir(exist_ok=True)

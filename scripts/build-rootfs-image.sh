@@ -12,6 +12,7 @@ TARBALL='' OUTPUT='' UUID='' PARTUUID=''
 LABEL='omarchy-root' HOSTNAME_VALUE='apollo' BLOCKS='29695995' INODES='1048576'
 PARTITION_LBA='32505856'
 STAGING='/var/tmp/apollo-rootfs-staging' REPORT='' PROBE='' AUTHKEY='' STATUS_MAP='' DIAGNOSTIC=0
+MENU_BINARY='' ANDROID_BOOT=''
 
 fail() { printf 'build-rootfs-image: %s\n' "$1" >&2; exit 2; }
 
@@ -30,6 +31,8 @@ while [ $# -gt 0 ]; do
         --probe-reboot) PROBE="$2"; shift 2 ;;
         --authorized-key) AUTHKEY="$2"; shift 2 ;;
         --status-map) STATUS_MAP="$2"; shift 2 ;;
+        --menu-binary) MENU_BINARY="$2"; shift 2 ;;
+        --android-boot) ANDROID_BOOT="$2"; shift 2 ;;
         --diagnostic-init) DIAGNOSTIC=1; shift ;;
         *) fail "unknown argument: $1" ;;
     esac
@@ -135,38 +138,53 @@ else
     mount -t configfs configfs /sys/kernel/config || step 'mount configfs'
     say 'configfs mounted here'
 fi
-if [ -d "$G" ]; then
-    printf '%s' '' > "$G/UDC" 2>/dev/null || true
-    rm -f "$G/configs/c.1/ncm.usb0"
-    rmdir "$G/configs/c.1/strings/0x409" "$G/configs/c.1" "$G/functions/ncm.usb0" \
-          "$G/strings/0x409" "$G" 2>/dev/null || true
-    say 'stale gadget removed'
-fi
-mkdir "$G" || step 'mkdir gadget'
-printf '%s' '0x0525' > "$G/idVendor" || step idVendor
-printf '%s' '0xa4a1' > "$G/idProduct" || step idProduct
-printf '%s' '0x0200' > "$G/bcdUSB" || step bcdUSB
-printf '%s' '0x0002' > "$G/bcdDevice" || step bcdDevice
-printf '%s' '0x02' > "$G/bDeviceClass" || step bDeviceClass
-printf '%s' '0x00' > "$G/bDeviceSubClass" || step bDeviceSubClass
-printf '%s' '0x00' > "$G/bDeviceProtocol" || step bDeviceProtocol
-# Configfs creates the parent groups when their owning object is created.
-mkdir "$G/strings/0x409" || step 'mkdir strings'
-printf '%s' 'apollo-dualboot' > "$G/strings/0x409/serialnumber" || step serialnumber
-printf '%s' 'Apollo DualBoot' > "$G/strings/0x409/manufacturer" || step manufacturer
-printf '%s' 'Apollo NCM console' > "$G/strings/0x409/product" || step product
-mkdir "$G/configs/c.1" "$G/configs/c.1/strings/0x409" || \
-    step 'mkdir config'
-printf '%s' '100' > "$G/configs/c.1/MaxPower" || step MaxPower
-printf '%s' 'NCM only' > "$G/configs/c.1/strings/0x409/configuration" || step configuration
-mkdir "$G/functions/ncm.usb0" || step 'mkdir function'
-printf '%s' '02:41:50:4f:4c:02' > "$G/functions/ncm.usb0/dev_addr" || step dev_addr
-printf '%s' '02:41:50:4f:4c:01' > "$G/functions/ncm.usb0/host_addr" || step host_addr
-printf '%s' 'apncm%d' > "$G/functions/ncm.usb0/ifname" || step ifname
-ln -s "$G/functions/ncm.usb0" "$G/configs/c.1/ncm.usb0" || step 'link function'
-say 'attributes written'
-printf '%s' "$UDC" > "$G/UDC" || step 'bind UDC'
-say "bound=$UDC state=$(cat "/sys/class/udc/$UDC/state" 2>/dev/null)"
+# The configfs gadget tree is not always complete on the first attempt: this
+# kernel can leave the gadget item in place without its default 'strings' group,
+# after which mkdir under it fails with ENOENT. A single attempt therefore used
+# to leave the machine without its only out-of-band channel for the whole boot.
+# Every step is retried from a clean tree and records its own errno.
+bind_once() {
+    if [ -d "$G" ]; then
+        printf '%s' '' > "$G/UDC" 2>/dev/null || true
+        rm -f "$G/configs/c.1/ncm.usb0"
+        rmdir "$G/configs/c.1/strings/0x409" "$G/configs/c.1" "$G/functions/ncm.usb0" \
+              "$G/strings/0x409" "$G" 2>/dev/null || true
+    fi
+    mkdir "$G" || { say "mkdir gadget errno=$?"; return 1; }
+    printf '%s' '0x0525' > "$G/idVendor" || { say "idVendor errno=$?"; return 1; }
+    printf '%s' '0xa4a1' > "$G/idProduct" || { say "idProduct errno=$?"; return 1; }
+    printf '%s' '0x0200' > "$G/bcdUSB" || { say "bcdUSB errno=$?"; return 1; }
+    printf '%s' '0x0002' > "$G/bcdDevice" || { say "bcdDevice errno=$?"; return 1; }
+    printf '%s' '0x02' > "$G/bDeviceClass" || { say "bDeviceClass errno=$?"; return 1; }
+    printf '%s' '0x00' > "$G/bDeviceSubClass" || { say "bDeviceSubClass errno=$?"; return 1; }
+    printf '%s' '0x00' > "$G/bDeviceProtocol" || { say "bDeviceProtocol errno=$?"; return 1; }
+    mkdir -p "$G/strings/0x409" || { say "mkdir strings errno=$?"; return 1; }
+    printf '%s' 'apollo-dualboot' > "$G/strings/0x409/serialnumber" || { say "serialnumber errno=$?"; return 1; }
+    printf '%s' 'Apollo DualBoot' > "$G/strings/0x409/manufacturer" || { say "manufacturer errno=$?"; return 1; }
+    printf '%s' 'Apollo NCM console' > "$G/strings/0x409/product" || { say "product errno=$?"; return 1; }
+    mkdir -p "$G/configs/c.1/strings/0x409" || { say "mkdir config errno=$?"; return 1; }
+    printf '%s' '100' > "$G/configs/c.1/MaxPower" || { say "MaxPower errno=$?"; return 1; }
+    printf '%s' 'NCM only' > "$G/configs/c.1/strings/0x409/configuration" || { say "configuration errno=$?"; return 1; }
+    mkdir "$G/functions/ncm.usb0" || { say "mkdir function errno=$?"; return 1; }
+    printf '%s' '02:41:50:4f:4c:02' > "$G/functions/ncm.usb0/dev_addr" || { say "dev_addr errno=$?"; return 1; }
+    printf '%s' '02:41:50:4f:4c:01' > "$G/functions/ncm.usb0/host_addr" || { say "host_addr errno=$?"; return 1; }
+    printf '%s' 'apncm%d' > "$G/functions/ncm.usb0/ifname" || { say "ifname errno=$?"; return 1; }
+    ln -s "$G/functions/ncm.usb0" "$G/configs/c.1/ncm.usb0" || { say "link function errno=$?"; return 1; }
+    say 'attributes written'
+    printf '%s' "$UDC" > "$G/UDC" || { say "bind UDC errno=$?"; return 1; }
+    return 0
+}
+attempt=1
+while [ "$attempt" -le 4 ]; do
+    if bind_once; then
+        say "bound=$UDC attempt=$attempt state=$(cat "/sys/class/udc/$UDC/state" 2>/dev/null)"
+        break
+    fi
+    say "bind attempt $attempt failed"
+    attempt=$((attempt + 1))
+    sleep 2
+done
+[ "$attempt" -le 4 ] || finish 1
 waited=0
 while [ ! -e /sys/class/net/apncm0 ] && [ "$waited" -lt 20 ]; do
     sleep 1
@@ -174,8 +192,10 @@ while [ ! -e /sys/class/net/apncm0 ] && [ "$waited" -lt 20 ]; do
 done
 if [ -e /sys/class/net/apncm0 ]; then
     ip link set apncm0 up || say 'link up failed'
+    ip -6 addr add fe80::a11:0:0:2/64 dev apncm0 || say 'link-local failed'
     ip addr add 172.16.42.1/24 dev apncm0 || say 'address add failed'
     say "addr4=$(ip -o -4 addr show apncm0 2>/dev/null | awk '{print $4}')"
+    say "addr6=$(ip -o -6 addr show apncm0 2>/dev/null | awk '{print $4}')"
 else
     say 'apncm0 never appeared'
 fi
@@ -330,6 +350,283 @@ UNIT
     printf '  sshd: root login with the supplied public key only (sysinit)\n'
 else
     printf '  sshd: skipped (no --authorized-key); only the block status probe works\n'
+fi
+
+# --- Desktop, boot menu and the fixes first applied by hand on the phone -------
+# Every item below was validated on the device before it was recorded here, so a
+# rebuilt root filesystem reaches the same state without manual steps.
+printf '== desktop and boot menu layer\n'
+mkdir -p "$STAGING/usr/local/lib/apollo" "$STAGING/etc/systemd/logind.conf.d" \
+         "$STAGING/etc/systemd/system/seatd.service.d" "$STAGING/etc/apollo" \
+         "$STAGING/home/apollo/.config/hypr" "$STAGING/home/apollo/.config/waybar" \
+         "$STAGING/home/apollo/.config/mako"
+
+# pacman 7 creates a Landlock sandbox that a 4.19 kernel cannot provide, so every
+# package operation fails until the sandbox and the download user are disabled.
+if [ -f "$STAGING/etc/pacman.conf" ]; then
+    grep -q '^DisableSandboxFilesystem' "$STAGING/etc/pacman.conf" || \
+        sed -i '/^\[options\]/a DisableSandboxFilesystem\nDisableSandboxSyscalls' "$STAGING/etc/pacman.conf"
+    sed -i 's/^DownloadUser/#DownloadUser/' "$STAGING/etc/pacman.conf"
+fi
+
+# OpenSSH 10.6 also generates an ML-DSA host key that its own session binary cannot
+# parse; only the three classic keys are generated and pinned.
+if [ -n "$AUTHKEY" ] && [ -f "$STAGING/etc/systemd/system/apollo-sshd.service" ]; then
+    cat > "$STAGING/usr/local/lib/apollo/sshd-keys" <<'SH'
+#!/bin/sh
+set -e
+for name in ed25519 ecdsa rsa; do
+    [ -f "/etc/ssh/ssh_host_${name}_key" ] || \
+        ssh-keygen -q -N '' -t "$name" -f "/etc/ssh/ssh_host_${name}_key"
+done
+rm -f /etc/ssh/ssh_host_mldsa44_ed25519_key /etc/ssh/ssh_host_mldsa44_ed25519_key.pub
+SH
+    chmod 755 "$STAGING/usr/local/lib/apollo/sshd-keys"
+    cat >> "$STAGING/etc/ssh/sshd_config.d/10-apollo.conf" <<'CONF'
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_rsa_key
+CONF
+    sed -i 's|^ExecStartPre=/usr/bin/ssh-keygen -A|ExecStartPre=/usr/local/lib/apollo/sshd-keys|' \
+        "$STAGING/etc/systemd/system/apollo-sshd.service"
+fi
+
+# seatd exits 226/NAMESPACE because 4.19 rejects hidepid=invisible.
+cat > "$STAGING/etc/systemd/system/seatd.service.d/apollo.conf" <<'CONF'
+[Service]
+ProtectProc=default
+ProtectSystem=full
+CONF
+
+# The power key belongs to the boot menu first and to the session afterwards.
+cat > "$STAGING/etc/systemd/logind.conf.d/apollo.conf" <<'CONF'
+[Login]
+HandlePowerKey=ignore
+HandlePowerKeyLongPress=ignore
+CONF
+
+# Releases the pipe the bootloader splash still owns; without it Aquamarine's
+# atomic commit is rejected with EINVAL.
+cat > "$STAGING/usr/local/lib/apollo/drm_disable_crtc.py" <<'PY'
+#!/usr/bin/env python3
+"""Deactivates the boot-splash CRTC on the panel (default CRTC 129)."""
+import ctypes
+import ctypes.util
+import os
+import sys
+
+lib = ctypes.CDLL(ctypes.util.find_library('drm') or 'libdrm.so.2')
+lib.drmSetMaster.argtypes = [ctypes.c_int]
+lib.drmDropMaster.argtypes = [ctypes.c_int]
+lib.drmModeSetCrtc.argtypes = [ctypes.c_int, ctypes.c_uint32, ctypes.c_uint32,
+                               ctypes.c_uint32, ctypes.c_uint32,
+                               ctypes.POINTER(ctypes.c_uint32), ctypes.c_int,
+                               ctypes.c_void_p]
+lib.drmModeSetCrtc.restype = ctypes.c_int
+
+
+def main():
+    crtc = int(sys.argv[1]) if len(sys.argv) > 1 else 129
+    fd = os.open('/dev/dri/card0', os.O_RDWR)
+    lib.drmSetMaster(fd)
+    rc = lib.drmModeSetCrtc(fd, crtc, 0, 0, 0, None, 0, None)
+    lib.drmDropMaster(fd)
+    os.close(fd)
+    return 0 if rc == 0 else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+PY
+chmod 755 "$STAGING/usr/local/lib/apollo/drm_disable_crtc.py"
+
+cat > "$STAGING/etc/systemd/system/apollo-hypr.service" <<'UNIT'
+[Unit]
+Description=Apollo Hyprland session on DSI-1 (software rendering)
+After=seatd.service apollo-sshd.service
+Wants=seatd.service
+Conflicts=getty@tty1.service
+
+[Service]
+Type=simple
+User=apollo
+Group=apollo
+Environment=XDG_RUNTIME_DIR=/run/user/1001
+Environment=HOME=/home/apollo
+Environment=XDG_SESSION_TYPE=wayland
+Environment=WLR_RENDERER_ALLOW_SOFTWARE=1
+Environment=LIBSEAT_BACKEND=seatd
+Environment=MESA_LOADER_DRIVER_OVERRIDE=kms_swrast
+Environment=AQ_NO_MODIFIERS=1
+Environment=LANG=C.UTF-8
+ExecStartPre=+install -d -m 0700 -o apollo -g apollo /run/user/1001
+ExecStartPre=-+/usr/bin/python3 /usr/local/lib/apollo/drm_disable_crtc.py 129
+ExecStart=/usr/bin/Hyprland
+Restart=on-failure
+RestartSec=3
+StartLimitBurst=5
+StartLimitIntervalSec=120
+
+[Install]
+WantedBy=graphical.target
+UNIT
+
+cat > "$STAGING/home/apollo/.config/hypr/hyprland.lua" <<'LUA'
+-- Apollo Omarchy session: DSI-1 panel, llvmpipe software rendering.
+hl.config({ autogenerated = false })
+
+hl.monitor({ output = "DSI-1", position = "0x0", scale = 2 })
+hl.monitor({ output = "Virtual-1", disabled = true })
+
+hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_SIZE", "24")
+
+hl.config({
+    general = {
+        gaps_in     = 4,
+        gaps_out    = 8,
+        border_size = 2,
+        col = {
+            active_border   = "rgba(65e5caee)",
+            inactive_border = "rgba(1b3249cc)",
+        },
+        layout = "dwindle",
+    },
+    decoration = {
+        rounding = 8,
+        shadow   = { enabled = false },
+        blur     = { enabled = false },
+    },
+    animations = { enabled = false },
+    misc = {
+        disable_hyprland_logo    = true,
+        disable_splash_rendering = true,
+        disable_watchdog_warning = true,
+        force_default_wallpaper  = 0,
+    },
+    debug = { vfr = true },
+    input = {
+        kb_layout = "us",
+        touchpad  = { natural_scroll = true },
+    },
+})
+
+local terminal = "foot"
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("mako")
+    hl.exec_cmd(terminal)
+end)
+
+local mainMod = "SUPER"
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind(mainMod .. " + M", hl.dsp.exit())
+hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+for i = 1, 5 do
+    local key = i % 10
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
+LUA
+
+cat > "$STAGING/home/apollo/.config/hypr/hyprpaper.conf" <<'CONF'
+preload = /usr/share/hypr/wall0.png
+wallpaper = DSI-1,/usr/share/hypr/wall0.png
+splash = false
+ipc = on
+CONF
+
+cat > "$STAGING/home/apollo/.config/waybar/config.jsonc" <<'CONF'
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 6,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["battery", "network", "cpu"],
+    "hyprland/workspaces": { "format": "{icon}", "on-click": "activate" },
+    "clock": { "format": "{:%H:%M}", "tooltip-format": "{:%Y-%m-%d %A}" },
+    "battery": { "format": "{capacity}%", "states": { "warning": 20, "critical": 10 } },
+    "network": { "format-wifi": "wifi", "format-ethernet": "eth", "format-disconnected": "off" },
+    "cpu": { "format": "cpu {usage}%" }
+}
+CONF
+
+cat > "$STAGING/home/apollo/.config/waybar/style.css" <<'CONF'
+* { font-family: monospace; font-size: 13px; border: none; border-radius: 0; min-height: 0; }
+window#waybar { background: rgba(9, 22, 37, 0.92); color: #dfe9f5; }
+#workspaces button { padding: 0 8px; color: #71869b; }
+#workspaces button.active { color: #65e5ca; }
+#clock, #battery, #network, #cpu { padding: 0 10px; color: #dfe9f5; }
+#battery.warning { color: #f2c14e; }
+#battery.critical { color: #ef6b6b; }
+CONF
+
+cat > "$STAGING/home/apollo/.config/mako/config" <<'CONF'
+font=monospace 10
+background-color=#0b1a2b
+text-color=#dfe9f5
+border-color=#65e5ca
+border-size=1
+border-radius=6
+default-timeout=4000
+CONF
+
+chown -R 1001:1001 "$STAGING/home/apollo/.config"
+
+# The selector runs before graphical.target and hands over to the untouched
+# LineageOS payload with kexec when the timeout expires.
+cat > "$STAGING/etc/systemd/system/apollo-menu.service" <<'UNIT'
+[Unit]
+Description=Apollo boot menu (Omarchy / LineageOS)
+ConditionKernelCommandLine=apollo.mode=root
+After=local-fs.target systemd-udevd.service
+Before=apollo-hypr.service graphical.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/apollo/menu.env
+ExecStart=/usr/local/bin/apollo-menu
+TimeoutStartSec=60
+
+[Install]
+WantedBy=graphical.target
+UNIT
+printf 'APOLLO_MENU_TIMEOUT=8000\n' > "$STAGING/etc/apollo/menu.env"
+mkdir -p "$STAGING/etc/systemd/system/graphical.target.wants" \
+         "$STAGING/etc/systemd/system/multi-user.target.wants"
+ln -sf /etc/systemd/system/apollo-menu.service \
+    "$STAGING/etc/systemd/system/graphical.target.wants/apollo-menu.service"
+ln -sf /etc/systemd/system/apollo-hypr.service \
+    "$STAGING/etc/systemd/system/graphical.target.wants/apollo-hypr.service"
+
+# The selector binary and the original LineageOS boot image are provisioning
+# inputs: the binary needs the device's libdrm, and the boot image comes from the
+# verified backup.  The Android-side return script lives in /data, so it is
+# pushed separately once Android first boots.
+if [ -n "$MENU_BINARY" ]; then
+    [ -x "$MENU_BINARY" ] || fail "missing --menu-binary: $MENU_BINARY"
+    install -m 755 -o 0 -g 0 "$MENU_BINARY" "$STAGING/usr/local/bin/apollo-menu"
+    printf '  menu: selector installed from %s\n' "$MENU_BINARY"
+else
+    printf '  menu: binary not supplied; run menu/build.sh on the device and install it\n'
+fi
+if [ -n "$ANDROID_BOOT" ]; then
+    [ -f "$ANDROID_BOOT" ] || fail "missing --android-boot: $ANDROID_BOOT"
+    mkdir -p "$STAGING/boot/android"
+    install -m 644 "$ANDROID_BOOT" "$STAGING/boot/android/boot.img"
+    printf '  menu: LineageOS boot image staged in /boot/android/boot.img\n'
 fi
 
 FILES=$(find "$STAGING" -xdev | wc -l)

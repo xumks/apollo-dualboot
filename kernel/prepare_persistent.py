@@ -50,7 +50,10 @@ ALLOWED_CHANGES = {'CONFIG_LOCALVERSION', 'CONFIG_LOCALVERSION_AUTO', 'CONFIG_CC
     'CONFIG_CGROUP_PIDS', 'CONFIG_CGROUP_DEVICE',
     'CONFIG_PID_NS', 'CONFIG_IPC_NS', 'CONFIG_SYSVIPC',
     'CONFIG_VT', 'CONFIG_VT_CONSOLE', 'CONFIG_FB', 'CONFIG_FRAMEBUFFER_CONSOLE',
-    'CONFIG_DRM_FBDEV_EMULATION'}
+    'CONFIG_DRM_FBDEV_EMULATION',
+    # The boot menu hands control back to the untouched LineageOS boot payload
+    # with kexec, so the permanent kernel needs kexec_load().
+    'CONFIG_KEXEC'}
 # Symbols Kconfig selects or derives on its own once the userspace prerequisites
 # and the fbcon console are switched on. They are not independent decisions and
 # disappear again only if DEVTMPFS/FHANDLE/VT/FB themselves are dropped.
@@ -64,11 +67,15 @@ DERIVED_CHANGES = {
     'CONFIG_FRAMEBUFFER_CONSOLE_DETECT_PRIMARY', 'CONFIG_HW_CONSOLE',
     'CONFIG_SYSVIPC_COMPAT', 'CONFIG_SYSVIPC_SYSCTL',
     'CONFIG_VT_CONSOLE_SLEEP', 'CONFIG_VT_HW_CONSOLE_BINDING',
+    # Selected by CONFIG_KEXEC.
+    'CONFIG_KEXEC_CORE', 'CONFIG_CRASH_CORE',
 }
 # Features the persistent kernel must keep disabled because no reviewed path exists.
 # DEVTMPFS used to be listed here for the RAM-only candidate; it is now required
 # (systemd cannot start without devtmpfs), so it is a REQUIRED_BUILTIN instead.
-FORBIDDEN_ENABLED = {'CONFIG_KEXEC'}
+# KEXEC was listed here until the boot-menu stage: the selector has to hand over
+# to the untouched LineageOS payload, and that is only possible with kexec.
+FORBIDDEN_ENABLED = set()
 
 
 def merge(base_text, fragment_text):

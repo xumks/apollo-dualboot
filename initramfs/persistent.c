@@ -488,7 +488,7 @@ static long stage_read(const char *path, size_t limit) {
 static void probe_record(int fd,unsigned slot,const char *str) {
     char row[128]={0};
     snprintf(row,sizeof row,"%s",str);
-    if(slot<128 && pwrite(fd,row,sizeof row,slot*128)==128) fsync(fd);
+    if(slot<128 && pwrite(fd,row,sizeof row,slot*128)==128 && (slot<43 || slot%16==0)) fsync(fd);
 }
 static void capture_kernel_log(int source,int sink) {
     char line[8192],row[256],comm[64],wchan[64],exe[96];
@@ -614,6 +614,20 @@ static void boot_root(void) {
     }
     stage("api-mounts-ok");
 #endif
+#ifdef APOLLO_P5_ACCESS
+    /* The initramfs carries the NCM service that was reviewed together with this
+     * kernel, and binds it over the copy inside the root filesystem. A stale
+     * installed script can therefore never take the only out-of-band channel down;
+     * the file on disk stays untouched. */
+    #include "p5_gadget.h"
+    int tmp=open("/p5-gadget",O_CREAT|O_EXCL|O_WRONLY|O_CLOEXEC,0700);
+    if(tmp<0 || write(tmp,gadget_script,sizeof gadget_script-1)!=sizeof gadget_script-1 ||
+       close(tmp) || mount("/p5-gadget",ROOT_POINT "/usr/local/lib/apollo/usb-gadget",NULL,MS_BIND,NULL))
+        rescue("cannot stage temporary NCM service");
+#ifdef APOLLO_STAGE_LOG
+    stage("gadget-bind-ok");
+#endif
+#endif
     if (chdir(ROOT_POINT)) rescue("cannot enter the target root");
     /* /proc, /sys and /dev are deliberately not carried across. Moving them with
      * MS_MOVE failed on this kernel (EINVAL for proc, ENOENT for sys and dev), and
@@ -624,6 +638,15 @@ static void boot_root(void) {
 #ifdef APOLLO_STAGE_LOG
     stage_prefix = "";
     stage("chroot-ok");
+#ifdef APOLLO_P5_ACCESS
+    int good=open("/usr/lib/systemd/systemd-executor",O_PATH|O_CLOEXEC);
+    int bad=open("/etc/os-release",O_PATH|O_CLOEXEC);
+    if(good<0 || bad<0 || syscall(439,good,"",X_OK,0x1000)!=0 ||
+       syscall(439,bad,"",X_OK,0x1000)!=-1 || errno!=EACCES){
+        stage("access-check-failed");rescue("faccessat2 self test");
+    }
+    close(good);close(bad);stage("access-allow-deny-ok");
+#endif
     stage("about-to-exec");
 #endif
 #ifndef APOLLO_STAGE_LOG
@@ -663,9 +686,14 @@ int main(void) {
         kmsg = open("/dev/kmsg", O_WRONLY | O_CLOEXEC | O_NOFOLLOW);
     note("persistent init; offline build; not device-validated");
     if (make_directory("/proc") || make_directory("/sys")) rescue("temporary proc or sys mount point failed");
-    if (mount("proc", "/proc", "proc", MS_RDONLY | MS_NODEV | MS_NOSUID | MS_NOEXEC, NULL) ||
-        mount("sysfs", "/sys", "sysfs", MS_RDONLY | MS_NODEV | MS_NOSUID | MS_NOEXEC, NULL))
-        rescue("read-only proc/sys unavailable");
+    /* Both must be writable. This tree has one sysfs superblock for the whole
+     * system: mounting it read-only here would keep /sys read-only after the
+     * hand-over, which makes udev skip itself (ConditionPathIsReadWrite=/sys)
+     * and breaks every service that writes a kernel tunable. The initramfs
+     * only reads /proc/cmdline and scans /sys/class/block. */
+    if (mount("proc", "/proc", "proc", MS_NODEV | MS_NOSUID | MS_NOEXEC, NULL) ||
+        mount("sysfs", "/sys", "sysfs", MS_NODEV | MS_NOSUID | MS_NOEXEC, NULL))
+        rescue("proc/sys unavailable");
     char command[1024], requested[16] = {0}, mode[16] = APOLLO_DEFAULT_MODE;
     if (read_text("/proc/cmdline", command, sizeof command)) rescue("kernel command line unreadable");
     if (token_value(command, "apollo.mode", requested, sizeof requested) < 0) rescue("invalid apollo.mode");

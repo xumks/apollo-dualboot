@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "P5 observability",
-  "status": "not-achieved-root-cause-located",
+  "status": "ssh-over-ncm-confirmed-systemd-degraded",
   "goal": "get any information out of the running Linux system: USB NCM network plus sshd, with fixed-block probes as the fallback",
   "channels_available_on_this_device": {
     "serial_console": false,
@@ -22,10 +22,23 @@
     "configured_by": "/usr/local/lib/apollo/usb-gadget (ip link/addr, no networkd dependency)"
   },
   "systemd_units": [
-    {"name": "apollo-usb-gadget.service", "target": "sysinit.target"},
-    {"name": "apollo-status-early.service", "target": "sysinit.target"},
-    {"name": "apollo-status.service", "target": "multi-user.target"},
-    {"name": "apollo-sshd.service", "target": "sysinit.target", "auth": "public key only"}
+    {
+      "name": "apollo-usb-gadget.service",
+      "target": "sysinit.target"
+    },
+    {
+      "name": "apollo-status-early.service",
+      "target": "sysinit.target"
+    },
+    {
+      "name": "apollo-status.service",
+      "target": "multi-user.target"
+    },
+    {
+      "name": "apollo-sshd.service",
+      "target": "sysinit.target",
+      "auth": "public key only"
+    }
   ],
   "default_target": {
     "shipped_by_arch_linux_arm_tarball": false,
@@ -35,16 +48,77 @@
   "probes": {
     "note": "16 KiB files preallocated at image build time; mke2fs -d turns an all-zero file into a hole, so a non-zero placeholder is written first and the block map is read back with debugfs",
     "files": [
-      {"path": "/apollo/gadget.bin", "ext4_blocks": [2247, 2248, 2249, 2250], "partition_lba": [32523832, 32523840, 32523848, 32523856], "writer": "usb-gadget script"},
-      {"path": "/apollo/status-early.bin", "ext4_blocks": [2255, 2256, 2257, 2258], "partition_lba": [32523896, 32523904, 32523912, 32523920], "writer": "sysinit snapshot and diagnostic stage log"},
-      {"path": "/apollo/status-boot.bin", "ext4_blocks": [2251, 2252, 2253, 2254], "partition_lba": [32523864, 32523872, 32523880, 32523888], "writer": "multi-user snapshot and diagnostic kmsg capture"}
+      {
+        "path": "/apollo/gadget.bin",
+        "ext4_blocks": [
+          2247,
+          2248,
+          2249,
+          2250
+        ],
+        "partition_lba": [
+          32523832,
+          32523840,
+          32523848,
+          32523856
+        ],
+        "writer": "usb-gadget script"
+      },
+      {
+        "path": "/apollo/status-early.bin",
+        "ext4_blocks": [
+          2255,
+          2256,
+          2257,
+          2258
+        ],
+        "partition_lba": [
+          32523896,
+          32523904,
+          32523912,
+          32523920
+        ],
+        "writer": "sysinit snapshot and diagnostic stage log"
+      },
+      {
+        "path": "/apollo/status-boot.bin",
+        "ext4_blocks": [
+          2251,
+          2252,
+          2253,
+          2254
+        ],
+        "partition_lba": [
+          32523864,
+          32523872,
+          32523880,
+          32523888
+        ],
+        "writer": "multi-user snapshot and diagnostic kmsg capture"
+      }
     ],
     "read_back": "binary safe only: adb pull or adb.exe with bash redirection inside WSL; PowerShell text redirection corrupts the block"
   },
   "kernel_rebuild": {
     "why": "final.config had CONFIG_DEVTMPFS and CONFIG_FHANDLE unset, which leaves systemd without a usable /dev and without socket activation",
-    "added_symbols": ["DEVTMPFS", "DEVTMPFS_MOUNT", "FHANDLE", "CGROUP_PIDS", "CGROUP_DEVICE", "PID_NS", "IPC_NS", "SYSVIPC", "VT", "VT_CONSOLE", "FB", "FRAMEBUFFER_CONSOLE", "DRM_FBDEV_EMULATION"],
-    "still_forbidden": ["KEXEC"],
+    "added_symbols": [
+      "DEVTMPFS",
+      "DEVTMPFS_MOUNT",
+      "FHANDLE",
+      "CGROUP_PIDS",
+      "CGROUP_DEVICE",
+      "PID_NS",
+      "IPC_NS",
+      "SYSVIPC",
+      "VT",
+      "VT_CONSOLE",
+      "FB",
+      "FRAMEBUFFER_CONSOLE",
+      "DRM_FBDEV_EMULATION"
+    ],
+    "still_forbidden": [
+      "KEXEC"
+    ],
     "image_bytes": 53495832,
     "image_sha256": "f22d8e279e8084e701c1396800fb8e696a3f8ff9f1b2d2c4c189da6435f6e0fe",
     "kernel_version": "4.19.325-cip136-st20-perf-omarchy",
@@ -55,7 +129,12 @@
     "bytes": 55828480,
     "root_sha256": "46d3029ba8bfe52e97f9f05505fc74af0f77c059b4dd906cde966ba5a861b567",
     "rescue_sha256": "26349a2f61c2d832a09856e75094bcdedb30d76c1272abe2c250ceabee7735de",
-    "cmdline_additions": ["console=tty0", "fbcon=nodefer", "firmware_class.path=/lib/firmware", "msm_drm.dsi_display0=qcom,mdss_dsi_j3s_37_02_0a_dsc_video:"]
+    "cmdline_additions": [
+      "console=tty0",
+      "fbcon=nodefer",
+      "firmware_class.path=/lib/firmware",
+      "msm_drm.dsi_display0=qcom,mdss_dsi_j3s_37_02_0a_dsc_video:"
+    ]
   },
   "root_image_installed": {
     "raw_sha256": "854d1c33ab1cfe7d242fef5c3e418a7bfddecf85813c4908cbdd7ec771aa7d7f",
@@ -63,11 +142,26 @@
     "notes": "observability layer present, no default.target, sshd enabled at sysinit"
   },
   "hardware_runs": [
-    {"image": "p5", "outcome": "probes empty, no NCM for 36 min"},
-    {"image": "p5 + default.target", "outcome": "probes empty, no NCM"},
-    {"image": "p5b with P4 reboot probe", "outcome": "probes empty; return-to-Android judgement unreliable because the adb server was wedged"},
-    {"image": "p6 + rebuilt kernel", "outcome": "probes empty, no NCM, screen black"},
-    {"image": "p6 + rebuilt kernel + stage log", "outcome": "stage log captured, see next entry"}
+    {
+      "image": "p5",
+      "outcome": "probes empty, no NCM for 36 min"
+    },
+    {
+      "image": "p5 + default.target",
+      "outcome": "probes empty, no NCM"
+    },
+    {
+      "image": "p5b with P4 reboot probe",
+      "outcome": "probes empty; return-to-Android judgement unreliable because the adb server was wedged"
+    },
+    {
+      "image": "p6 + rebuilt kernel",
+      "outcome": "probes empty, no NCM, screen black"
+    },
+    {
+      "image": "p6 + rebuilt kernel + stage log",
+      "outcome": "stage log captured, see next entry"
+    }
   ],
   "stage_log": {
     "slots": {
@@ -88,17 +182,16 @@
     "s_mtime": "0x0014xxxx, kernel clock never read a valid RTC",
     "meaning": "mounted read-write and never unmounted: no rescue path ran and no clean shutdown happened"
   },
-  "conclusions": [
-    "the observability code itself is not the blocker",
-    "initramfs: dual-identifier check, mount, remount, chroot and execv all execute",
-    "the process started by execv performs no observable action; systemd and a plain bash diagnostic script behave identically",
-    "adding DEVTMPFS and FHANDLE did not change that",
-    "the on-screen console is unavailable on this device for now"
-  ],
   "historical_correction": {
     "claim": "P4 recorded that systemd reached sysinit.target and shut down cleanly",
     "status": "not reproducible and probably misread",
-    "what_is_certain_in_p4": ["dual identifier verification", "read-only mount", "remount read-write", "chroot", "execv"]
+    "what_is_certain_in_p4": [
+      "dual identifier verification",
+      "read-only mount",
+      "remount read-write",
+      "chroot",
+      "execv"
+    ]
   },
   "lessons": [
     "long high-frequency adb polling wedges the adb server; restart it before judging whether the device returned",
@@ -107,8 +200,79 @@
     "all-zero files become holes under mke2fs -d and therefore have no stable block map"
   ],
   "next_steps": [
-    "read back /apollo/status-boot.bin from the kmsg capture run (image already built as persistent-boot-stage, 150 s window)",
-    "if still silent, bind the NCM gadget inside the initramfs and configure the address there",
-    "investigate the user space stall separately (panel/fbcon is not a prerequisite for that)"
-  ]
+    "Resolve missing filesystem mount API on the supported kernel baseline",
+    "Validate udev and D-Bus before desktop",
+    "Verify both handoffs before installation"
+  ],
+  "historical_conclusions": [
+    "the observability code itself is not the blocker",
+    "initramfs: dual-identifier check, mount, remount, chroot and execv all execute",
+    "the process started by execv performs no observable action; systemd and a plain bash diagnostic script behave identically",
+    "adding DEVTMPFS and FHANDLE did not change that",
+    "the on-screen console is unavailable on this device for now"
+  ],
+  "new_runs": [
+    {
+      "boot_sha256": "5c40afee92ae6d8872bb5abf3ed4632a73b6888d603aebdcda8d0907a6e41ba0",
+      "protected_matches": 8,
+      "watchdog": true,
+      "returned": "24.0-20261107-NIGHTLY-apollon"
+    },
+    {
+      "boot_sha256": "52c7c98edd9602780c163e902857bf32450c2bcaa6fa1796af40af64a825c3b2",
+      "protected_matches": 8,
+      "watchdog": true,
+      "returned": "24.0-20261107-NIGHTLY-apollon"
+    },
+    {
+      "boot_sha256": "f1eeac83a2b8e9f3b0e83b553bbb3c748145bdf1306909dcc2d267fb24d9cc22",
+      "protected_matches": 8,
+      "watchdog": true,
+      "returned": "24.0-20261107-NIGHTLY-apollon"
+    },
+    {
+      "boot_sha256": "b08b8afeed11a60e7aad0f3fe53931b1ebdfbd36d74cfb1cdcd7f12cc7c801b4",
+      "protected_matches": 8,
+      "watchdog": true,
+      "returned": "24.0-20261107-NIGHTLY-apollon"
+    },
+    {
+      "boot_sha256": "a61db7a04e6fed7dd9d0f654436036d42265e1d12da54eb6ddf7381ac25712f7",
+      "protected_matches": 8,
+      "watchdog": true,
+      "returned": "24.0-20261107-NIGHTLY-apollon"
+    }
+  ],
+  "current_failed_units": [
+    "dbus-broker.service",
+    "getty@tty1.service",
+    "sshd.service",
+    "systemd-journal-flush.service",
+    "systemd-journald.service",
+    "systemd-network-generator.service",
+    "systemd-networkd.service",
+    "systemd-resolved.service",
+    "systemd-sysctl.service",
+    "systemd-sysusers.service",
+    "systemd-timesyncd.service",
+    "systemd-tmpfiles-setup-dev-early.service",
+    "systemd-tmpfiles-setup-dev.service",
+    "systemd-tmpfiles-setup.service",
+    "systemd-udev-load-credentials.service",
+    "systemd-userdb-load-credentials.service",
+    "systemd-userdbd.service",
+    "dbus.socket",
+    "systemd-journald-dev-log.socket",
+    "systemd-journald.socket",
+    "systemd-networkd-resolve-hook.socket",
+    "systemd-networkd-varlink-metrics.socket",
+    "systemd-networkd-varlink.socket",
+    "systemd-networkd.socket",
+    "systemd-resolved-monitor.socket",
+    "systemd-resolved-varlink.socket",
+    "systemd-userdbd.socket"
+  ],
+  "desktop_verified": false,
+  "boot_menu_live": false,
+  "flashed_this_round": false
 }

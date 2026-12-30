@@ -68,11 +68,13 @@ class PersistentConfigTests(unittest.TestCase):
         self.assertFalse(result['config_contract_passed'])
         self.assertIn('CONFIG_SCSI_UFSHCD', result['required_missing'])
 
-    def test_enabling_kexec_is_a_blocker(self):
+    def test_enabling_kexec_is_accepted(self):
+        # KEXEC became a declared change when the boot menu started handing over
+        # to the untouched LineageOS payload.
         base = config_text()
         result = audit_config(base, base.replace('# CONFIG_KEXEC is not set', 'CONFIG_KEXEC=y'))
-        self.assertFalse(result['config_contract_passed'])
-        self.assertIn('CONFIG_KEXEC', result['forbidden_enabled'])
+        self.assertTrue(result['config_contract_passed'])
+        self.assertEqual(result['unexpected_changes'], {})
 
     def test_merge_keeps_storage_enabled_and_tags_the_version(self):
         merged = merge('CONFIG_SCSI_UFSHCD=y\nCONFIG_USB_F_NCM=y\n',

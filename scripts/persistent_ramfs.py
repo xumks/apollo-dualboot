@@ -21,7 +21,9 @@ REQUIRED = ('CONFIG_BLK_DEV_INITRD', 'CONFIG_RD_GZIP', 'CONFIG_BINFMT_ELF',
             'CONFIG_EXT4_FS', 'CONFIG_JBD2', 'CONFIG_SCSI', 'CONFIG_BLK_DEV_SD',
             'CONFIG_SCSI_UFSHCD', 'CONFIG_SCSI_UFS_QCOM', 'CONFIG_PHY_QCOM_UFS')
 # The persistent image must never need these; they stay disabled by contract.
-FORBIDDEN = ('CONFIG_KEXEC',)
+# CONFIG_KEXEC left this list at the boot-menu stage: the selector hands control
+# back to the untouched LineageOS payload with kexec_load().
+FORBIDDEN = ()
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 
 

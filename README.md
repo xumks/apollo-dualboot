@@ -2,13 +2,13 @@
 
 为 Xiaomi `apollo` / LineageOS `apollon` 研究原生 Linux 与现有 LineageOS 双启动。
 
-**当前已验证原生 Linux 临时启动、Adreno 650 着色器动画、实体屏幕显示、G4 Wayland 双窗口/NCM 输入与自动返回 LineageOS。** G4 绑定重试候选 `fd9808b9…` 的 `g4_init_error=0`、`g4_connect_error=0`，六项自动化检查全部通过，240 帧/1680 次像素校验通过并恢复显示；`visual=not-observed` 表示未额外记录人眼观察。G4 是临时 RAM Wayland 验证，尚未启动桌面、刷写或分区，持久双启动仍待验证。详见 [G4 通过记录](docs/kms-g4-live-4.md) 与 [G3 实测](docs/kms-g3-live.md)。
+**当前已验证原生 Linux 临时启动、Adreno 650 着色器动画、实体屏幕显示、G4 Wayland 双窗口/NCM 输入与自动返回 LineageOS。** G4 绑定重试候选 `fd9808b9…` 的 `g4_init_error=0`、`g4_connect_error=0`，六项自动化检查全部通过，240 帧/1680 次像素校验通过并恢复显示；`visual=not-observed` 表示未额外记录人眼观察。G4 是临时 RAM Wayland 验证，后续分区和根系统进展见下文。详见 [G4 通过记录](docs/kms-g4-live-4.md) 与 [G3 实测](docs/kms-g3-live.md)。
 
 P1 已离线构出启用 UFS/ext4 的持久内核和 `omarchy-boot.img`/`omarchy-rescue.img`（双标识校验的 PID 1，静态与主机测试通过）。P2 已用 `fastboot boot` 在真机上临时启动这两个镜像共 4 次：均能启动，并按编译期窗口（180 s；45 s 对照实验证实时长由 PID 1 控制）自行回到原 LineageOS，八个启动相关分区散列前后完全一致，**未刷写、未改分区**。
 
 P4 已完成根文件系统安装：`linux` 分区（PARTUUID `d94a27d6…`）被写入 113 GiB、ext4 UUID `394bf49f…` 的 Arch Linux ARM aarch64 根（PC 侧 `mke2fs -d` 生成 → Android sparse 编码 → `fastboot flash linux`，只写该分区）。真机启动时 `omarchy-boot.img` 完成了「GPT PARTUUID + ext4 UUID + clean」校验、只读挂载、转读写、`chroot` 与 `execv("/sbin/init")`；过程修复了三个 P1 缺陷（sysfs 换行解析、`MS_MOVE` 交接失败、UFS 异步扫描竞态）。未干净卸载的根分区按用户决策改为「读写挂载 + 内核重放日志」（不做 `fsck`），已在真机用 `debugfs` 构造的 `state=0`+`needs_recovery` 镜像验证。
 
-P5 第一步（Linux 侧观测通道）**尚未打通**：已实现 USB NCM gadget + `sysinit` 阶段的 sshd + 三个固定块探针，并按需要重建内核（补 `DEVTMPFS`、`FHANDLE` 等）；但真机五次启动实测用户空间零活动——探针全空、`/var/log/journal` 从未创建、超级块停在“已挂载未卸载”，`execv` 之后的进程静默挂起。P4 中“systemd 已启动”的结论据此更正为未验证。见 [P5 观测通道](docs/p5-observability.md)。
+P5 已通过临时内核启动持久 Arch Linux ARM 根并经 USB NCM 登录。systemd 仍降级运行，27 个单元失败。桌面和双内核交接未通过，诊断镜像不能刷入。见 [P5 实测与兼容性](docs/p5-systemd-tail.md)。
 
 ## 目标
 

@@ -1,0 +1,1078 @@
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -2995,7 +2995,8 @@
+ 
+ static void free_mnt_ns(struct mnt_namespace *ns)
+ {
+-	ns_free_inum(&ns->ns);
++	if (!is_anon_ns(ns))
++		ns_free_inum(&ns->ns);
+ 	dec_mnt_namespaces(ns->ucounts);
+ 	put_user_ns(ns->user_ns);
+ 	kfree(ns);
+@@ -3010,7 +3011,7 @@
+  */
+ static atomic64_t mnt_ns_seq = ATOMIC64_INIT(1);
+ 
+-static struct mnt_namespace *alloc_mnt_ns(struct user_namespace *user_ns)
++static struct mnt_namespace *alloc_mnt_ns(struct user_namespace *user_ns, bool anon)
+ {
+ 	struct mnt_namespace *new_ns;
+ 	struct ucounts *ucounts;
+@@ -3020,19 +3021,22 @@
+ 	if (!ucounts)
+ 		return ERR_PTR(-ENOSPC);
+ 
+-	new_ns = kmalloc(sizeof(struct mnt_namespace), GFP_KERNEL);
++	new_ns = kzalloc(sizeof(struct mnt_namespace), GFP_KERNEL);
+ 	if (!new_ns) {
+ 		dec_mnt_namespaces(ucounts);
+ 		return ERR_PTR(-ENOMEM);
+ 	}
+-	ret = ns_alloc_inum(&new_ns->ns);
+-	if (ret) {
+-		kfree(new_ns);
+-		dec_mnt_namespaces(ucounts);
+-		return ERR_PTR(ret);
++	if (!anon) {
++		ret = ns_alloc_inum(&new_ns->ns);
++		if (ret) {
++			kfree(new_ns);
++			dec_mnt_namespaces(ucounts);
++			return ERR_PTR(ret);
++		}
+ 	}
+ 	new_ns->ns.ops = &mntns_operations;
+-	new_ns->seq = atomic64_add_return(1, &mnt_ns_seq);
++	if (!anon)
++		new_ns->seq = atomic64_add_return(1, &mnt_ns_seq);
+ 	atomic_set(&new_ns->count, 1);
+ 	new_ns->root = NULL;
+ 	INIT_LIST_HEAD(&new_ns->list);
+@@ -3065,7 +3069,7 @@
+ 
+ 	old = ns->root;
+ 
+-	new_ns = alloc_mnt_ns(user_ns);
++	new_ns = alloc_mnt_ns(user_ns, false);
+ 	if (IS_ERR(new_ns))
+ 		return new_ns;
+ 
+@@ -3126,7 +3130,7 @@
+  */
+ static struct mnt_namespace *create_mnt_ns(struct vfsmount *m)
+ {
+-	struct mnt_namespace *new_ns = alloc_mnt_ns(&init_user_ns);
++	struct mnt_namespace *new_ns = alloc_mnt_ns(&init_user_ns, false);
+ 	if (!IS_ERR(new_ns)) {
+ 		struct mount *mnt = real_mount(m);
+ 		mnt->mnt_ns = new_ns;
+@@ -3652,3 +3656,353 @@
+ 	.install	= mntns_install,
+ 	.owner		= mntns_owner,
+ };
++
++/* ===================================================================
++ * Apollo P5: backport of the new mount API syscalls.  The fs_context
++ * layer already exists in this tree; this adds the mount-fd plumbing
++ * used by fsopen()/fsmount()/move_mount()/open_tree().
++ * =================================================================== */
++
++void dissolve_on_fput(struct vfsmount *mnt)
++{
++	struct mnt_namespace *ns;
++
++	namespace_lock();
++	lock_mount_hash();
++	ns = real_mount(mnt)->mnt_ns;
++	if (ns) {
++		if (is_anon_ns(ns))
++			umount_tree(real_mount(mnt), UMOUNT_CONNECTED);
++		else
++			ns = NULL;
++	}
++	unlock_mount_hash();
++	namespace_unlock();
++	if (ns)
++		free_mnt_ns(ns);
++}
++
++/* vfs_create_mount() already exists in this tree and is reused here. */
++
++static struct mount *apollo_clone_mount(struct path *path, bool recursive)
++{
++	struct mount *old = real_mount(path->mnt);
++	struct mount *mnt;
++
++	if (IS_MNT_UNBINDABLE(old))
++		return ERR_PTR(-EINVAL);
++	if (!check_mnt(old) && path->dentry->d_op != &ns_dentry_operations)
++		return ERR_PTR(-EINVAL);
++
++	if (recursive)
++		mnt = copy_tree(old, path->dentry, CL_COPY_MNT_NS_FILE);
++	else
++		mnt = clone_mnt(old, path->dentry, 0);
++	if (!IS_ERR(mnt))
++		mnt->mnt.mnt_flags &= ~MNT_LOCKED;
++	return mnt;
++}
++
++static struct file *open_detached_copy(struct path *path, bool recursive)
++{
++	struct user_namespace *user_ns = current->nsproxy->mnt_ns->user_ns;
++	struct mnt_namespace *ns = alloc_mnt_ns(user_ns, true);
++	struct mount *mnt, *p;
++	struct file *file;
++
++	if (IS_ERR(ns))
++		return ERR_CAST(ns);
++
++	namespace_lock();
++	mnt = apollo_clone_mount(path, recursive);
++	if (IS_ERR(mnt)) {
++		namespace_unlock();
++		free_mnt_ns(ns);
++		return ERR_CAST(mnt);
++	}
++
++	lock_mount_hash();
++	for (p = mnt; p; p = next_mnt(p, mnt)) {
++		p->mnt_ns = ns;
++		ns->mounts++;
++	}
++	ns->root = mnt;
++	list_add(&mnt->mnt_list, &ns->list);
++	mntget(&mnt->mnt);
++	unlock_mount_hash();
++	namespace_unlock();
++
++	mntput(path->mnt);
++	path->mnt = &mnt->mnt;
++	file = dentry_open(path, O_PATH, current_cred());
++	if (IS_ERR(file))
++		dissolve_on_fput(path->mnt);
++	else
++		file->f_mode |= FMODE_NEED_UNMOUNT;
++	return file;
++}
++
++SYSCALL_DEFINE3(open_tree, int, dfd, const char __user *, filename, unsigned, flags)
++{
++	struct file *file;
++	struct path path;
++	int lookup_flags = LOOKUP_AUTOMOUNT | LOOKUP_FOLLOW;
++	bool detached = flags & OPEN_TREE_CLONE;
++	int error;
++	int fd;
++
++	if (flags & ~(AT_EMPTY_PATH | AT_NO_AUTOMOUNT | 0x8000 /* AT_RECURSIVE */ |
++		      AT_SYMLINK_NOFOLLOW | OPEN_TREE_CLONE | OPEN_TREE_CLOEXEC))
++		return -EINVAL;
++
++	if ((flags & (0x8000 /* AT_RECURSIVE */ | OPEN_TREE_CLONE)) == 0x8000)
++		return -EINVAL;
++
++	if (flags & AT_NO_AUTOMOUNT)
++		lookup_flags &= ~LOOKUP_AUTOMOUNT;
++	if (flags & AT_SYMLINK_NOFOLLOW)
++		lookup_flags &= ~LOOKUP_FOLLOW;
++	if (flags & AT_EMPTY_PATH)
++		lookup_flags |= LOOKUP_EMPTY;
++
++	if (detached && !may_mount())
++		return -EPERM;
++
++	fd = get_unused_fd_flags(flags & O_CLOEXEC);
++	if (fd < 0)
++		return fd;
++
++	error = user_path_at(dfd, filename, lookup_flags, &path);
++	if (unlikely(error)) {
++		file = ERR_PTR(error);
++	} else {
++		if (detached)
++			file = open_detached_copy(&path, flags & 0x8000 /* AT_RECURSIVE */);
++		else
++			file = dentry_open(&path, O_PATH, current_cred());
++		path_put(&path);
++	}
++	if (IS_ERR(file)) {
++		put_unused_fd(fd);
++		return PTR_ERR(file);
++	}
++	fd_install(fd, file);
++	return fd;
++}
++
++SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags, unsigned int, attr_flags)
++{
++	struct mnt_namespace *ns;
++	struct fs_context *fc;
++	struct file *file;
++	struct path newmount;
++	struct mount *mnt;
++	struct fd f;
++	unsigned int mnt_flags = 0;
++	long ret;
++
++	if (!may_mount())
++		return -EPERM;
++
++	if (flags & ~FSMOUNT_CLOEXEC)
++		return -EINVAL;
++
++	if (attr_flags & ~(MOUNT_ATTR_RDONLY | MOUNT_ATTR_NOSUID |
++			   MOUNT_ATTR_NODEV | MOUNT_ATTR_NOEXEC |
++			   MOUNT_ATTR__ATIME | MOUNT_ATTR_NODIRATIME))
++		return -EINVAL;
++
++	if (attr_flags & MOUNT_ATTR_RDONLY)
++		mnt_flags |= MNT_READONLY;
++	if (attr_flags & MOUNT_ATTR_NOSUID)
++		mnt_flags |= MNT_NOSUID;
++	if (attr_flags & MOUNT_ATTR_NODEV)
++		mnt_flags |= MNT_NODEV;
++	if (attr_flags & MOUNT_ATTR_NOEXEC)
++		mnt_flags |= MNT_NOEXEC;
++	if (attr_flags & MOUNT_ATTR_NODIRATIME)
++		mnt_flags |= MNT_NODIRATIME;
++
++	switch (attr_flags & MOUNT_ATTR__ATIME) {
++	case MOUNT_ATTR_STRICTATIME:
++		break;
++	case MOUNT_ATTR_NOATIME:
++		mnt_flags |= MNT_NOATIME;
++		break;
++	case MOUNT_ATTR_RELATIME:
++		mnt_flags |= MNT_RELATIME;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	f = fdget(fs_fd);
++	if (!f.file)
++		return -EBADF;
++
++	ret = -EINVAL;
++	if (f.file->f_op != &fscontext_fops)
++		goto err_fsfd;
++
++	fc = f.file->private_data;
++
++	ret = mutex_lock_interruptible(&fc->uapi_mutex);
++	if (ret < 0)
++		goto err_fsfd;
++
++	ret = -EINVAL;
++	if (!fc->root)
++		goto err_unlock;
++
++	ret = -EPERM;
++	if (mount_too_revealing(fc->root->d_sb, (int *)&mnt_flags)) {
++		pr_warn("VFS: Mount too revealing\n");
++		goto err_unlock;
++	}
++
++	ret = -EBUSY;
++	if (fc->phase != FS_CONTEXT_AWAITING_MOUNT)
++		goto err_unlock;
++
++	ret = -EPERM;
++	if ((fc->sb_flags & SB_MANDLOCK) && !may_mandlock())
++		goto err_unlock;
++
++	newmount.mnt = vfs_create_mount(fc);
++	if (IS_ERR(newmount.mnt)) {
++		ret = PTR_ERR(newmount.mnt);
++		goto err_unlock;
++	}
++	newmount.dentry = dget(fc->root);
++	newmount.mnt->mnt_flags = mnt_flags;
++
++	vfs_clean_context(fc);
++
++	ns = alloc_mnt_ns(current->nsproxy->mnt_ns->user_ns, true);
++	if (IS_ERR(ns)) {
++		ret = PTR_ERR(ns);
++		goto err_path;
++	}
++	mnt = real_mount(newmount.mnt);
++	mnt->mnt_ns = ns;
++	ns->root = mnt;
++	ns->mounts = 1;
++	list_add(&mnt->mnt_list, &ns->list);
++	mntget(newmount.mnt);
++
++	file = dentry_open(&newmount, O_PATH, fc->cred);
++	if (IS_ERR(file)) {
++		dissolve_on_fput(newmount.mnt);
++		ret = PTR_ERR(file);
++		goto err_path;
++	}
++	file->f_mode |= FMODE_NEED_UNMOUNT;
++
++	ret = get_unused_fd_flags((flags & FSMOUNT_CLOEXEC) ? O_CLOEXEC : 0);
++	if (ret >= 0)
++		fd_install(ret, file);
++	else
++		fput(file);
++
++err_path:
++	path_put(&newmount);
++err_unlock:
++	mutex_unlock(&fc->uapi_mutex);
++err_fsfd:
++	fdput(f);
++	return ret;
++}
++
++static int apollo_do_move_mount(struct mount *old, struct path *new_path)
++{
++	struct mnt_namespace *ns = old->mnt_ns;
++	struct mount *p;
++	struct mountpoint *mp;
++	int err;
++
++	mp = lock_mount(new_path);
++	if (IS_ERR(mp))
++		return PTR_ERR(mp);
++
++	p = real_mount(new_path->mnt);
++	err = -EINVAL;
++	if (!check_mnt(p))
++		goto out;
++	if (!is_mounted(&old->mnt))
++		goto out;
++	if (!is_anon_ns(ns))
++		goto out;
++	if (old->mnt.mnt_flags & MNT_LOCKED)
++		goto out;
++	if (d_is_dir(new_path->dentry) != d_is_dir(old->mnt.mnt_root))
++		goto out;
++	if (IS_MNT_SHARED(p) && tree_contains_unbindable(old))
++		goto out;
++	for (; mnt_has_parent(p); p = p->mnt_parent)
++		if (p == old)
++			goto out;
++
++	lock_mount_hash();
++	list_del_init(&old->mnt_list);
++	unlock_mount_hash();
++	err = attach_recursive_mnt(old, real_mount(new_path->mnt), mp, NULL);
++	if (err) {
++		lock_mount_hash();
++		list_add(&old->mnt_list, &ns->list);
++		unlock_mount_hash();
++		goto out;
++	}
++	list_del_init(&old->mnt_expire);
++out:
++	unlock_mount(mp);
++	if (!err)
++		free_mnt_ns(ns);
++	return err;
++}
++
++SYSCALL_DEFINE5(move_mount,
++		int, from_dfd, const char __user *, from_pathname,
++		int, to_dfd, const char __user *, to_pathname,
++		unsigned int, flags)
++{
++	struct path from_path, to_path;
++	unsigned int lflags;
++	int ret;
++
++	if (!may_mount())
++		return -EPERM;
++
++	if (flags & ~MOVE_MOUNT__MASK)
++		return -EINVAL;
++
++	lflags = 0;
++	if (flags & MOVE_MOUNT_F_SYMLINKS)
++		lflags |= LOOKUP_FOLLOW;
++	if (flags & MOVE_MOUNT_F_AUTOMOUNTS)
++		lflags |= LOOKUP_AUTOMOUNT;
++	if (flags & MOVE_MOUNT_F_EMPTY_PATH)
++		lflags |= LOOKUP_EMPTY;
++
++	ret = user_path_at(from_dfd, from_pathname, lflags, &from_path);
++	if (ret < 0)
++		return ret;
++
++	lflags = 0;
++	if (flags & MOVE_MOUNT_T_SYMLINKS)
++		lflags |= LOOKUP_FOLLOW;
++	if (flags & MOVE_MOUNT_T_AUTOMOUNTS)
++		lflags |= LOOKUP_AUTOMOUNT;
++	if (flags & MOVE_MOUNT_T_EMPTY_PATH)
++		lflags |= LOOKUP_EMPTY;
++
++	ret = user_path_at(to_dfd, to_pathname, lflags, &to_path);
++	if (ret < 0)
++		goto out_from;
++
++	ret = apollo_do_move_mount(real_mount(from_path.mnt), &to_path);
++
++	path_put(&to_path);
++out_from:
++	path_put(&from_path);
++	return ret;
++}
+--- a/fs/fs_context.c
++++ b/fs/fs_context.c
+@@ -268,6 +268,8 @@
+ 	fc->sb_flags	= sb_flags;
+ 	fc->sb_flags_mask = sb_flags_mask;
+ 	fc->fs_type	= get_filesystem(fs_type);
++	mutex_init(&fc->uapi_mutex);
++	fc->phase = FS_CONTEXT_CREATE_PARAMS;
+ 	fc->cred	= get_current_cred();
+ 	fc->net_ns	= get_net(current->nsproxy->net_ns);
+ 
+@@ -529,3 +531,45 @@
+ 
+ 	return monolithic_mount_data(fc, data);
+ }
++
++/*
++ * Apollo P5: reset a context after fsmount() so that fsconfig() may be used to
++ * reconfigure the just-created superblock (tmpfs read-only credentials fs).
++ */
++void vfs_clean_context(struct fs_context *fc)
++{
++	if (fc->need_free && fc->ops && fc->ops->free)
++		fc->ops->free(fc);
++	fc->need_free = false;
++	fc->fs_private = NULL;
++	fc->s_fs_info = NULL;
++	fc->sb_flags = 0;
++	security_free_mnt_opts(&fc->security);
++	kfree(fc->source);
++	fc->source = NULL;
++
++	fc->purpose = FS_CONTEXT_FOR_RECONFIGURE;
++	fc->phase = FS_CONTEXT_AWAITING_RECONF;
++}
++EXPORT_SYMBOL(vfs_clean_context);
++
++int finish_clean_context(struct fs_context *fc)
++{
++	int error;
++
++	if (fc->phase != FS_CONTEXT_AWAITING_RECONF)
++		return 0;
++
++	if (fc->fs_type->init_fs_context)
++		error = fc->fs_type->init_fs_context(fc);
++	else
++		error = legacy_init_fs_context(fc);
++	if (unlikely(error)) {
++		fc->phase = FS_CONTEXT_FAILED;
++		return error;
++	}
++	fc->need_free = true;
++	fc->phase = FS_CONTEXT_RECONF_PARAMS;
++	return 0;
++}
++EXPORT_SYMBOL(finish_clean_context);
+--- a/fs/file_table.c
++++ b/fs/file_table.c
+@@ -290,6 +290,8 @@
+ 		__mnt_drop_write(mnt);
+ 	}
+ 	dput(dentry);
++	if (file->f_mode & FMODE_NEED_UNMOUNT)
++		dissolve_on_fput(mnt);
+ 	mntput(mnt);
+ out:
+ 	file_free(file);
+--- a/fs/Makefile
++++ b/fs/Makefile
+@@ -13,7 +13,7 @@
+ 		seq_file.o xattr.o libfs.o fs-writeback.o \
+ 		pnode.o splice.o sync.o utimes.o d_path.o \
+ 		stack.o fs_struct.o statfs.o fs_pin.o nsfs.o \
+-		fs_types.o fs_context.o fs_parser.o
++		fs_types.o fs_context.o fs_parser.o fsopen.o
+ 
+ ifeq ($(CONFIG_BLOCK),y)
+ obj-y +=	buffer.o block_dev.o direct-io.o mpage.o
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -170,6 +170,7 @@
+ 
+ /* File does not contribute to nr_files count */
+ #define FMODE_NOACCOUNT	((__force fmode_t)0x20000000)
++#define FMODE_NEED_UNMOUNT	((__force fmode_t)0x40000000)
+ 
+ /*
+  * Flag for rw_copy_check_uvector and compat_rw_copy_check_uvector
+--- a/include/linux/fs_context.h
++++ b/include/linux/fs_context.h
+@@ -14,6 +14,7 @@
+ 
+ #include <linux/kernel.h>
+ #include <linux/errno.h>
++#include <linux/mutex.h>
+ #include <linux/security.h>
+ 
+ struct cred;
+@@ -28,6 +29,17 @@
+ struct vfsmount;
+ struct path;
+ 
++enum fs_context_phase {
++	FS_CONTEXT_CREATE_PARAMS,	/* Loading params for sb creation */
++	FS_CONTEXT_CREATING,		/* A superblock is being created */
++	FS_CONTEXT_AWAITING_MOUNT,	/* Superblock created, awaiting fsmount() */
++	FS_CONTEXT_AWAITING_RECONF,	/* Awaiting initialisation for reconfiguration */
++	FS_CONTEXT_RECONF_PARAMS,	/* Loading params for reconfiguration */
++	FS_CONTEXT_RECONFIGURING,	/* Reconfiguring the superblock */
++	FS_CONTEXT_FAILED,		/* Failed to correctly transition a context */
++};
++
++
+ enum fs_context_purpose {
+ 	FS_CONTEXT_FOR_MOUNT,		/* New superblock for explicit mount */
+ 	FS_CONTEXT_FOR_SUBMOUNT,	/* New superblock for automatic submount */
+@@ -75,6 +87,7 @@
+ struct fs_context {
+ 	const struct fs_context_operations *ops;
+ 	struct file_system_type	*fs_type;
++	struct mutex		uapi_mutex;	/* Userspace access mutex */
+ 	void			*fs_private;	/* The filesystem's context */
+ 	void			*sget_key;
+ 	struct dentry		*root;		/* The root and superblock */
+@@ -88,6 +101,7 @@
+ 	unsigned int		sb_flags_mask;	/* Superblock flags that were changed */
+ 	unsigned int		s_iflags;	/* OR'd with sb->s_iflags */
+ 	unsigned int		lsm_flags;	/* Information flags from the fs to the LSM */
++	enum fs_context_phase	phase:8;	/* The phase the context is in */
+ 	enum fs_context_purpose	purpose:8;
+ 	bool			need_free:1;	/* Need to call ops->free() */
+ 	bool			global:1;	/* Goes into &init_user_ns */
+@@ -119,6 +133,10 @@
+ extern int generic_parse_monolithic(struct fs_context *fc, void *data);
+ extern int vfs_get_tree(struct fs_context *fc);
+ extern void put_fs_context(struct fs_context *fc);
++
++extern const struct fs_context_operations legacy_fs_context_ops;
++extern void vfs_clean_context(struct fs_context *fc);
++extern int finish_clean_context(struct fs_context *fc);
+ 
+ /*
+  * sget() wrapper to be called from the ->get_tree() op.
+--- a/include/linux/mount.h
++++ b/include/linux/mount.h
+@@ -97,6 +97,7 @@
+ extern void __mnt_drop_write(struct vfsmount *);
+ 
+ struct file_system_type;
++struct fs_context;
+ extern struct vfsmount *fc_mount(struct fs_context *fc);
+ extern struct vfsmount *vfs_create_mount(struct fs_context *fc);
+ extern struct vfsmount *vfs_kern_mount(struct file_system_type *type,
+@@ -116,3 +117,49 @@
+ extern bool path_is_mountpoint(const struct path *path);
+ 
+ #endif /* _LINUX_MOUNT_H */
++
++#ifndef APOLLO_MOUNT_API_CONSTANTS
++#define APOLLO_MOUNT_API_CONSTANTS
++/*
++ * Apollo P5: new mount API ABI constants (values fixed by the upstream UAPI;
++ * this tree predates include/uapi/linux/mount.h having them).
++ */
++#define OPEN_TREE_CLONE		0x00000001
++#define OPEN_TREE_CLOEXEC	0x00080000	/* == O_CLOEXEC on arm64 */
++
++#define MOVE_MOUNT_F_SYMLINKS		0x00000001
++#define MOVE_MOUNT_F_AUTOMOUNTS		0x00000002
++#define MOVE_MOUNT_F_EMPTY_PATH		0x00000004
++#define MOVE_MOUNT_T_SYMLINKS		0x00000010
++#define MOVE_MOUNT_T_AUTOMOUNTS		0x00000020
++#define MOVE_MOUNT_T_EMPTY_PATH		0x00000040
++#define MOVE_MOUNT__MASK		0x00000077
++
++#define FSOPEN_CLOEXEC		0x00000001
++
++enum fsconfig_command {
++	FSCONFIG_SET_FLAG	= 0,
++	FSCONFIG_SET_STRING	= 1,
++	FSCONFIG_SET_BINARY	= 2,
++	FSCONFIG_SET_PATH	= 3,
++	FSCONFIG_SET_PATH_EMPTY	= 4,
++	FSCONFIG_SET_FD		= 5,
++	FSCONFIG_CMD_CREATE	= 6,
++	FSCONFIG_CMD_RECONFIGURE = 7,
++};
++
++#define FSMOUNT_CLOEXEC		0x00000001
++
++#define MOUNT_ATTR_RDONLY	0x00000001
++#define MOUNT_ATTR_NOSUID	0x00000002
++#define MOUNT_ATTR_NODEV	0x00000004
++#define MOUNT_ATTR_NOEXEC	0x00000008
++#define MOUNT_ATTR__ATIME	0x00000070
++#define MOUNT_ATTR_RELATIME	0x00000000
++#define MOUNT_ATTR_NOATIME	0x00000010
++#define MOUNT_ATTR_STRICTATIME	0x00000020
++#define MOUNT_ATTR_NODIRATIME	0x00000080
++
++extern void dissolve_on_fput(struct vfsmount *mnt);
++extern struct vfsmount *vfs_create_mount(struct fs_context *fc);
++#endif /* APOLLO_MOUNT_API_CONSTANTS */
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -747,6 +747,17 @@
+ #define __NR_epoll_pwait2 441
+ __SC_COMP(__NR_epoll_pwait2, sys_epoll_pwait2, compat_sys_epoll_pwait2)
+ 
++#define __NR_open_tree 428
++__SYSCALL(__NR_open_tree, sys_open_tree)
++#define __NR_move_mount 429
++__SYSCALL(__NR_move_mount, sys_move_mount)
++#define __NR_fsopen 430
++__SYSCALL(__NR_fsopen, sys_fsopen)
++#define __NR_fsconfig 431
++__SYSCALL(__NR_fsconfig, sys_fsconfig)
++#define __NR_fsmount 432
++__SYSCALL(__NR_fsmount, sys_fsmount)
++
+ #undef __NR_syscalls
+ #define __NR_syscalls 442
+ 
+--- a/fs/mount.h
++++ b/fs/mount.h
+@@ -73,6 +73,13 @@
+ } __randomize_layout;
+ 
+ #define MNT_NS_INTERNAL ERR_PTR(-EINVAL) /* distinct from any mnt_namespace */
++static inline bool is_anon_ns(struct mnt_namespace *ns)
++{
++	return ns && ns->seq == 0;
++}
++
++extern const struct file_operations fscontext_fops;
++
+ 
+ static inline struct mount *real_mount(struct vfsmount *mnt)
+ {
+--- a/fs/proc/root.c
++++ b/fs/proc/root.c
+@@ -42,11 +42,13 @@
+ }
+ 
+ enum {
+-	Opt_gid, Opt_hidepid, Opt_err,
++	Opt_gid, Opt_hidepid, Opt_hidepid_invisible, Opt_hidepid_noaccess, Opt_err,
+ };
+ 
+ static const match_table_t tokens = {
+ 	{Opt_hidepid, "hidepid=%u"},
++	{Opt_hidepid_invisible, "hidepid=invisible"},
++	{Opt_hidepid_noaccess, "hidepid=noaccess"},
+ 	{Opt_gid, "gid=%u"},
+ 	{Opt_err, NULL},
+ };
+@@ -82,6 +84,12 @@
+ 				return 0;
+ 			}
+ 			pid->hide_pid = option;
++			break;
++		case Opt_hidepid_invisible:
++			pid->hide_pid = HIDEPID_INVISIBLE;
++			break;
++		case Opt_hidepid_noaccess:
++			pid->hide_pid = HIDEPID_NO_ACCESS;
+ 			break;
+ 		default:
+ 			pr_err("proc: unrecognized mount option \"%s\" "
+--- a/fs/utimes.c
++++ b/fs/utimes.c
+@@ -126,13 +126,13 @@
+ 		goto out;
+ 	}
+ 
+-	if (flags & ~AT_SYMLINK_NOFOLLOW)
++	if (flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH))
+ 		goto out;
+ 
+ 	if (filename == NULL && dfd != AT_FDCWD) {
+ 		struct fd f;
+ 
+-		if (flags & AT_SYMLINK_NOFOLLOW)
++		if (flags & (AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH))
+ 			goto out;
+ 
+ 		f = fdget(dfd);
+@@ -148,6 +148,8 @@
+ 
+ 		if (!(flags & AT_SYMLINK_NOFOLLOW))
+ 			lookup_flags |= LOOKUP_FOLLOW;
++		if (flags & AT_EMPTY_PATH)
++			lookup_flags |= LOOKUP_EMPTY;
+ retry:
+ 		error = user_path_at(dfd, filename, lookup_flags, &path);
+ 		if (error)
+--- a/arch/arm64/kernel/cpu-reset.h
++++ b/arch/arm64/kernel/cpu-reset.h
+@@ -16,7 +16,7 @@
+ void __cpu_soft_restart(unsigned long el2_switch, unsigned long entry,
+ 	unsigned long arg0, unsigned long arg1, unsigned long arg2);
+ 
+-static inline void __noreturn __nocfi cpu_soft_restart(unsigned long entry,
++static inline void __noreturn __nocfi apollo_cpu_soft_restart(unsigned long entry,
+ 					       unsigned long arg0,
+ 					       unsigned long arg1,
+ 					       unsigned long arg2)
+--- a/arch/arm64/kernel/machine_kexec.c
++++ b/arch/arm64/kernel/machine_kexec.c
+@@ -215,7 +215,23 @@
+ 	 * relocation is complete.
+ 	 */
+ 
+-	cpu_soft_restart(reboot_code_buffer_phys, kimage->head, kimage->start, 0);
++	{
++		phys_addr_t dtb = 0;
++		unsigned long i;
++
++		for (i = 0; i < kimage->nr_segments; i++) {
++			if (kimage->segment[i].memsz < sizeof(u32))
++				continue;
++			if (*(const __be32 *)phys_to_virt(kimage->segment[i].mem) ==
++			    cpu_to_be32(0xd00dfeed)) {
++				dtb = kimage->segment[i].mem;
++				break;
++			}
++		}
++
++		apollo_cpu_soft_restart(reboot_code_buffer_phys, kimage->head,
++					kimage->start, dtb);
++	}
+ 
+ 	BUG(); /* Should never get here. */
+ }
+--- a/arch/arm64/kernel/relocate_kernel.S
++++ b/arch/arm64/kernel/relocate_kernel.S
+@@ -37,6 +37,7 @@
+ 	raw_dcache_line_size x15, x0		/* x15 = dcache line size */
+ 	mov	x14, xzr			/* x14 = entry ptr */
+ 	mov	x13, xzr			/* x13 = copy dest */
++	mov	x19, x2			/* x19 = dtb */
+ 
+ 	/* Clear the sctlr_el2 flags. */
+ 	mrs	x0, CurrentEL
+@@ -106,8 +107,8 @@
+ 	dsb	nsh
+ 	isb
+ 
+-	/* Start new image. */
+-	mov	x0, xzr
++	/* Start new image with the DTB in x0. */
++	mov	x0, x19
+ 	mov	x1, xzr
+ 	mov	x2, xzr
+ 	mov	x3, xzr
+--- /dev/null
++++ b/fs/fsopen.c
+@@ -0,0 +1,296 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* Filesystem access-by-fd: Apollo P5 backport of fsopen()/fsconfig().
++ *
++ * Derived from the upstream new-mount-API implementation for this 4.19 tree,
++ * which already provides fs_context, shmem and ramfs init_fs_context support.
++ * The fc_log interface does not exist here, so read() reports ENODATA.
++ */
++#include <linux/fs_context.h>
++#include <linux/fs_parser.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/uaccess.h>
++#include <linux/syscalls.h>
++#include <linux/security.h>
++#include <linux/anon_inodes.h>
++#include <linux/namei.h>
++#include <linux/file.h>
++#include <linux/mount.h>
++#include "internal.h"
++#include "mount.h"
++
++static ssize_t fscontext_read(struct file *file, char __user *buf,
++			      size_t len, loff_t *pos)
++{
++	return -ENODATA;
++}
++
++static int fscontext_release(struct inode *inode, struct file *file)
++{
++	struct fs_context *fc = file->private_data;
++
++	if (fc) {
++		file->private_data = NULL;
++		put_fs_context(fc);
++	}
++	return 0;
++}
++
++const struct file_operations fscontext_fops = {
++	.read		= fscontext_read,
++	.release	= fscontext_release,
++	.llseek		= no_llseek,
++};
++
++static int fscontext_create_fd(struct fs_context *fc, unsigned int o_flags)
++{
++	int fd;
++
++	fd = anon_inode_getfd("[fscontext]", &fscontext_fops, fc,
++			      O_RDWR | o_flags);
++	if (fd < 0)
++		put_fs_context(fc);
++	return fd;
++}
++
++SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
++{
++	struct file_system_type *fs_type;
++	struct fs_context *fc;
++	const char *fs_name;
++	int ret;
++
++	if (!ns_capable(current->nsproxy->mnt_ns->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++	if (flags & ~FSOPEN_CLOEXEC)
++		return -EINVAL;
++
++	fs_name = strndup_user(_fs_name, PAGE_SIZE);
++	if (IS_ERR(fs_name))
++		return PTR_ERR(fs_name);
++	fs_type = get_fs_type(fs_name);
++	kfree(fs_name);
++	if (!fs_type)
++		return -ENODEV;
++
++	fc = fs_context_for_mount(fs_type, 0);
++	put_filesystem(fs_type);
++	if (IS_ERR(fc))
++		return PTR_ERR(fc);
++
++	ret = fscontext_create_fd(fc, flags & FSOPEN_CLOEXEC ? O_CLOEXEC : 0);
++	return ret;
++}
++
++static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
++			       struct fs_parameter *param)
++{
++	struct super_block *sb;
++	int ret;
++
++	ret = finish_clean_context(fc);
++	if (ret)
++		return ret;
++
++	switch (cmd) {
++	case FSCONFIG_CMD_CREATE:
++		if (fc->phase != FS_CONTEXT_CREATE_PARAMS)
++			return -EBUSY;
++		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN))
++			return -EPERM;
++		fc->phase = FS_CONTEXT_CREATING;
++		ret = vfs_get_tree(fc);
++		if (ret)
++			break;
++		sb = fc->root->d_sb;
++		ret = security_sb_kern_mount(sb);
++		if (unlikely(ret)) {
++			fc_drop_locked(fc);
++			break;
++		}
++		up_write(&sb->s_umount);
++		fc->phase = FS_CONTEXT_AWAITING_MOUNT;
++		return 0;
++	case FSCONFIG_CMD_RECONFIGURE:
++		if (fc->phase != FS_CONTEXT_RECONF_PARAMS)
++			return -EBUSY;
++		fc->phase = FS_CONTEXT_RECONFIGURING;
++		sb = fc->root->d_sb;
++		if (!ns_capable(sb->s_user_ns, CAP_SYS_ADMIN)) {
++			ret = -EPERM;
++			break;
++		}
++		down_write(&sb->s_umount);
++		ret = reconfigure_super(fc);
++		up_write(&sb->s_umount);
++		if (ret)
++			break;
++		vfs_clean_context(fc);
++		return 0;
++	default:
++		if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
++		    fc->phase != FS_CONTEXT_RECONF_PARAMS)
++			return -EBUSY;
++		return vfs_parse_fs_param(fc, param);
++	}
++	fc->phase = FS_CONTEXT_FAILED;
++	return ret;
++}
++
++SYSCALL_DEFINE5(fsconfig,
++		int, fd,
++		unsigned int, cmd,
++		const char __user *, _key,
++		const void __user *, _value,
++		int, aux)
++{
++	struct fs_context *fc;
++	struct fd f;
++	int ret;
++	struct fs_parameter param = {
++		.type	= fs_value_is_undefined,
++	};
++
++	if (fd < 0)
++		return -EINVAL;
++
++	switch (cmd) {
++	case FSCONFIG_SET_FLAG:
++		if (!_key || _value || aux)
++			return -EINVAL;
++		break;
++	case FSCONFIG_SET_STRING:
++		if (!_key || !_value || aux)
++			return -EINVAL;
++		break;
++	case FSCONFIG_SET_BINARY:
++		if (!_key || !_value || aux <= 0 || aux > 1024 * 1024)
++			return -EINVAL;
++		break;
++	case FSCONFIG_SET_PATH:
++	case FSCONFIG_SET_PATH_EMPTY:
++		if (!_key || !_value || (aux != AT_FDCWD && aux < 0))
++			return -EINVAL;
++		break;
++	case FSCONFIG_SET_FD:
++		if (!_key || _value || aux < 0)
++			return -EINVAL;
++		break;
++	case FSCONFIG_CMD_CREATE:
++	case FSCONFIG_CMD_RECONFIGURE:
++		if (_key || _value || aux)
++			return -EINVAL;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	f = fdget(fd);
++	if (!f.file)
++		return -EBADF;
++	ret = -EINVAL;
++	if (f.file->f_op != &fscontext_fops)
++		goto out_f;
++
++	fc = f.file->private_data;
++	if (fc->ops == &legacy_fs_context_ops) {
++		switch (cmd) {
++		case FSCONFIG_SET_BINARY:
++		case FSCONFIG_SET_PATH:
++		case FSCONFIG_SET_PATH_EMPTY:
++		case FSCONFIG_SET_FD:
++			ret = -EOPNOTSUPP;
++			goto out_f;
++		}
++	}
++
++	if (_key) {
++		param.key = strndup_user(_key, 256);
++		if (IS_ERR(param.key)) {
++			ret = PTR_ERR(param.key);
++			goto out_f;
++		}
++	}
++
++	switch (cmd) {
++	case FSCONFIG_SET_FLAG:
++		param.type = fs_value_is_flag;
++		break;
++	case FSCONFIG_SET_STRING:
++		param.type = fs_value_is_string;
++		param.string = strndup_user(_value, 256);
++		if (IS_ERR(param.string)) {
++			ret = PTR_ERR(param.string);
++			goto out_key;
++		}
++		param.size = strlen(param.string);
++		break;
++	case FSCONFIG_SET_BINARY:
++		param.type = fs_value_is_blob;
++		param.size = aux;
++		param.blob = memdup_user_nul(_value, aux);
++		if (IS_ERR(param.blob)) {
++			ret = PTR_ERR(param.blob);
++			goto out_key;
++		}
++		break;
++	case FSCONFIG_SET_PATH:
++		param.type = fs_value_is_filename;
++		param.name = getname_flags(_value, 0, NULL);
++		if (IS_ERR(param.name)) {
++			ret = PTR_ERR(param.name);
++			goto out_key;
++		}
++		param.dirfd = aux;
++		param.size = strlen(param.name->name);
++		break;
++	case FSCONFIG_SET_PATH_EMPTY:
++		param.type = fs_value_is_filename_empty;
++		param.name = getname_flags(_value, LOOKUP_EMPTY, NULL);
++		if (IS_ERR(param.name)) {
++			ret = PTR_ERR(param.name);
++			goto out_key;
++		}
++		param.dirfd = aux;
++		param.size = strlen(param.name->name);
++		break;
++	case FSCONFIG_SET_FD:
++		param.type = fs_value_is_file;
++		ret = -EBADF;
++		param.file = fget(aux);
++		if (!param.file)
++			goto out_key;
++		break;
++	default:
++		break;
++	}
++
++	ret = mutex_lock_interruptible(&fc->uapi_mutex);
++	if (ret == 0) {
++		ret = vfs_fsconfig_locked(fc, cmd, &param);
++		mutex_unlock(&fc->uapi_mutex);
++	}
++
++	switch (cmd) {
++	case FSCONFIG_SET_STRING:
++	case FSCONFIG_SET_BINARY:
++		kfree(param.string);
++		break;
++	case FSCONFIG_SET_PATH:
++	case FSCONFIG_SET_PATH_EMPTY:
++		if (param.name)
++			putname(param.name);
++		break;
++	case FSCONFIG_SET_FD:
++		if (param.file)
++			fput(param.file);
++		break;
++	default:
++		break;
++	}
++out_key:
++	kfree(param.key);
++out_f:
++	fdput(f);
++	return ret;
++}

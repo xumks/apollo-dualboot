@@ -1,0 +1,270 @@
+# Apollo P5 启动日志与兼容性试验
+
+设备为 apollo，保留原始 LineageOS、Recovery 和 dtbo，沿用已经存在的 linux 分区。测试通过 Fastboot 在内存加载镜像。Linux 根分区会读写挂载、重放 ext4 日志、更新已有探针，未执行分区调整。诊断进程在 180 秒后 sync 并重启，无法保证系统服务干净关机，也无法在内核全局挂死时救援。此镜像不适合刷入。
+
+## 证据
+
+旧采集器取到的末条内核日志时间为 3030 微秒。新采集器先定位到内核日志末尾，然后跟踪 PID 1 和新消息。历史结论“systemd 没有执行”已被实机证据推翻。P6 镜像的 /usr/lib/systemd/system/default.target 指向 graphical.target。
+
+| 轮次 | 启动镜像 SHA-256 前缀 | 观察 |
+| --- | --- | --- |
+| 1 | 5c40afee92ae | PID 1 已变为 /usr/lib/systemd/systemd，持续 do_wait |
+| 2 | 52c7c98edd96 | 预挂载 proc、sysfs 和 devtmpfs 成功。systemd 无法判断三个挂载点，随后主动冻结 |
+| 3 | f1eeac83a2b8 | statx 补丁消除上述错误，进入控制器初始化，固定 systemd-executor 返回 EINVAL，管理器创建失败 |
+| 4 | b08b8afeed11 | faccessat2 正反权限自测通过，首次到达 graphical.target。创建执行器遇到 E2BIG，NCM 未上线 |
+| 5 | a61db7a04e6f | 明确报告不支持 CLONE_INTO_CGROUP，持久根系统上 NCM 和专用 SSH 服务正常，systemd 仍处于 degraded |
+| 6 | 5b95b6dd918e | 新挂载接口回移植和 sysfs 修复生效，27 个失败单元降为 0，`systemctl is-system-running` 为 running |
+
+五次均已从 Linux 诊断记录确认看门狗触发，回到 LineageOS 后 boot、recovery、dtbo 和五项 vbmeta 的 SHA-256 均与原备份一致。记录见[运行摘要及失败单元](p5-observability.json)。这些散列未覆盖 Android 用户数据和 Linux 根分区。
+
+## 第五轮实测和阻塞项
+
+通过项目密钥从 USB 链路本地地址登录，核对内核 4.19.325-cip136-st20-perf-omarchy、读写根 /dev/apollo-root、apncm0、multi-user.target、graphical.target、apollo-usb-gadget.service 和 apollo-sshd.service。普通 sshd.service 失败，专用服务成功。可见 /dev/dri/card0、renderD128 和 /dev/kgsl-3d0。未启动图形会话。
+
+共有 27 个失败单元，包含 dbus-broker、journald、networkd 及关联套接字。journald 等报告 CREDENTIALS 阶段挂载失败（ENOSYS），[上游实现](https://github.com/systemd/systemd/blob/v261/src/shared/mount-util.c)依赖 fsopen 等新挂载接口。udevd 的 ConditionPathIsReadWrite=/sys 未满足，实际 sysfs 为只读。不能据此把所有单元失败归结为一个原因。当前不宜关闭凭据隔离、忽略失败或替换 Android 引导。应首先解决挂载接口兼容性，复核 sysfs 写入范围，验证设备管理和 D-Bus，完成干净关机测试。
+
+第五轮的 [ARM64 补丁](../kernel/p5-spawn.patch)仅将带有 CLONE_INTO_CGROUP 的 88 字节请求在旧接口报告 E2BIG 时明确拒绝为 EOPNOTSUPP，交由 [systemd 的兼容分支](https://github.com/systemd/systemd/blob/v261/src/basic/process-util.c)处理。本机未实现该原子操作。诊断脚本和内核仅临时生效。
+
+### 第五轮离线构建
+
+在已配置工具链和原项目缓存的 WSL 运行 `python3 kernel/build_p5_statx.py --spawn`。随后在项目目录运行以下命令，clang 使用 Android NDK 28.2.13676358 的 Windows 版本。
+
+```powershell
+python scripts/prepare_persistent_initramfs.py --clang $clang --kernel-config artifacts/kernel-persistent/final.config --define APOLLO_STAGE_LOG --define APOLLO_P5_ACCESS --define APOLLO_P5_LINK --output-name persistent-p5-spawn
+python boot/build_persistent.py --output-name persistent-boot-tail5 --p5-tail --p5-spawn
+python -m unittest discover -s tests
+```
+
+## 第六轮：挂载接口兼容、udev、D-Bus 和失败单元
+
+### 根因
+
+- systemd 261 的 `fsmount_credentials_fs()` 在 root 场景没有 ENOSYS 回退：内核缺少 `fsopen/fsconfig/fsmount/move_mount`，任何带 `ImportCredential=` 的单元都会在 CREDENTIALS 阶段失败，这正是 27 个失败单元的主因。
+- initramfs 早期把 sysfs 以只读挂载。sysfs 全系统只有一个 superblock，只读标志会延续到交接后的 `/sys`，于是 udevd 的 `ConditionPathIsReadWrite=/sys` 永不满足，systemd-sysctl 等写入内核参数的单元也失败。
+- 本机 sys_call_table 由 `asm-generic/unistd.h` 生成，但 4.19 的 fs_context 已存在（含 shmem/ramfs 的 `init_fs_context`），只缺系统调用层和 mount-fd 生命周期。
+- 网络、时间同步和用户数据库单元使用 `ProtectProc=invisible`。systemd 261 以 `hidepid=invisible` 挂载 procfs，4.19 只接受 `hidepid=%u`，命名空间初始化以 226 退出。
+
+### 修改
+
+- [内核补丁生成脚本](../kernel/build_p5_mountapi.py) 先应用已验证的 [p5-spawn.patch](../kernel/p5-spawn.patch)，再生成 [p5-mountapi.patch](../kernel/p5-mountapi.patch)：新增 428-432 号 `open_tree/move_mount/fsopen/fsconfig/fsmount`，回移植 mount-fd 的匿名挂载命名空间、`FMODE_NEED_UNMOUNT`、`fsmount` 后重配置（tmpfs 只读凭据卷），并让 procfs 接受 `hidepid=invisible` 和 `hidepid=noaccess`。
+- [persistent.c](../initramfs/persistent.c) 的临时 `/proc`、`/sys` 改为读写挂载，只保留 nosuid/nodev/noexec。
+- 根系统中 `sshd.service` 与专用 `apollo-sshd.service` 争用 22 端口，已 mask 前者。
+
+### 实测
+
+使用 `persistent-boot-mountapi-diag`（SHA-256 前缀 5b95b6dd918e）经 Fastboot 内存启动，NCM 正常，USB 链路本地地址可登录。结果：
+
+- `systemctl is-system-running`：running；`systemctl --failed`：0 个。
+- journald、udevd、dbus-broker、logind、networkd、timesyncd、userdbd 均为 active。
+- `/sys`、`/proc` 为 rw；`/proc/self/mountinfo` 可见 `ramfs` 凭据卷，证明新挂载接口路径实际生效。
+- `systemd-run -p ProtectProc=invisible` 退出码 0。
+- `/dev/dri/card0`、`renderD128`、`/dev/input/event0-5` 均存在。根系统仅 165 个包，尚未安装 mesa/Wayland/Hyprland。
+
+设备仍在 LineageOS 与 linux 分区双状态，未执行任何分区写入或刷入。下一阶段：离线或经 NAT 安装 Omarchy/Hyprland 图形栈并验证会话，然后设计并验证开机双系统菜单，最后才讨论刷入。
+
+## 第七轮：udev 的 utimensat EINVAL
+
+### 根因
+
+回读第六轮那一次启动的探针（`mountapi-3`）后发现：`systemctl --failed` 为 0 并不代表设备管理正常。内核日志里 systemd-udevd 连续报 `Failed to touch /run/udev/queue: Invalid argument`，另有 `video32/video33: Failed to process device, ignoring: Invalid argument`。
+
+- systemd 261 的 `touch()` 先用 `O_PATH` 打开目标，再调用 `futimens_opath()`，即 `utimensat(fd, "", ts, AT_EMPTY_PATH)`。`AT_EMPTY_PATH` 对 utimensat 的支持是 Linux 5.8 才加入的。
+- 本树 `fs/utimes.c` 的 `do_utimes()` 只接受 `AT_SYMLINK_NOFOLLOW`，其他标志一律 `-EINVAL`，于是 udev 的队列标记、事件队列和规则处理全部以 EINVAL 失败。
+- 同一棵树的 `do_fchownat()` 早已支持 `AT_EMPTY_PATH`，因此只有 utimensat 这一处缺口。
+
+### 修改
+
+[内核补丁生成脚本](../kernel/build_p5_mountapi.py) 增加对 `fs/utimes.c` 的编辑（原始 SHA-256 `fea198d8…`）：按 5.8 行为在标志位中允许 `AT_EMPTY_PATH`，并在路径查找时置 `LOOKUP_EMPTY`；`filename == NULL` 的分支继续拒绝该标志。改动并入 [p5-mountapi.patch](../kernel/p5-mountapi.patch)，其 SHA-256 前缀为 `57655832`。
+
+### 实测
+
+`persistent-boot-mountapi-diag2` 的 root 镜像（SHA-256 前缀 `5cef75ef`，内核前缀 `9af9f43a`）经 Fastboot 内存启动，180 秒看门狗自动回到 LineageOS，未写任何分区。
+
+- `systemctl is-system-running`：running；`systemctl --failed`：0 个；udevd、journald、dbus-broker、logind、networkd、timesyncd、userdbd 均 active。
+- `touch /run/udev/queue` 退出码 0；`journalctl -b` 中 `Failed to touch /run/udev/queue` 与 `Failed to process device` 计数均为 0，上一轮同一位置有 32 行。
+- `udevadm settle` 为 0，`udevadm trigger --subsystem-match=drm` 后再 settle 仍为 0；`/run/udev/data` 有 1110 项，`/dev/dri/card0` 与 `renderD128` 分属 video、render 组。
+- 需要说明：手工执行 `touch /run/udev/queue` 会留下一个 0 字节标记文件，udev 不会主动删除它，第一次 `udevadm settle` 因此超时；删除该标记后立刻返回 0，属测试自身干扰。
+- 启动探针（`mountapi-4`）显示 systemd 从 T3 到 T140 一直停在 `do_epoll_wait`，八项备份散列与原始一致。
+
+设备已回到 Android。下一阶段仍是图形栈与开机菜单，刷入继续暂停。
+
+## 实验实现
+
+- [内核补丁生成脚本](../kernel/build_p5_statx.py)核对原始源文件 SHA-256，复用已审计配置，单独保存实验镜像，并在 finally 中恢复缓存源文件。使用同一 WSL 构建缓存时不要并行编译。
+- [statx 补丁](../kernel/p5-statx.patch)在持有 path 引用时检查真实挂载根，将挂载 ID 写至 ABI 偏移 0x90，并编译期断言结构大小和字段偏移。没有实现唯一挂载 ID。
+- [组合补丁](../kernel/p5-access.patch)还在 ARM64 439 号调用位置接入 faccessat2。保留原路径访问检查，增加空路径、符号链接及有效身份标志。仅供临时验证，未完成通用系统调用兼容性测试。
+- [诊断 init](../initramfs/persistent.c)在进入 systemd 前用执行器和 os-release 测试允许及拒绝两种结果。临时绑定修订版 NCM 服务脚本，避免重复创建 configfs 已有父目录。只在本次内存启动中生效。
+- [回读脚本](../scripts/read_p5_probes.py)检查设备、分区、ext4 UUID 和八项备份散列，二进制保存固定块。原始记录位于本机 artifacts/p5-evidence，避免公开设备私有信息。
+
+内核 4.19 低于 [systemd 261 的最低支持版本](https://github.com/systemd/systemd/blob/v261/README#L54)。排查依据包括 [挂载点判断](https://github.com/systemd/systemd/blob/v261/src/basic/mountpoint-util.c)、[执行器查找](https://github.com/systemd/systemd/blob/v261/src/basic/path-util.c) 和 [access_fd](https://github.com/systemd/systemd/blob/v261/src/basic/fs-util.c)。
+
+## 桌面和菜单
+
+当前根镜像没有 Wayland 会话。[Arch Linux ARM 的 Hyprland 包](https://archlinuxarm.org/packages/aarch64/hyprland)可供后续评估。G4 通过的是自制 Wayland 合成器，未验证 Hyprland 使用的图形栈、会话管理或完整 Omarchy。
+
+[菜单原型](../initramfs/chooser.h)只实现 XRGB8888 绘制和选择逻辑。音量上选 LineageOS，音量下选 Omarchy，电源键确认。忽略前 500 毫秒和长按重复，8 秒超时或 Linux 未就绪时选择 LineageOS。[离线测试](../tests/chooser_test.c)覆盖按键、回退及行间填充。未接入真机启动链，现有内核未启用 KEXEC，未验证任一实际交接。
+
+## 第八轮：图形栈实机安装与 Wayland 桌面
+
+### 通道：NCM + SSH 反向转发
+
+设备侧只有 IPv6 链路本地地址，主机不在管理员权限下，无法启用 ICS。改为在主机启动一个只监听 `127.0.0.1:3128` 的 HTTP/CONNECT 代理，再用 `ssh -N -R 3128:127.0.0.1:3128` 把该端口映射到设备回环；设备内 `http_proxy`/`https_proxy` 指向 `127.0.0.1:3128` 即可访问外网。注意 `ssh -6` 会把端口转发目标也强制解析为 IPv6，`127.0.0.1` 会得到 "unknown host"，因此隧道连接不能带 `-6`。
+
+pacman 7 在这套内核上还需要两处调整：Landlock 需要 5.13，`[options]` 里加 `DisableSandboxFilesystem`/`DisableSandboxSyscalls` 并注释 `DownloadUser`；密钥环用 `pacman-key --init` 与 `pacman-key --populate archlinuxarm` 建立。
+
+### 启动链路的两处修复
+
+1. **NCM gadget 的 configfs 竞态**。生产镜像（无诊断 defconfig）第一次启动时 `usb-gadget` 脚本在 `mkdir $G/strings/0x409` 处以 ENOENT 失败，结果是 systemd 已经 running、根分区已挂载，但整机没有任何带外通道，只能长按电源。回读 `/apollo/gadget.bin` 得到该 trace。[NCM 服务脚本](../scripts/build-rootfs-image.sh) 因此改为 `mkdir -p`、整段绑定最多重试 4 次、每步记录 errno，并直接写入固定链路本地地址 `fe80::a11:0:0:2/64`；[initramfs](../initramfs/persistent.c) 的 `APOLLO_P5_ACCESS` 不再要求同时开启 `APOLLO_STAGE_LOG`，由 initramfs 把该脚本 bind 覆盖到根分区同名文件，磁盘上的旧副本不会再决定通道死活。
+2. **OpenSSH 10.6 的 ML-DSA 主机密钥**。受控升级后 sshd 每个连接都被重置，journal 里是 `parse_hostkeys: parse pubkey: unexpected internal error`：新版 `ssh-keygen -A` 会生成 `ssh_host_mldsa44_ed25519_key`，而 `sshd-session` 解析它失败。处理方式是删除该密钥、在 `sshd_config.d/10-apollo.conf` 固定 `HostKey` 白名单，并把单元里的 `ssh-keygen -A` 换成只生成 ed25519/ecdsa/rsa 的 `/usr/local/lib/apollo/sshd-keys`。
+
+### 受控升级的实际结果
+
+`sed` 插入 `IgnorePkg` 前用 `grep -q IgnorePkg` 判断，命中了配置文件里的注释行，忽略列表实际没有写入，因此 `pacman -Syu` 升级了全部 98 个包：systemd 261.2→263、openssh 10.4→10.6、openssl 3.6→4.1、glibc 2.43。实测 systemd 263 在这套 4.19 内核上仍为 `running`、失败单元 0 个，持久启动未受影响；但这属于计划外变更，后续若要复现应显式固定 `IgnorePkg`。
+
+### 已经跑通的图形路径
+
+- Mesa 26.3.3 的 GBM/DRM/EGL 可用，`MESA_LOADER_DRIVER_OVERRIDE=kms_swrast` 走 llvmpipe 软件渲染；`glmark2-es2-drm` 在 1080×2400 全省上下 29–66 FPS（`use-vbo`、`texture`、`shading`、`effect2d` 场景）。
+- seatd 原先以 226/NAMESPACE 退出（`ProtectProc=invisible` 在 4.19 上不成立），加了 drop-in 关闭该命名空间项后 `active`，`/run/seatd.sock` 就绪。
+- wlroots 合成器能驱动真实面板：`cage -d` 日志为 `connector DSI-1: Modesetting with 1080x2400 @ 55.762 Hz`；页面截图已归档在 `artifacts/p5-evidence/desktop-cage/cage-foot-dsi1.png`（foot 终端满屏，1080×2400）。
+
+### Hyprland 的阻塞点
+
+Hyprland 0.57.2（Aquamarine 0.16.0）已安装并能进入事件循环，但 Aquamarine 组装的 atomic 请求全部被这套 SDE 驱动以 EINVAL 拒绝（`atomic drm request: failed to commit: Invalid argument, flags: ATOMIC_ALLOW_MODESET ATOMIC_TEST_ONLY`），显示器尺寸最终为 0，`Monitor::CMonitorResources::initFB` 里的 `Render::IFramebuffer::alloc` 断言 `w>0 && h>0` 失败并 SIGABRT。已经排除的因素：
+
+- **连接器不是问题**。Aquamarine 日志里 `Connecting connector DSI-1, CRTC ID 129` 与 `Dumb modes: 4` 都正常，它确实接管了真实面板；`Virtual-1` 只是 writeback 连接器，禁用后崩溃点不变。
+- **启动画面占用的 CRTC 也不是唯一原因**。用 libdrm 的 `drmModeSetCrtc(fd, 129, 0, …)` 把启动画面关闭、encoder 28 的 crtc 归零后，提交仍然 EINVAL；Auto 选择的 CRTC 由 129 变为空闲后结果不变。
+- **提交参数开关无效**。`AQ_NO_MODIFIERS=1`、`AQ_NO_KMS_REQUIREMENT=1`、`AQ_NO_ATOMIC=1`（legacy 路径）分别与组合尝试，都在同一处断言退出。
+- 对照实验说明差异在 Aquamarine：同一内核、同一面板、同一 llvmpipe/kms_swrast 下，wlroots 的 `cage -d` 能成功 `Modesetting DSI-1 with 1080x2400 @ 55.762 Hz` 并出画面（截图见上）。
+
+因此下一步只有一条路：在设备上构建 Aquamarine 并从源码给 atomic 请求加插桩（列出每个 property 的 id/value 与内核返回位置），定位是哪一个属性或平面组合被 SDE 拒绝，再决定是补丁还是退回 wlroots 会话。设备侧可用 `systemd-run --uid=1001` 托管会话，`/usr/bin/Hyprland`、`hyprctl`、`grim`、`modetest`、python3+libdrm(ctypes) 都已就位；Hyprland 0.57 已改为 Lua 配置（`~/.config/hypr/hyprland.lua`），旧 `hyprland.conf` 不再被读取。
+
+### 插桩构建与真正的根因
+
+按上面的路子装好 `base-devel`、`cmake`、`hyprwayland-scanner` 后，把 Aquamarine 0.16.0 源码放到 `/root/aq`，在 `CDRMAtomicRequest::add()` 里记录每个属性、在 `commit()` 失败时把属性名与值 dump 到 `/tmp/apollo-aq-dump.log`。dump 直接给出了答案：
+
+- 被拒请求里同时包含 **connector 49 / CRTC 184 / plane 80**（`CRTC_W 4096`、`CRTC_H 2160`、`MODE_ID` 指向 4096×2160），以及 DSI-1 的 `CRTC 129`。也就是说 Aquamarine 把 SDE 的 writeback 连接器当成普通输出在配置。
+- 该连接器在 msm 驱动里注册的类型是 **`DRM_MODE_CONNECTOR_VIRTUAL`**（名字 `Virtual-1`），不是上游常见的 `WRITEBACK`，所以只过滤 `WRITEBACK` 不够。
+- 内核侧 `link-status` 之类属性都正常，唯独这条 writeback 管线无法 modeset，整条 atomic 请求因此 EINVAL；Hyprland 的显示器尺寸停在 0，才会在 `IFramebuffer::alloc` 断言。
+
+改法是在 `CDRMBackend::scanConnectors()` 里跳过 `VIRTUAL`/`WRITEBACK` 类型连接器，重新编译后把新库装到 `/usr/lib/libaquamarine.so.0.16.0`（原库备份为 `.orig`）。结果：
+
+- `apollo-hypr.service` 保持 `active`，dump 文件里**被拒请求为 0**；
+- `hyprctl monitors` 输出 `Monitor DSI-1 … 1080x2400@55.76200 at 0x0`，`physical size 70x154`；
+- `grim -o DSI-1` 成功抓图，画面是 Hyprland 桌面加一个 foot 终端窗口，见 `artifacts/p5-evidence/desktop-cage/hyprland-dsi1-foot.png` 与 `hyprland-dsi1-empty.png`。
+
+剩余问题换成了性能而非兼容性：llvmpipe 在 1080×2400 上渲染太慢，Hyprland 自带的渲染看门狗会弹出 emergency 覆盖层（截图顶部红条）。下一步可以降分辨率/刷新率、调大看门狗阈值，或评估 Turnip（`kgsl_dri.so` 已在 Mesa 里，但要走 Vulkan 才能用上 GPU）。
+
+设备侧新增文件：`/etc/pacman.conf`（沙箱与忽略项）、`/etc/ssh/sshd_config.d/10-apollo.conf`、`/etc/systemd/system/apollo-sshd.service`、`/usr/local/lib/apollo/sshd-keys`、`/etc/systemd/system/seatd.service.d/apollo.conf`；软件包 mesa、mesa-demos、glmark2、seatd、cage、foot、grim、hyprland、xdg-desktop-portal-hyprland、curl、git 等。全部改动只在 linux 分区与运行期，未刷写 boot/recovery/dtbo，未改分区表。125 项 Python 测试通过。
+
+下一步二选一：继续为 Aquamarine 打补丁让 Hyprland 认到 DSI-1，或先用 wlroots 会话（sway/cage）承载 Omarchy 风格配置并在文档中标注差异；两条路都需要先完成开机菜单与 KEXEC 验证，才谈刷入。
+
+## 第九轮：桌面稳定化、KEXEC 与开机双系统菜单
+
+### 顶部红条的真正来源
+
+上一轮把顶部红条归因于“渲染看门狗”。本轮逐项验证后确认：红条是 **配置错误覆盖层**，因为 `hyprland.lua` 里 `hl.monitor({ output = "Virtual-1", mode = "disable" })` 用了不存在的字段值，Hyprland 报 `hl.monitor: error applying field 'mode'` 并在顶部画出 “Your config has errors”。正确写法是 `disabled = true`。修掉后 `reserved` 由 `0 29 0 0` 变为 `0 0 0 0`，截图不再有红条。
+
+同一轮还确认了两件与性能无关的事：
+
+- 1080×2400 下 llvmpipe 并不慢：`glmark2-es2-drm` 各场景 62–66 FPS，终端与状态栏渲染流畅。
+- `MESA_LOADER_DRIVER_OVERRIDE=kgsl` 无效，EGL 仍回退到 llvmpipe；Mesa 26.3.3 在这套 4.19 msm 内核上没有可用的硬件 GL 路径，Turnip 需要 Vulkan，暂不启用。
+
+### 持久会话与桌面
+
+`apollo-hypr.service` 从 `systemd-run` 临时单元改为持久系统单元：`User=apollo`、`XDG_RUNTIME_DIR=/run/user/1001`、`LIBSEAT_BACKEND=seatd`、`MESA_LOADER_DRIVER_OVERRIDE=kms_swrast`、`AQ_NO_MODIFIERS=1`、`LANG=C.UTF-8`，`ExecStartPre` 先创建运行时目录再用 `/usr/local/lib/apollo/drm_disable_crtc.py 129` 释放启动画面占用的 CRTC。连续两次 `systemctl restart` 均为 `active`，`hyprctl monitors` 稳定输出 `1080x2400@55.76200`，`scale=2`。
+
+桌面层补了 waybar、hyprpaper、mako（Omarchy 风格的最小组合）：状态栏显示工作区、时钟、电量、网络与 CPU，壁纸 `wall0.png`，`SUPER+Q/C/V/F/M` 与工作区 1–5 绑定。截图见 `artifacts/p5-evidence/desktop-hypr/`。mako 在当前会话里未常驻，属已知小问题，不影响会话。
+
+### KEXEC
+
+> 本节结论已被第十轮推翻：当时 Fastboot 内存启动、boot 分区仍是 Android，`kexec -e` 之后的“回到 LineageOS”实际是看门狗复位后从 boot 分区正常启动 Android。刷入菜单镜像后才暴露 kexec 挂死。
+
+内核片段加入 `CONFIG_KEXEC=y`（`kernel/configs/persistent-fragment.config`），并把 `prepare_persistent.py` 的 `FORBIDDEN_ENABLED` 清空、`ALLOWED_CHANGES` 增加 `CONFIG_KEXEC`、`DERIVED_CHANGES` 增加 `CONFIG_KEXEC_CORE`/`CONFIG_CRASH_CORE`；`scripts/persistent_ramfs.py` 的 `FORBIDDEN` 同步清空。
+
+首次编译暴露了 vendor 树里的历史冲突：`arch/arm64/mm/proc.S` 定义两参数 `cpu_soft_restart()`（`proc-fns.h` 声明），而 `arch/arm64/kernel/cpu-reset.h` 提供四参数同名 static inline，`machine_kexec.c` 按四参数调用。KEXEC 关闭时两者都不参与编译，所以从未暴露。处理方式是把 inline 重命名为 `apollo_cpu_soft_restart()` 并改调用点，vendor 的两参数符号保持原样；改动并入 [p5-mountapi.patch](../kernel/p5-mountapi.patch)。
+
+新内核 `67331223…`（`CONFIG_KEXEC=y`）经 Fastboot 内存启动后：
+
+- `kexec -l /boot/android/kernel --initrd=… --dtb=… --command-line=…` 返回 0（`/proc/kcore` 缺失只导致 VA_BITS 警告）。
+- `kexec -e` 后整机进入 LineageOS，`sys.boot_completed=1`、内核变为 `4.19.325-cip136-st20-perf-g6b34d2476532`。
+- 载荷来自已验证备份 `backups/20261228T032658Z/boot.img`：[提取脚本](../scripts/prepare_kexec_payload.py) 写出 53,467,160 字节原始 ARM64 Image、1,317,517 字节 ramdisk 与原始 cmdline；DTB 用运行中的 `/sys/firmware/fdt`（单棵树，备份里的 boot.img dtb 段是 3 棵的 bundle，不能直接喂给 kexec）。
+
+### 开机菜单
+
+[apollo-menu.c](../menu/apollo-menu.c) 复用 [chooser.h](../initramfs/chooser.h) 的绘制与选择逻辑，通过 libdrm 申请 1080×2400 XRGB8888 dumb buffer 并 `drmModeSetCrtc` 上屏，evdev 读取并 `EVIOCGRAB` 抓取带音量键的输入设备，8 秒超时默认 LineageOS：选中 LineageOS 就 `kexec -l` + `kexec -e`，选中 Omarchy 直接退出让 `graphical.target` 继续启动 Hyprland；kexec 失败时记录到 `/boot/apollo-menu.log` 并退回 Omarchy，避免刷入后陷入重启循环。
+
+`apollo-menu.service` 使用 `ConditionKernelCommandLine=apollo.mode=root`，只在持久根模式出现，rescue 镜像不受影响；`/etc/apollo/menu.env` 保存 `APOLLO_MENU_TIMEOUT=8000`。
+
+验证结果：
+
+- **绘制**：`APOLLO_MENU_CAPTURE` 抓到的整帧与面板一致（`artifacts/p5-evidence/menu/menu-first-frame.png`），LINEAGEOS 高亮、OMARCHY 次行、底部进度条，颜色为深蓝底 + 薄荷绿。
+- **按键**：在 `/dev/uinput` 建虚拟键盘（必须先建、后启动选择器，否则 logind 会收到电源键），音量下 + 电源得到 `menu: omarchy selected` 并正常退出；音量上 + 电源得到 `menu: lineage selected` 并 kexec 回 LineageOS。
+- **开机默认路径**：菜单服务在真实启动中运行，日志为 `menu: start` → `menu: inputs=2` → `menu: lineage selected` → `lineage: image loaded, executing`，随后整机进入 Android。
+- **回归**：全程未写任何分区，`scripts/read_p5_probes.py p6-menu-verified` 输出 “All eight protected hashes match”（boot、recovery、dtbo 与五项 vbmeta）。
+
+### 事故与防护
+
+虚拟按键测试第一次执行时先启动选择器、后建虚拟键盘，选择器没有抓到这个设备，systemd-logind 收到 `KEY_POWER` 直接关机，设备一度无 adb/NCM 响应，长按电源后回到 Android，未造成分区改动。此后加入两点：测试脚本先建虚拟设备再启动选择器；`/etc/systemd/logind.conf.d/apollo.conf` 设 `HandlePowerKey=ignore`（电源键交给菜单与桌面，而不是 logind）。
+
+### 固化
+
+[build-rootfs-image.sh](../scripts/build-rootfs-image.sh) 新增 `desktop and boot menu layer` 段：pacman 沙箱与 DownloadUser、sshd 主机密钥白名单、seatd drop-in、logind 电源键、CRTC 释放脚本、`apollo-hypr.service`、Hyprland/waybar/hyprpaper/mako 配置、`apollo-menu.service` 与 `menu.env`，并支持 `--menu-binary` 与 `--android-boot` 两个 provision 输入（后者在第十轮由 kexec 载荷改为原厂 boot 镜像）。选择器在设备上用 [menu/build.sh](../menu/build.sh) 编译（依赖设备上的 libdrm）。
+
+设备侧新增：`/usr/local/bin/apollo-menu`、`/etc/systemd/system/apollo-menu.service`、`/etc/apollo/menu.env`、`/etc/systemd/logind.conf.d/apollo.conf`、`/boot/android/boot.img`、`/boot/menu-boot.img`，以及 Android 侧的 `/data/apollo/{omarchy-boot.img,to-omarchy.sh}`。软件包新增 kexec-tools、waybar、hyprpaper、mako。
+
+下一步只剩刷入本身：`boot` 分区刷入菜单镜像，`recovery`/`dtbo`/`vbmeta*` 不动，原 `boot` 备份可随时回刷。该步骤需要单独确认，尚未执行。
+
+## 第十轮：刷入、kexec 失效与四选项菜单
+
+### 刷入后 kexec 暴露真实状态
+
+`fastboot flash boot` 写入菜单镜像后，第一次冷启动停在菜单，超时选择 LineageOS 后黑屏、无 adb、无 SSH。长按电源回到菜单，再次超时又重复。`/boot/apollo-menu.log` 里连续出现十次 `menu: start` → `lineage selected` → `image loaded, executing`，说明每次都在 `kexec -e` 后整机复位，从 boot 分区重新进入 Linux，形成循环。
+
+由此确认第九轮“kexec 成功”的判断错误：那时 boot 分区还是 Android，任何复位都会回到 Android，与 kexec 成功无法区分。
+
+进一步实验：
+
+- **同内核自检**。把本内核的 `Image` 与 initramfs 放到 `/boot`，`kexec -l` 时在命令行加 `apollo.kexectest=1` 作为标记，`kexec -e` 后重新登录检查 `/proc/cmdline`。标记不存在，说明控制流没有进入新内核，复位来自 `machine_kexec()` 之后或硬件看门狗。
+- **根因方向**。这棵树是 4.19，`arch/arm64/kernel/relocate_kernel.S` 在跳转前把 `x0` 清零，`machine_kexec.c` 也没有 `kimage->arch.dtb`；arm64 早期 kexec 只为 ACPI 服务器设计，设备树系统拿不到 DTB。按 5.4 的做法补了“扫描 FDT 段、经 `x19` 保存 DTB、跳转前写入 `x0`”仍然黑屏复位（补丁在 [p5-mountapi.patch](../kernel/p5-mountapi.patch)），说明还有别的 vendor 相关差异。没有串口、没有 pstore 落地、msm_watchdog 会在挂死约 30 秒后复位，继续深挖的代价与收益不成比例。
+
+### 改为镜像交换
+
+菜单不再依赖 kexec，改成“写 boot 分区 + 重启”，完全走官方引导路径：
+
+| 选项 | 行为 |
+| --- | --- |
+| LINEAGEOS | 把 `/boot/android/boot.img`（原厂 boot 分区完整 128 MiB 备份）写回 `boot` 分区，逐块读回比对，成功后重启 |
+| OMARCHY | 直接退出，`graphical.target` 继续启动 Hyprland |
+| FASTBOOT | 向 misc 分区写 `boot-fastboot` 并重启 |
+| RECOVERY | 向 misc 分区写 `boot-recovery` 并重启 |
+
+细节与实测：
+
+- misc 命令只有 `boot-fastboot` 生效；`bootonce-bootloader` 被这套 ABL 忽略（写入成功、重启仍进 Linux）。`boot-recovery` 生效，重启后进入 LineageOS Recovery。
+- 写 boot 分区用 `O_RDWR|O_SYNC`，写完整块设备后 `fsync`，再逐块读回 `memcmp`。第一次实现用 `O_WRONLY` 打开导致读回 `EBADF`，写本身是完整的（分区散列与 `3a4f3bd7…` 的原厂值一致）。
+- 默认项改为 OMARCHY，8 秒超时也落到 OMARCHY。镜像交换下“默认 LineageOS”意味着每次开机都重写 boot、菜单随即消失，不可接受。
+- 从 Android 回到菜单由 `/data/apollo/to-omarchy.sh` 完成：把 `/data/apollo/omarchy-boot.img` 写回 boot 分区并重启。该镜像放在 data 分区，因为 Android 读不到 ext4 的 linux 分区。菜单镜像同时保留在 linux 分区 `/boot/menu-boot.img` 便于回滚。
+- 每次切换会重写 boot 分区（约 56 MiB），这是无 kexec 方案的固有代价；LineageOS 做 OTA 后需要重新把新的 boot 备份放到 `/boot/android/boot.img`。
+
+### 菜单交互
+
+[chooser.h](../initramfs/chooser.h) 扩到四项：音量下/上加一循环移动，电源键确认，触摸屏点按对应行即选中并确认（协议 B，单指，按 `ABS_MT_POSITION_Y` 的量程换算到面板 2400 像素）。默认高亮 OMARCHY，8 秒进度条走完即选 OMARCHY。`menu/apollo-menu.c` 负责 DRM 绘制、evdev 抓取（同时抓音量键设备与触摸屏）、动作执行与 `/boot/apollo-menu.log` 记录。
+
+### 验证矩阵
+
+| 场景 | 证据 |
+| --- | --- |
+| 四行菜单绘制 | `artifacts/p5-evidence/menu/menu-four-choices.png`（LINEAGEOS / OMARCHY / FASTBOOT / RECOVERY，OMARCHY 高亮） |
+| 音量键选择 | 虚拟键盘 1 次音量下 + 电源，日志 `fastboot: rebooting into the bootloader` |
+| 触摸选择 | 虚拟多点触控点按第 2/3 行，日志 `menu: tap on 2`、`menu: tap on 3` |
+| FASTBOOT | 点按后 `fastboot devices` 出现 `a704b5e6` |
+| RECOVERY | 点按后进入 LineageOS Recovery 界面（adb 显示未授权设备） |
+| LINEAGEOS | 写回原厂 boot 后重启，LineageOS 正常启动，`sys.boot_completed=1` |
+| OMARCHY | 超时与按键两条路径都进入 Hyprland，`systemctl is-active apollo-hypr` 为 active |
+| 从 Android 回到菜单 | 运行 `/data/apollo/to-omarchy.sh` 后重启，菜单出现并超时进入 Omarchy |
+
+回归：`tests/chooser_test.c` 覆盖四选项移动、确认、超时、时钟回退与行命中；125 个 Python 测试通过。
+
+### 当前设备状态
+
+`boot` 分区为菜单镜像（`b30d784c…`），`recovery`、`dtbo`、`vbmeta*` 未改动，Linux 根分区为持久系统。回退方式：`fastboot flash boot backups/20261228T032658Z/boot.img`（或在 Linux 内 `dd` 同一文件到 `/dev/disk/by-partlabel/boot`），随后设备恢复为纯 LineageOS。

@@ -102,9 +102,15 @@ def package(inputs, variant, image, workdir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--p5-spawn',action='store_true')
+    parser.add_argument('--p5-access',action='store_true')
     parser.add_argument('--p5-statx',action='store_true')
     parser.add_argument('--p5-tail',action='store_true')
+    parser.add_argument('--p5-mountapi',action='store_true')
+    parser.add_argument('--initramfs-name',default='')
     parser.add_argument('--output-name', default='persistent-boot')
+    parser.add_argument('--extra-cmdline', default='',
+                        help='validation-only suffix; the flashed images use none')
     args = parser.parse_args()
     if not args.output_name or any(ch not in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for ch in args.output_name):
         raise ValueError('Invalid artifact folder name')
@@ -114,11 +120,15 @@ def main():
     backup_path, backup = verified_backup('boot')
     _, dtbo = verified_backup('dtbo')
     original = parse(backup)
-    kernel_dir=ROOT/'artifacts'/('kernel-p5-statx' if args.p5_statx else 'kernel-persistent')
+    if args.p5_spawn: args.p5_access=True
+    if args.p5_access: args.p5_statx=True
+    kernel_dir=ROOT/'artifacts'/('kernel-p5-mountapi' if args.p5_mountapi else 'kernel-p5-spawn' if args.p5_spawn else 'kernel-p5-access' if args.p5_access else 'kernel-p5-statx' if args.p5_statx else 'kernel-persistent')
     kernel = (kernel_dir/'Image-UNTESTED').read_bytes()
     build = json.loads((kernel_dir/'kernel-build.json').read_text())
     audit = json.loads((kernel_dir/'config-audit.json').read_text())
-    if args.p5_statx and (not args.p5_tail or build['patch_sha256']!=sha((ROOT/'kernel/p5-statx.patch').read_bytes())):
+    if args.p5_mountapi and build['patch_sha256']!=sha((ROOT/'kernel/p5-mountapi.patch').read_bytes()):
+        raise ValueError('P5 mount-API patch mismatch')
+    if args.p5_statx and (not args.p5_tail or build['patch_sha256']!=sha((ROOT/('kernel/p5-spawn.patch' if args.p5_spawn else 'kernel/p5-access.patch' if args.p5_access else 'kernel/p5-statx.patch')).read_bytes())):
         raise ValueError('P5 diagnostic or statx patch mismatch')
     if sha(kernel) != build['image_sha256'] or len(kernel) != build['bytes']:
         raise ValueError('Kernel differs from its build record')
@@ -129,9 +139,18 @@ def main():
         raise ValueError('Persistent configuration changed after the audit')
     provision = load_provision(ROOT/'initramfs/root-provision.json')
     base_cmdline = json.loads((ROOT/'boot/candidate-plan.json').read_text())['cmdline']
-    ramfs=ROOT/'artifacts'/('persistent-p5-tail' if args.p5_tail else 'persistent-initramfs')
+    if args.initramfs_name:
+        if any(ch not in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for ch in args.initramfs_name):
+            raise ValueError('Invalid initramfs folder name')
+        ramfs=ROOT/'artifacts'/args.initramfs_name
+    else:
+        ramfs=ROOT/'artifacts'/('persistent-p5-mountapi' if args.p5_mountapi else 'persistent-p5-spawn' if args.p5_spawn else 'persistent-p5-access' if args.p5_access else 'persistent-p5-tail' if args.p5_tail else 'persistent-initramfs')
     if args.p5_tail:
         base_cmdline=base_cmdline.replace('panic=0','panic=10')+' systemd.log_target=kmsg systemd.show_status=1'
+    if args.extra_cmdline:
+        if any(ch not in 'abcdefghijklmnopqrstuvwxyz0123456789.-_= ' for ch in args.extra_cmdline):
+            raise ValueError('Invalid --extra-cmdline')
+        base_cmdline = (base_cmdline + ' ' + args.extra_cmdline).strip()
     geometry = arm64_header(kernel)
     if geometry['flags'] != arm64_header(payload(backup, original, 'kernel'))['flags']:
         raise ValueError('Raw ARM64 header flags differ from the original kernel')
@@ -171,6 +190,7 @@ def main():
                               'Persistent kernel re-enables UFS/SCSI writes',
                               'Must preserve Android, recovery and dtbo'])
     if args.p5_statx: manifest['kernel']['patch_sha256']=build['patch_sha256']
+    if args.extra_cmdline: manifest['extra_cmdline']=args.extra_cmdline
     (folder/'manifest.json').write_text(json.dumps(manifest, indent=2))
     for name in ('NOTICE', 'NOTICE.toolchain'):
         source = ramfs/name
