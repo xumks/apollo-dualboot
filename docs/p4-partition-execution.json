@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "role": "p4-partition-execution-record",
+  "date": "2026-12-29",
+  "status": "partition-layer-complete-rootfs-not-installed",
+  "authorized_by_user": {
+    "date": "2026-12-29",
+    "decision": "accept-possible-app-data-reinstall",
+    "destructive_scope": "shrink userdata and recreate it; linux partition empty"
+  },
+  "result": {
+    "gpt_entries": 35,
+    "userdata": [2883584, 32505855],
+    "linux": [32505856, 62201850],
+    "protective_mbr_unchanged": true,
+    "crc_valid_after_write": true,
+    "bootloader_sizes": {
+      "linux": 121634795520,
+      "userdata": 121332826112,
+      "super": 9126805504
+    },
+    "erased": ["userdata", "cache", "metadata"],
+    "first_boot_completed": true,
+    "data_kib": 118487040,
+    "data_gib": 113,
+    "crypto_state": "encrypted",
+    "linux_block_device": "/dev/block/sda35",
+    "ext4": {
+      "label": "omarchy-root",
+      "uuid": "394bf49f-d4a8-4577-bfef-06407f836dbb",
+      "blocks_4k": 29695995,
+      "mke2fs": "1.47.2",
+      "features_disabled": ["orphan_file"],
+      "created_from": "/data/local/tmp/mke2fs (system mke2fs blocked by SELinux e2fs_exec)"
+    },
+    "partuuid": "d94a27d6-877c-2755-af15-ff767edee3d5",
+    "provision_file_updated": true,
+    "root_restored": "magisk multiuser mode set to user-independent by the user",
+    "boot_partitions_reverified_after_wipe": true,
+    "selinux": "temporarily permissive for a mount probe, restored to enforcing by reboot"
+  },
+  "preflight": {
+    "device": "apollo",
+    "root_available_before_wipe": true,
+    "gpt_head_sha256": "c8336f32d5795b16ec9aff74b262a20d341a02ba64075900b8c8b111b2b84583",
+    "gpt_tail_sha256": "c536f08f849a7a7d1d3c8a2e67173769553dd99cfcde4ad4774d854970d4a547",
+    "boot_partitions_verified_unchanged": true
+  },
+  "write": {
+    "order": ["backup-gpt-tail", "readback-verify", "primary-gpt-head", "readback-verify"],
+    "tail_written_lba": [62201822, 62201855],
+    "head_written_lba": [0, 33],
+    "tail_readback_sha256": "12f96f5aa70541b88c0c5ca5fe273b3db72765c24d4e4ac77c839bc8f1727df4",
+    "head_readback_sha256": "97af9895a63c0c21e1d4e28f27e6d7888d1a779d998d48a22d1c0bba98974fba",
+    "on_device_parse": "local/20261229-p4/gpt-post-write.json",
+    "rationale": "backup table first so an interrupted primary write still lets the kernel fall back"
+  },
+  "data_preserved": {
+    "path": "local/p4-20261229-media",
+    "bytes": 5417031,
+    "contents": ["DCIM", "Pictures", "Documents", "Music"],
+    "other_data": "discarded under the user's authorization"
+  },
+  "outstanding": [
+    "ext4 cannot be mounted from the Android shell: mount -t ext4 always reports bad /etc/fstab, even under /data/adb",
+    "linux partition carries ext4 but no root filesystem; omarchy-boot.img and omarchy-rescue.img not rebuilt for the new provisioning",
+    "SELinux was briefly permissive for a mount probe; a reboot restored enforcing",
+    "device clock reset after metadata erase; expected to resync"
+  ],
+  "rollback": {
+    "gpt": "write back the two original 34-sector blobs; does not restore wiped data",
+    "current_effect": "would only restore the old userdata extent and leave 113 GiB unallocated; Android still boots"
+  },
+  "next": [
+    "provide a mountable environment for the linux partition (extended persistent initramfs or a PC-built image via fastboot flash linux)",
+    "install the Omarchy Mobile root filesystem (Arch Linux ARM64 base plus desktop stack)",
+    "rebuild omarchy-boot.img and omarchy-rescue.img with the provisioned PARTUUID and ext4 UUID",
+    "verify root mount and switch_root by fastboot boot, then return to Android",
+    "re-verify super metadata, GPT and boot partitions after an OTA"
+  ],
+  "related": {
+    "gpt_plan": "p3-gpt-plan.md",
+    "data_backup": "p3-data-backup.md",
+    "plan": "omarchy-persistent-plan.md",
+    "validation": "validation.md"
+  }
+}

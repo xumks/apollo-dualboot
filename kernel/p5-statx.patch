@@ -1,0 +1,94 @@
+--- a/fs/stat.c
++++ b/fs/stat.c
+@@ -19,6 +19,9 @@
+ #include <linux/compat.h>
+ 
+ #include <linux/uaccess.h>
++#include "mount.h"
++#define APOLLO_MOUNT_ROOT 0x2000ULL
++#define APOLLO_MNT_ID 0x1000U
+ #include <asm/unistd.h>
+ 
+ /**
+@@ -163,8 +166,8 @@
+  *
+  * 0 will be returned on success, and a -ve error code if unsuccessful.
+  */
+-int vfs_statx(int dfd, const char __user *filename, int flags,
+-	      struct kstat *stat, u32 request_mask)
++static int apollo_statx(int dfd, const char __user *filename, int flags,
++	      struct kstat *stat, u32 request_mask, u64 *mount_id)
+ {
+ 	struct path path;
+ 	int error = -EINVAL;
+@@ -187,13 +190,24 @@
+ 		goto out;
+ 
+ 	error = vfs_getattr(&path, stat, request_mask, flags);
+-	path_put(&path);
++	if (!error && mount_id) {
++        *mount_id = real_mount(path.mnt)->mnt_id;
++        stat->attributes_mask |= APOLLO_MOUNT_ROOT;
++        if (path.dentry == path.mnt->mnt_root)
++            stat->attributes |= APOLLO_MOUNT_ROOT;
++    }
++    path_put(&path);
+ 	if (retry_estale(error, lookup_flags)) {
+ 		lookup_flags |= LOOKUP_REVAL;
+ 		goto retry;
+ 	}
+ out:
+ 	return error;
++}
++int vfs_statx(int dfd, const char __user *filename, int flags,
++	      struct kstat *stat, u32 request_mask)
++{
++    return apollo_statx(dfd, filename, flags, stat, request_mask, NULL);
+ }
+ EXPORT_SYMBOL(vfs_statx);
+ 
+@@ -518,7 +532,7 @@
+ #endif /* __ARCH_WANT_STAT64 || __ARCH_WANT_COMPAT_STAT64 */
+ 
+ static noinline_for_stack int
+-cp_statx(const struct kstat *stat, struct statx __user *buffer)
++cp_statx(const struct kstat *stat, struct statx __user *buffer, u64 mount_id)
+ {
+ 	struct statx tmp;
+ 
+@@ -547,6 +561,10 @@
+ 	tmp.stx_rdev_minor = MINOR(stat->rdev);
+ 	tmp.stx_dev_major = MAJOR(stat->dev);
+ 	tmp.stx_dev_minor = MINOR(stat->dev);
++    BUILD_BUG_ON(offsetof(struct statx, __spare2) != 0x90);
++    BUILD_BUG_ON(sizeof(struct statx) != 256);
++    tmp.__spare2[0] = mount_id;
++    tmp.stx_mask |= APOLLO_MNT_ID;
+ 
+ 	return copy_to_user(buffer, &tmp, sizeof(tmp)) ? -EFAULT : 0;
+ }
+@@ -570,16 +588,18 @@
+ 	struct kstat stat;
+ 	int error;
+ 
+-	if (mask & STATX__RESERVED)
++	u64 mount_id = 0;
++
++    if (mask & STATX__RESERVED)
+ 		return -EINVAL;
+ 	if ((flags & AT_STATX_SYNC_TYPE) == AT_STATX_SYNC_TYPE)
+ 		return -EINVAL;
+ 
+-	error = vfs_statx(dfd, filename, flags, &stat, mask);
+-	if (error)
+-		return error;
+-
+-	return cp_statx(&stat, buffer);
++	error = apollo_statx(dfd, filename, flags, &stat, mask, &mount_id);
++	if (error)
++		return error;
++
++	return cp_statx(&stat, buffer, mount_id);
+ }
+ 
+ #ifdef CONFIG_COMPAT

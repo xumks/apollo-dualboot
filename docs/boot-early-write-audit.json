@@ -1,0 +1,1472 @@
+{
+  "source_commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "config_sha256": "9ad5bf22cd0da5a5ede8182dc363998ce46a073a2ec2749be51a9a6028beb9aa",
+  "kernel_profile": {
+    "required_missing_or_modular": {},
+    "disallowed_storage": {},
+    "controller_glue_candidates": {
+      "CONFIG_USB_DWC3_MSM": "y",
+      "CONFIG_USB_DWC3_QCOM": "y"
+    },
+    "peripheral_mode_configured": true,
+    "profile_eligible": true,
+    "note": "Config evidence only; does not prove pre-PID1 or firmware no-write behavior"
+  },
+  "groups": {
+    "pid1_boundary": {
+      "assessment": "Driver initcalls can execute before the initramfs PID 1 inventory guard.",
+      "files": {
+        "init/main.c": "7be87059ca76ccee426bf44cc0ac7b477a41b35504d44a2e1107f5e7ca0dbd91"
+      },
+      "missing": [],
+      "selected_matches": [
+        {
+          "path": "init/main.c",
+          "line": 981
+        },
+        {
+          "path": "init/main.c",
+          "line": 996
+        },
+        {
+          "path": "init/main.c",
+          "line": 1004
+        },
+        {
+          "path": "init/main.c",
+          "line": 1027
+        },
+        {
+          "path": "init/main.c",
+          "line": 1036
+        },
+        {
+          "path": "init/main.c",
+          "line": 1040
+        },
+        {
+          "path": "init/main.c",
+          "line": 1050
+        },
+        {
+          "path": "init/main.c",
+          "line": 1090
+        },
+        {
+          "path": "init/main.c",
+          "line": 1109
+        },
+        {
+          "path": "init/main.c",
+          "line": 1123
+        },
+        {
+          "path": "init/main.c",
+          "line": 1129
+        },
+        {
+          "path": "init/main.c",
+          "line": 1130
+        },
+        {
+          "path": "init/main.c",
+          "line": 1131
+        },
+        {
+          "path": "init/main.c",
+          "line": 1132
+        },
+        {
+          "path": "init/main.c",
+          "line": 1139
+        },
+        {
+          "path": "init/main.c",
+          "line": 1172
+        }
+      ],
+      "match_count": 16,
+      "exhaustive": false
+    },
+    "pmic_fuel_gauge": {
+      "assessment": "Retained fuel-gauge paths can change PMIC SDAM state. Not UFS user-sector writes.",
+      "files": {
+        "drivers/power/supply/qcom/qpnp-fg-gen4.c": "0f5676829cb2a40daa191a456998c700d744afe8346e07dd3c7af2a7e8685957"
+      },
+      "missing": [],
+      "selected_matches": [
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 1413
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 1421
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 1556
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 2590
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 2600
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 2641
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 2649
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 2661
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 2670
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 2719
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 7351
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+          "line": 7734
+        }
+      ],
+      "match_count": 12,
+      "exhaustive": false
+    },
+    "charger_registers": {
+      "assessment": "Retained charger probe/configuration writes PMIC registers; physical effects cannot be excluded offline.",
+      "files": {
+        "drivers/power/supply/qcom/qpnp-smb5.c": "f1f866321bd0d6ab4fb9dff930bf7075d6e5cc8b0de00159c1b0070e116bf41a"
+      },
+      "missing": [],
+      "selected_matches": [
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 456
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 1409
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 2702
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3550
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3560
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3569
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3578
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3590
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3606
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3616
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3628
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3645
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3656
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3666
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3676
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3728
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3734
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3748
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3768
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3811
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3821
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3850
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3868
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3882
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3890
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3900
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3920
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 3957
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4041
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4046
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4089
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4195
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4202
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4218
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4231
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4243
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4266
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4271
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4276
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4281
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4286
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4298
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4316
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4324
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4360
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 4974
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 5029
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 5038
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 5207
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 5227
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 5231
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 5235
+        },
+        {
+          "path": "drivers/power/supply/qcom/qpnp-smb5.c",
+          "line": 5251
+        }
+      ],
+      "match_count": 53,
+      "exhaustive": false
+    },
+    "restart_and_boot_reason": {
+      "assessment": "Restart/fault and boot-reason paths may touch PMIC or firmware state. Registration is not evidence of an actual reset.",
+      "files": {
+        "drivers/power/reset/msm-poweroff.c": "09e968e8890300d79e1fd612f0173e401b1e3b61e168631339484915b481d224",
+        "drivers/power/reset/Makefile": "f04bcf0cc8ca2323d7b39ba13598fa6c5fe52deaf488daa26e4941e997ab4ff2",
+        "drivers/input/misc/qpnp-power-on.c": "c8d019fb550fa56ac77feed545f89328107de40ace6ce78aab438e1667c13911"
+      },
+      "missing": [],
+      "selected_matches": [
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 25
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 26
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 44
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 45
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 46
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 52
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 53
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 54
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 55
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 59
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 66
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 67
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 70
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 71
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 72
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 73
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 74
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 93
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 95
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 97
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 100
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 102
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 104
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 108
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 110
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 119
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 120
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 121
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 136
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 144
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 147
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 149
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 155
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 157
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 162
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 166
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 170
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 171
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 173
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 174
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 178
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 182
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 185
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 187
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 190
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 194
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 196
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 198
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 201
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 204
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 212
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 217
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 221
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 228
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 229
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 230
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 234
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 239
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 241
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 242
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 303
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 307
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 308
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 310
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 312
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 314
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 319
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 320
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 323
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 324
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 327
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 331
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 334
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 362
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 367
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 370
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 379
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 385
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 396
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 398
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 406
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 410
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 411
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 414
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 418
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 424
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 428
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 431
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 440
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 446
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 449
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 456
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 462
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 464
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 466
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 476
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 481
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 483
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 488
+        },
+        {
+          "path": "drivers/power/reset/msm-poweroff.c",
+          "line": 491
+        }
+      ],
+      "match_count": 185,
+      "exhaustive": false
+    },
+    "persistent_ram_logs": {
+      "assessment": "ramoops/pstore retains data in reserved RAM across some resets; it is not a UFS filesystem.",
+      "files": {
+        "fs/pstore/ram.c": "f09dd73fe6f1ba8316187ac663b314647ed9e258464aac5a05bb48ec104dc0fd"
+      },
+      "missing": [],
+      "selected_matches": [
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 48
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 49
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 50
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 96
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 106
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 121
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 279
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 374
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 389
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 404
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 457
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 472
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 716
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 727
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 762
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 764
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 772
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 773
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 783
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 792
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 800
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 801
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 831
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 853
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 867
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 913
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 952
+        },
+        {
+          "path": "fs/pstore/ram.c",
+          "line": 993
+        }
+      ],
+      "match_count": 28,
+      "exhaustive": false
+    },
+    "subsystem_firmware": {
+      "assessment": "Subsystem/secure-firmware calls have side effects beyond what the block-device guard can prove.",
+      "files": {
+        "drivers/soc/qcom/peripheral-loader.c": "4eb33dcd873f7b1089537ecdbf4eac3acc870c06a596756a87e7937875118be4",
+        "drivers/soc/qcom/subsys-pil-tz.c": "de72b940c8c17cac62d5436a94ac7fac3ba20939bd15227d7ed11b1f3ffedb5a",
+        "drivers/soc/qcom/pil-q6v5.c": "58c0ccd705cd2e8629dfbdd094e6396b8abdc6db0ce4a6ac142d5aa2c0cf6c4c",
+        "drivers/soc/qcom/subsystem_restart.c": "4c23f26f3273b2eef289c92bdabc4b63f1bb767c3b61abbd54f36a06910c77e9"
+      },
+      "missing": [],
+      "selected_matches": [
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 29
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 552
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 589
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 1033
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 1132
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 1249
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 1369
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 1370
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 1373
+        },
+        {
+          "path": "drivers/soc/qcom/peripheral-loader.c",
+          "line": 1378
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 21
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 23
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 117
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 139
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 162
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 163
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 164
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 165
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 168
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 169
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 170
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 172
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 176
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 179
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 180
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 181
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 184
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 187
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 191
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 192
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 194
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 198
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 200
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 201
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 202
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 203
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 206
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 213
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 214
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 216
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 217
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 218
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 613
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 616
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 628
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 635
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 644
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 646
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 649
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 652
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 659
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 661
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 670
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 672
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 676
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 679
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 683
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 684
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 692
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 704
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 706
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 708
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 712
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 724
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 726
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 748
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 750
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 763
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 776
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 778
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 786
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 788
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 792
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 798
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 907
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 921
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 925
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 1034
+        },
+        {
+          "path": "drivers/soc/qcom/subsys-pil-tz.c",
+          "line": 1141
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 27
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 40
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 69
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 163
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 164
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 173
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 498
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 740
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 791
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 803
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1068
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1166
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1178
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1189
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1208
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1212
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1248
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1255
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1257
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1265
+        },
+        {
+          "path": "drivers/soc/qcom/subsystem_restart.c",
+          "line": 1269
+        }
+      ],
+      "match_count": 110,
+      "exhaustive": false
+    },
+    "usermode_helpers": {
+      "assessment": "An empty static usermode-helper path is configured; archive has no module or firmware helper programs.",
+      "files": {
+        "kernel/umh.c": "5d14217d343698292f5a62f468d1d8d1a8f7dffaa91a63080fcabb1d0ba79d0c"
+      },
+      "missing": [],
+      "selected_matches": [
+        {
+          "path": "kernel/umh.c",
+          "line": 51
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 64
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 115
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 121
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 132
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 138
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 146
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 156
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 184
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 190
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 198
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 208
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 332
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 370
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 380
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 393
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 395
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 396
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 398
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 412
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 425
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 428
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 433
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 445
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 448
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 483
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 496
+        },
+        {
+          "path": "kernel/umh.c",
+          "line": 508
+        }
+      ],
+      "match_count": 28,
+      "exhaustive": false
+    }
+  },
+  "key_config": {
+    "CONFIG_PSTORE_RAM": "y",
+    "CONFIG_PSTORE_PMSG": "n",
+    "CONFIG_NVMEM_SPMI_SDAM": "y",
+    "CONFIG_QPNP_FG_GEN4": "y",
+    "CONFIG_QPNP_SMB5": "y",
+    "CONFIG_POWER_RESET_QCOM": "y",
+    "CONFIG_MSM_SUBSYSTEM_RESTART": "y",
+    "CONFIG_MSM_PIL": "y",
+    "CONFIG_QCOM_SCM_DOWNLOAD_MODE_DEFAULT": "n",
+    "CONFIG_STATIC_USERMODEHELPER": "y",
+    "CONFIG_STATIC_USERMODEHELPER_PATH": "\"\"",
+    "CONFIG_PANIC_TIMEOUT": "-1",
+    "CONFIG_CMDLINE": "\"cgroup_disable=pressure ramoops_memreserve=4M\"",
+    "CONFIG_CMDLINE_EXTEND": "y"
+  },
+  "no_persistent_write_guarantee": false,
+  "exact_xiaomi_abl_source_available": false,
+  "unresolved": [
+    "Exact Xiaomi ABL handling and any pre-kernel persistent updates",
+    "Secure firmware, watchdog, PMIC NVMEM and fault paths",
+    "Runtime DTB/DTBO choice, load addresses, board power state and firmware availability"
+  ],
+  "runtime_ready": false,
+  "device_commands_run": false
+}

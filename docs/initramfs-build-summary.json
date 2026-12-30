@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-28",
+  "archive_size": 899575,
+  "archive_sha256": "63ed0d45109901704bbdafe6812a820d7284e7cd84b1b0ec4b8bf615731cfe65",
+  "init_sha256": "a9988797fec7543beccd92ab4378d8dec2a55be26af4f6de11ef5b0e28b84a67",
+  "source_sha256": "90d52017429569513600ff0c085ee01290745fb9a5db8fd2c43ed6e3aed46bf5",
+  "target": "aarch64-linux-android28",
+  "ndk": "28.2.13676358",
+  "tests_passed": 25,
+  "repeat_build_identical": true,
+  "archive_check_ok": true,
+  "runtime_ready": false,
+  "device_commands_run": false
+}

@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: MIT
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0,std430) buffer Target { uint pixel[]; };
+layout(push_constant) uniform Animation { uint frame,cx,cy,mx,my,clicks; };
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    uint c=0x08132du+uint(p.y/60)*0x010102u;
+    if ((p.x+p.y+int(frame)*6)%160<3) c=0x375983u;
+    ivec2 a=p-ivec2(80,500),b=p-ivec2(360,1000);
+    if(a.x>=0 && a.x<640 && a.y>=0 && a.y<800)
+        c=pixel[1088*2400+a.y*640+a.x];
+    if(b.x>=0 && b.x<640 && b.y>=0 && b.y<800){
+        c=pixel[1088*2400+640*800+b.y*640+b.x];
+        ivec2 d=b-ivec2(mx,160u+my*600u/800u),m=b-ivec2(cx,160u+cy*600u/800u);
+        if(max(abs(d.x),abs(d.y))<34)c=0xffdf62u;
+        if(m.x*m.x+m.y*m.y<484)c=0xffffffu;
+        if(b.y<120)c=pixel[1088*2400+640*800+b.y*640+b.x];
+    }
+    if(p.y>=1860 && p.y<1940 && p.x>=360 && p.x<1000)c=clicks%2==0?0x18e8ffu:0xff9844u;
+    if(p.y>=2352)c=p.x*240<(int(frame)+1)*1080?0x18e8ffu:0x112244u;
+    if(p.y==0 && p.x==0)c=0x120000u+frame;
+    pixel[p.y*1088+p.x]=c;
+}

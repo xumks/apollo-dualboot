@@ -1,0 +1,135 @@
+{
+  "recorded_utc": "2026-12-28T14:20:02.867348+00:00",
+  "stage": "TEST_ONLY live validation; forward configuration rejected",
+  "diagnostic_image_sha256": "47e1d731aa1c41e152d3c22a43353ec505b4ee7e3d864d570047a7e5e75c03df",
+  "ncm_verified": true,
+  "drm_query_verified": true,
+  "kgsl_query_verified": true,
+  "forward_atomic_check_passed": false,
+  "forward_errno": 22,
+  "restore_atomic_check_passed": true,
+  "restore_errno": 0,
+  "overall_atomic_checks_passed": false,
+  "selected_pipeline": {
+    "stage": "kms-colour-bars",
+    "passed": false,
+    "test_only_passed": false,
+    "display_changed": false,
+    "restored": false,
+    "failure": "TEST_ONLY",
+    "errno": 22,
+    "forward_test_errno": 22,
+    "restore_test_errno": 0,
+    "connector_id": 29,
+    "crtc_id": 184,
+    "plane_id": 58,
+    "pitch": 4352
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "kms": {
+        "stage": "kms-colour-bars",
+        "passed": false,
+        "test_only_passed": false,
+        "display_changed": false,
+        "restored": false,
+        "failure": "TEST_ONLY",
+        "errno": 22
+      },
+      "worker_exit_code": 1,
+      "status_samples": 39,
+      "first_remaining_seconds": 176,
+      "last_remaining_seconds": 3,
+      "android_completed_monitor_seconds": 213.69,
+      "return_post_attempts": 0,
+      "automatic_return": true,
+      "hash_checks": {
+        "before": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        },
+        "after": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "kms": {
+        "stage": "kms-colour-bars",
+        "passed": false,
+        "test_only_passed": false,
+        "display_changed": false,
+        "restored": false,
+        "failure": "TEST_ONLY",
+        "errno": 22,
+        "forward_test_errno": 22,
+        "restore_test_errno": 0,
+        "connector_id": 29,
+        "crtc_id": 184,
+        "plane_id": 58,
+        "pitch": 4352
+      },
+      "worker_exit_code": 1,
+      "status_samples": 39,
+      "first_remaining_seconds": 177,
+      "last_remaining_seconds": 1,
+      "android_completed_monitor_seconds": 216.16,
+      "return_post_attempts": 0,
+      "automatic_return": true,
+      "hash_checks": {
+        "before": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        },
+        "after": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        }
+      }
+    }
+  ],
+  "parent_deadline_seconds": 180,
+  "automatic_return_verified": true,
+  "lineage_boot_completed": true,
+  "final_adb_uid": 2000,
+  "display_candidate_booted": false,
+  "real_modeset_performed": false,
+  "real_restore_performed": false,
+  "desktop_started": false,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "existing_dtbo_preserved": true,
+  "next_step": "Offline SDE atomic-property/mode/framebuffer compatibility review; do not advance to a real display commit.",
+  "limitations": [
+    "EINVAL identifies a rejected configuration, not its precise cause.",
+    "Restoration TEST_ONLY success is not a real scanout restoration test.",
+    "Eight startup-partition hashes do not attest all persistent hardware or user-data state."
+  ]
+}

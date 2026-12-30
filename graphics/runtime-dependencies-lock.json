@@ -1,0 +1,149 @@
+{
+  "origin": "Ubuntu signed noble/noble-updates/noble-security arm64 repositories",
+  "packages": [
+    {
+      "package": "libatomic1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "arm64",
+      "archive": "libatomic1_14.2.0-4ubuntu2~24.04.2_arm64.deb",
+      "bytes": 11602,
+      "sha256": "35d7ecdc48adf16588aaff2e502e1ad524adc122bdeb2a77671582b33f6ef5e6"
+    },
+    {
+      "package": "libc6-dev",
+      "version": "2.39-0ubuntu8.14",
+      "architecture": "arm64",
+      "archive": "libc6-dev_2.39-0ubuntu8.14_arm64.deb",
+      "bytes": 1596284,
+      "sha256": "eea9ddd3a14d97656893ff2c34116e7f9e0931b272eb92147f7d805b7d9b15da"
+    },
+    {
+      "package": "libc6",
+      "version": "2.39-0ubuntu8.14",
+      "architecture": "arm64",
+      "archive": "libc6_2.39-0ubuntu8.14_arm64.deb",
+      "bytes": 2781230,
+      "sha256": "c19b04f568eb86e020b2f5e6726e4c6a28409855fbc0eacd9bdaa9e43be92c2c"
+    },
+    {
+      "package": "libdrm-dev",
+      "version": "2.4.125-1ubuntu0.1~24.04.2",
+      "architecture": "arm64",
+      "archive": "libdrm-dev_2.4.125-1ubuntu0.1~24.04.2_arm64.deb",
+      "bytes": 349632,
+      "sha256": "892633787d2810eb326e3b3dc5ef43cc61fa5b58efdd8474cef71a7c706d8220"
+    },
+    {
+      "package": "libdrm2",
+      "version": "2.4.125-1ubuntu0.1~24.04.2",
+      "architecture": "arm64",
+      "archive": "libdrm2_2.4.125-1ubuntu0.1~24.04.2_arm64.deb",
+      "bytes": 42898,
+      "sha256": "6ed8a3f9da5fdc36a289503341a608c21fb33b77acf1604c83265c3f70ca9018"
+    },
+    {
+      "package": "libelf-dev",
+      "version": "0.190-1.1ubuntu0.2",
+      "architecture": "arm64",
+      "archive": "libelf-dev_0.190-1.1ubuntu0.2_arm64.deb",
+      "bytes": 72238,
+      "sha256": "415449579a057e4c9bdd871a415dc5454f00d6f4b48f87831484992de95e2477"
+    },
+    {
+      "package": "libelf1t64",
+      "version": "0.190-1.1ubuntu0.2",
+      "architecture": "arm64",
+      "archive": "libelf1t64_0.190-1.1ubuntu0.2_arm64.deb",
+      "bytes": 58636,
+      "sha256": "10ea480f1dffd40caf87639a0685d5b6a99dbb1649d4f2326cc1c1b21a320a50"
+    },
+    {
+      "package": "libexpat1-dev",
+      "version": "2.6.1-2ubuntu0.10",
+      "architecture": "arm64",
+      "archive": "libexpat1-dev_2.6.1-2ubuntu0.10_arm64.deb",
+      "bytes": 140746,
+      "sha256": "3540a2ce8a3b42ebcda3043bc7b220aa23aee18608a5d9b92d6d2fa65cfff261"
+    },
+    {
+      "package": "libexpat1",
+      "version": "2.6.1-2ubuntu0.10",
+      "architecture": "arm64",
+      "archive": "libexpat1_2.6.1-2ubuntu0.10_arm64.deb",
+      "bytes": 94642,
+      "sha256": "dcea95e61dec638f961dda159f72932afca6462643190722827a92c18afdf193"
+    },
+    {
+      "package": "libgcc-s1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "arm64",
+      "archive": "libgcc-s1_14.2.0-4ubuntu2~24.04.2_arm64.deb",
+      "bytes": 61874,
+      "sha256": "4523d90c86019f5c8c2306694e9406af7e52c77b4ec49712e6a289206bbfd26f"
+    },
+    {
+      "package": "libstdc++6",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "architecture": "arm64",
+      "archive": "libstdc++6_14.2.0-4ubuntu2~24.04.2_arm64.deb",
+      "bytes": 751100,
+      "sha256": "6ddb542639adfbdc851585c20e6bf26c3df8ef5d05f250859fff0d2892348d20"
+    },
+    {
+      "package": "libvulkan-dev",
+      "version": "1.3.275.0-1build1",
+      "architecture": "arm64",
+      "archive": "libvulkan-dev_1.3.275.0-1build1_arm64.deb",
+      "bytes": 1238924,
+      "sha256": "0a56e9e45fa086fd5959d5fe3d55a32c959048a9ff92cb79a364aad43fdf1e7b"
+    },
+    {
+      "package": "libvulkan1",
+      "version": "1.3.275.0-1build1",
+      "architecture": "arm64",
+      "archive": "libvulkan1_1.3.275.0-1build1_arm64.deb",
+      "bytes": 149690,
+      "sha256": "9459488a53ead304d00587c874f9b31d56d59c9aeae5c46b6f78801a89d53e63"
+    },
+    {
+      "package": "libzstd-dev",
+      "version": "1.5.5+dfsg2-2ubuntu0.1",
+      "architecture": "arm64",
+      "archive": "libzstd-dev_1.5.5+dfsg2-2ubuntu0.1_arm64.deb",
+      "bytes": 343916,
+      "sha256": "9423d497ee4f14faa397f4970e1d74d08e3848f82d12998226ec85c5f16c89cd"
+    },
+    {
+      "package": "libzstd1",
+      "version": "1.5.5+dfsg2-2ubuntu0.1",
+      "architecture": "arm64",
+      "archive": "libzstd1_1.5.5+dfsg2-2ubuntu0.1_arm64.deb",
+      "bytes": 271650,
+      "sha256": "6d62f40da7c3602f0faf0d375954f4e18bdb99ce635943b5d7c664bec567fb19"
+    },
+    {
+      "package": "linux-libc-dev",
+      "version": "6.8.0-163.163",
+      "architecture": "arm64",
+      "archive": "linux-libc-dev_6.8.0-163.163_arm64.deb",
+      "bytes": 1690754,
+      "sha256": "f9fcfa6fb2aad3197ddd741f58e0103abd2927433633e8016ad1548f0a1e6242"
+    },
+    {
+      "package": "zlib1g-dev",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "architecture": "arm64",
+      "archive": "zlib1g-dev_1%3a1.3.dfsg-3.1ubuntu2.3_arm64.deb",
+      "bytes": 893626,
+      "sha256": "5ad30e35e9bb0a66a1af4d1bac3d9f2035658040affec533e058001259e2796f"
+    },
+    {
+      "package": "zlib1g",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "architecture": "arm64",
+      "archive": "zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_arm64.deb",
+      "bytes": 62084,
+      "sha256": "84536bcf440cf0f988899b24b6c7df32cb9ff9f0dfa97d5e7efcc2dc088d15dc"
+    }
+  ]
+}

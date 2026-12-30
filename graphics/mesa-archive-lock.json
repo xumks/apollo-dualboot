@@ -1,0 +1,9 @@
+{
+  "repository": "https://gitlab.freedesktop.org/mesa/mesa",
+  "mirror": "https://github.com/mirror/mesa",
+  "commit": "e24dc5bd1e7fe6101bdc866fb16a15a8fcae1aae",
+  "url": "https://codeload.github.com/mirror/mesa/tar.gz/e24dc5bd1e7fe6101bdc866fb16a15a8fcae1aae",
+  "archive": "mesa-e24dc5bd1e7fe6101bdc866fb16a15a8fcae1aae.tar.gz",
+  "bytes": 120240708,
+  "sha256": "b69bee86b1fb6110392ec33155ef6535d1e7345e051edf4f8380e02e01b3e973"
+}

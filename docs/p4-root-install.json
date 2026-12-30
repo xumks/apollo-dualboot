@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "role": "p4-root-install-and-first-userspace-boot",
+  "date": "2026-12-29",
+  "decision": {
+    "install_channel": "pc-side-ext4-image-plus-fastboot-flash",
+    "superseded_option": "initramfs install channel",
+    "reason": "WSL2 provides mke2fs 1.47.0 with -d/-U/-O, resize2fs, debugfs, tar and network access to mirror.archlinuxarm.org",
+    "user_confirmed": true,
+    "install_channel_writes": ["linux partition only"]
+  },
+  "rootfs": {
+    "source_tarball": "ArchLinuxARM-aarch64-latest.tar.gz",
+    "source_url": "http://mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+    "source_bytes": 829367415,
+    "source_sha256": "42a4eeaa038994ffd31fa173256ef2f0ef511358eeb41b9ea1f8626391b9b319",
+    "image_bytes": 121634795520,
+    "image_sha256": "3c4d94f2fee05f2d7714638c4fe52f1a9bfa67af7623fe340835c948cae18818",
+    "blocks": 29695995,
+    "block_size": 4096,
+    "partition_bytes_reported_by_fastboot": 121634795520,
+    "label": "omarchy-root",
+    "ext4_uuid": "394bf49f-d4a8-4577-bfef-06407f836dbb",
+    "gpt_partuuid": "d94a27d6-877c-2755-af15-ff767edee3d5",
+    "inode_capacity": 1059376,
+    "staged_entries": 49107,
+    "used_blocks": 705502,
+    "features": "has_journal ext_attr resize_inode dir_index filetype extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum",
+    "orphan_file": false,
+    "e2fsck_clean": true,
+    "customisations": ["/etc/fstab PARTUUID root line", "/etc/hostname=apollo", "/etc/apollo/INSTALL-ORIGIN"],
+    "ownership_preserved": {"sample": "/usr/bin/passwd", "mode": "04755", "owner": "0:0"},
+    "missing_file_capabilities": "GNU tar ignored LIBARCHIVE.xattr.security.capability entries"
+  },
+  "sparse_images": {
+    "omarchy-root.simg": {
+      "bytes": 2028148032,
+      "sha256": "6303ac852e430ac0738c0883265c01240d5e10894c39974584ed08e5cbc04a3f",
+      "roundtrip_identical": true
+    },
+    "omarchy-root-probe.simg": {
+      "bytes": 2028152128,
+      "sha256": "7b782c14ab26364b233066e8338c1f319f0e76f440a0a731ab4d4de42784ead8",
+      "roundtrip_identical": false,
+      "note": "probe variant adds apollo-probe.service (sleep 25 then systemctl reboot); roundtrip was verified for the production archive only"
+    },
+    "format": "android-sparse",
+    "encoder": "scripts/sparse_image.py",
+    "chunk_types": ["RAW", "FILL", "DONTCARE"]
+  },
+  "boot_images": {
+    "omarchy-boot.img": {
+      "bytes": 55799808,
+      "sha256": "819cf37bdc8a4a1d9b7c7827327938c04181eb7adc556a1a30884b4b7e0d60a6",
+      "cmdline_suffix": "apollo.mode=root"
+    },
+    "omarchy-rescue.img": {
+      "bytes": 55799808,
+      "sha256": "461f3b3ab1a0ecde975e382bc54bb276443ac0f69396f8e9266fefc51a8bb8cc",
+      "cmdline_suffix": "apollo.mode=rescue"
+    },
+    "path": "artifacts/persistent-boot-provisioned",
+    "note": "rebuild after the journal-replay policy change; these are the images used for the dirty-volume verification"
+  },
+  "device_actions": [
+    {"step": "adb reboot bootloader", "write": false},
+    {"step": "fastboot getvar partition-size:linux", "value": "0x1C51FFB000", "write": false},
+    {"step": "fastboot getvar partition-type:linux", "value": "raw", "write": false},
+    {"step": "fastboot flash linux omarchy-root-probe.simg", "write": true, "target": "linux", "seconds": 52.6, "sparse_parts": 3},
+    {"step": "fastboot flash linux omarchy-root.simg", "write": true, "target": "linux", "seconds": 53.5, "sparse_parts": 3},
+    {"step": "fastboot boot omarchy-boot.img", "write": false, "seconds": 41.5}
+  ],
+  "boot_verification": {
+    "verdict": "root mount and switch_root verified",
+    "evidence": {
+      "probe_image": "systemd reached sysinit.target and apollo-probe.service ran systemctl reboot",
+      "superblock_after": {
+        "s_mnt_count": 1,
+        "s_mtime_set": true,
+        "s_state": "clean",
+        "incompat": "0x000002c2",
+        "recover_bit": false,
+        "interpretation": "root was mounted read-write and shut down cleanly by systemd"
+      },
+      "production_image": "no rescue after more than 4 minutes; device kept running in Linux",
+      "time_to_sysinit_seconds_approx": 420
+    },
+    "pstore_available": false,
+    "console_available": false,
+    "adb_in_linux": false
+  },
+  "defects_fixed": [
+    {
+      "id": "sysfs-newline",
+      "file": "initramfs/persistent.c",
+      "function": "sysfs_dev",
+      "symptom": "every partition probe returned -1; find_root reported 'no partition matches ...; probe error on sde32'",
+      "cause": "strtoul parse required *end == 0 while sysfs attributes end with a newline",
+      "fix": "accept trailing newline like partitioned() already did",
+      "regression_test": "test_sysfs_value_may_end_with_a_newline",
+      "evidence": "trace marker stopped after 'm0 sda35#35'"
+    },
+    {
+      "id": "ms-move-handover",
+      "file": "initramfs/persistent.c",
+      "function": "boot_root",
+      "symptom": "rescue('cannot hand over proc, sys and dev')",
+      "cause": "MS_MOVE of proc returned EINVAL(22); sysfs and tmpfs returned ENOENT(2) on this kernel",
+      "fix": "do not carry pseudo filesystems across; the target init mounts its own copies",
+      "regression_test": "test_pseudo_filesystems_are_left_to_the_target_init",
+      "evidence": "diagnose log step 7 move proc=0/22 sys=0/2 dev=0/2, while step 8 chroot succeeded"
+    },
+    {
+      "id": "async-ufs-scan",
+      "file": "initramfs/persistent.c",
+      "function": "find_root_wait",
+      "symptom": "an immediate single scan can see no partitions because CONFIG_SCSI_SCAN_ASYNC=y",
+      "fix": "bounded retry, 60 x 250 ms = 15 s, last reason reported",
+      "regression_test": "test_root_scan_is_retried_for_async_storage"
+    }
+  ],
+  "risk_register": [
+    {
+      "id": "dirty-root-policy",
+      "status": "resolved-by-decision",
+      "summary": "an unclean ext4 (s_state clean bit clear and/or EXT4_FEATURE_INCOMPAT_RECOVER set) used to be refused, so any forced power-off required a re-flash or an offline check",
+      "observed_incompat_when_dirty": "0x000002c6",
+      "decision": "mount read-write directly and let the kernel replay the volume's own journal",
+      "implementation": {
+        "flag": "root_needs_recovery",
+        "clean_path": "MS_RDONLY | MS_NOSUID | MS_NODEV, verify, then MS_REMOUNT",
+        "dirty_path": "MS_NOSUID | MS_NODEV read-write mount, then verify",
+        "verification_order": "GPT PARTUUID and ext4 UUID are still checked before any mount",
+        "refused": "ambiguous matches, including one clean plus one dirty",
+        "never_run": ["filesystem checker", "mkfs", "repair tool"]
+      },
+      "hardware_verification": {
+        "how": "debugfs set state 0 and added needs_recovery on a copy of the image, then flashed it",
+        "dumpe2fs_before": "Filesystem state: not clean; features include needs_recovery",
+        "boot_result": "no rescue within 321 s (a rescue returns at about 180 s plus Android boot)",
+        "superblock_after": {"s_mnt_count": "0 -> 1", "s_mtime_updated": true, "s_wtime_updated": true},
+        "state_after_second_hard_poweroff": {"state": "not clean", "incompat": "0x000002c6", "expectation": "next boot replays again instead of refusing"}
+      },
+      "regression_test": "test_unclean_root_is_mounted_read_write_for_journal_replay"
+    },
+    {
+      "id": "no-userspace-observability",
+      "summary": "no serial console, no fbcon (CONFIG_VT=n), no gadget/network stack, adb invisible in Linux"
+    },
+    {
+      "id": "systemd-capability-gaps",
+      "summary": "kernel lacks CONFIG_FHANDLE, CONFIG_PID_NS, CONFIG_IPC_NS, CONFIG_CGROUP_PIDS and CONFIG_CGROUP_DEVICE",
+      "scope": "P5"
+    },
+    {
+      "id": "not-omarchy-desktop-yet",
+      "summary": "the installed root is the Arch Linux ARM generic rootfs; the Omarchy desktop packages are a separate P5 step"
+    }
+  ],
+  "android_partitions_written": false,
+  "boot_partitions_unchanged": true,
+  "boot_partition_verification": "backups/20261228T032658Z/manifest.json",
+  "runtime_validated": true,
+  "desktop_validated": false
+}

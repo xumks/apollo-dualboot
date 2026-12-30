@@ -1,0 +1,233 @@
+{
+  "mesa_commit": "e24dc5bd1e7fe6101bdc866fb16a15a8fcae1aae",
+  "mesa_version": "26.2.0-devel",
+  "mesa_source_patches": false,
+  "libraries_built": true,
+  "loader_origin": "Ubuntu arm64 binary dependency package, not locally source-built",
+  "elf_records": {
+    "opt/graphics/bin/graphics-query": {
+      "machine": "AArch64",
+      "elf_type": 2,
+      "interpreter": null,
+      "needed": [],
+      "soname": null,
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 663352,
+      "sha256": "31361ea00523fef54c5745d35f1b9aa712006de579b3d5258a99ffabfc854c18"
+    },
+    "opt/graphics/bin/vulkan-offscreen": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "needed": [
+        "libvulkan.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "soname": null,
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 67496,
+      "sha256": "f6c2b0264df50b7e4e8633362052f25e3cad744531e13bb06848c9a57e51791b"
+    },
+    "lib/ld-linux-aarch64.so.1": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [],
+      "soname": "ld-linux-aarch64.so.1",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 203968,
+      "sha256": "17aafd60b8af29e13d97cb95a97fc50e9983c2513e38b8e5f05150aef991ccb7"
+    },
+    "opt/graphics/lib/ld-linux-aarch64.so.1": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [],
+      "soname": "ld-linux-aarch64.so.1",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 203968,
+      "sha256": "17aafd60b8af29e13d97cb95a97fc50e9983c2513e38b8e5f05150aef991ccb7"
+    },
+    "opt/graphics/lib/libc.so.6": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "needed": [
+        "ld-linux-aarch64.so.1"
+      ],
+      "soname": "libc.so.6",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 1722920,
+      "sha256": "9db693e382cb4cda12f704feccff81c48a26e5d47887671f52cc9431c2c80947"
+    },
+    "opt/graphics/lib/libvulkan.so.1": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "soname": "libvulkan.so.1",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 592400,
+      "sha256": "1384294a60185c780fb324dfa87fc3367bdd6e4f71a8307a52c329ca2bcafe0a"
+    },
+    "opt/graphics/lib/libm.so.6": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "soname": "libm.so.6",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 591800,
+      "sha256": "e342cb3abe6053f695187bacef656bc7a1c583efe33af46308bb2da53dfaf8fc"
+    },
+    "opt/graphics/lib/libvulkan_freedreno.so": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [
+        "libz.so.1",
+        "libexpat.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "soname": "libvulkan_freedreno.so",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 15545688,
+      "sha256": "97b5154bc197179ab7db4db403853a950a70a75727a2cec9128b4b2624b63da0"
+    },
+    "opt/graphics/lib/libgcc_s.so.1": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libgcc_s.so.1",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 133696,
+      "sha256": "4b1fc3679b4d1a1881b53e8f86c68c204f36964719676f9caf367b44da547926"
+    },
+    "opt/graphics/lib/libstdc++.so.6": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1",
+        "libgcc_s.so.1"
+      ],
+      "soname": "libstdc++.so.6",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 2633224,
+      "sha256": "d7f319713aa3467b5692f82173ef1e3c79c5a797baad6cdd093e65cf880b0621"
+    },
+    "opt/graphics/lib/libexpat.so.1": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "soname": "libexpat.so.1",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 198720,
+      "sha256": "c77b1d15200e2d6ab4bdc5d53c06d79c34ac8c70d6c9a627c1c85ee68a812dff"
+    },
+    "opt/graphics/lib/libz.so.1": {
+      "machine": "AArch64",
+      "elf_type": 3,
+      "interpreter": null,
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "soname": "libz.so.1",
+      "nx_stack": true,
+      "relro": true,
+      "rpath": [],
+      "bytes": 133272,
+      "sha256": "52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3"
+    }
+  },
+  "closure": {
+    "complete": true,
+    "elf_files": 12,
+    "dependencies": 25
+  },
+  "icd": {
+    "file_format_version": "1.0.0",
+    "ICD": {
+      "library_path": "/opt/graphics/lib/libvulkan_freedreno.so",
+      "api_version": "1.3.0"
+    }
+  },
+  "total_elf_bytes": 22690504,
+  "effective_options": {
+    "freedreno-kmds": [
+      "kgsl"
+    ],
+    "vulkan-drivers": [
+      "freedreno"
+    ],
+    "gallium-drivers": [],
+    "platforms": [],
+    "shader-cache": "disabled",
+    "egl": "disabled",
+    "gbm": "disabled",
+    "opengl": false
+  },
+  "host_loader_test": {
+    "passed": true,
+    "method": "qemu-aarch64 userspace only; no boot image",
+    "gpu_available": false,
+    "kgsl_open_enoent_verified": true,
+    "expected_no_gpu_exit": 1,
+    "stdout": "{\"stage\":\"vulkan-offscreen-clear\",\"passed\":false,\"gpu\":\"\",\"vendor_id\":0,\"failure\":\"vkEnumeratePhysicalDevices(instance,&count,NULL)\",\"vk_result\":-3,\"pixels_checked\":0,\"display_changed\":false,\"shader_pipeline_tested\":false}\n"
+  },
+  "target_executed": false,
+  "package_lock_sha256": "746a929df567b68f2d02d66d099287d3beca86c5bf111730a93e346ec41f9cfa",
+  "compiler": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "smoke_source_sha256": "37ee6446002e5b06f600af347b5bb6cb46fe4b16209ce0b1798b45d8dce7660a",
+  "query_source_sha256": "05aef35f935e07a7aa13ad29904668674a93eb7d5ad06a8966af1e28e62f48c2",
+  "query_libc": "GNU static libc; avoids Bionic Scudo multi-GiB address reservations",
+  "query_worker_memory_test": {
+    "passed": true,
+    "address_space_limit_bytes": 536870912,
+    "stdout": "{\"selftest\":true,\"kgsl_info_bytes\":40,\"kgsl_property_bytes\":24,\"drm_connector_bytes\":80,\"device_access\":false}\n"
+  }
+}

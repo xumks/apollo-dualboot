@@ -1,0 +1,34 @@
+{
+  "meson": {
+    "meson_version": "1.7.2",
+    "wheel": "meson-1.7.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/e5/2b/46bda4ef5a7ae4135dbfe27fc0368c44e5a349a897a54fdf2cedb8dcb66e/meson-1.7.2-py3-none-any.whl",
+    "sha256": "82c6818dc81743c96de3a458f06175776ebfde4081195ea31ea6971838f25e38"
+  },
+  "tools": {
+    "aarch64-linux-gnu-gcc": {
+      "version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "sha256": "a5ef4af6873c34e367622bd1a2c4ddbc089331af5bb04543c7f5b173f4386c31"
+    },
+    "aarch64-linux-gnu-g++": {
+      "version": "aarch64-linux-gnu-g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "sha256": "986b3f59437b6248ded6e574a988c94a33a2576e82be931be303014070a710ca"
+    },
+    "aarch64-linux-gnu-ld": {
+      "version": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+      "sha256": "016955493f80ce2e084cba830e5b90bd71b737ecfbe3136ce12497b6fe08c7eb"
+    },
+    "glslangValidator": {
+      "version": "Glslang Version: 11:15.1.0",
+      "sha256": "96ea85d4228d7065507cd58454628e0d3c9ec8bbd29a0cd20ee0f3cefaf6d026"
+    },
+    "ninja": {
+      "version": "1.11.1",
+      "sha256": "5965527e09fe2b3787772aa4f711d6a36b393e7f2fcaa744a7a96c5a4ddf59cb"
+    },
+    "qemu-aarch64": {
+      "version": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+      "sha256": "ea6fe6e5b3acfa6569d90f45cf790520dafdedb02e70fcd273aec6b4cdce04c0"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "repository": "https://gitlab.freedesktop.org/mesa/mesa",
+  "mirror": "https://github.com/mirror/mesa",
+  "commit": "e24dc5bd1e7fe6101bdc866fb16a15a8fcae1aae",
+  "files": [
+    {
+      "path": "meson.options",
+      "bytes": 21602,
+      "sha256": "3c5e086aab94c3b02dba6c2dbe79282d63b0f4fcc84fb9dc7b95f23996be9b82"
+    },
+    {
+      "path": "src/freedreno/vulkan/tu_knl_kgsl.cc",
+      "bytes": 57469,
+      "sha256": "22719f091bd6cc71aec22ce86f773896f2273ee9055c7f69b0dd4bee52b6ba9a"
+    },
+    {
+      "path": "src/freedreno/vulkan/meson.build",
+      "bytes": 6309,
+      "sha256": "a0622acf096e3be6f3981e2e19d4ebe6b578407508edfbbe04bcc025fb72fdf7"
+    },
+    {
+      "path": "src/freedreno/common/freedreno_devices.py",
+      "bytes": 53457,
+      "sha256": "ab6d27ed716cd9273bfcbf73a04105bf7b712663b29a616edb2ba96adb9c3ceb"
+    },
+    {
+      "path": "src/freedreno/vulkan/msm_kgsl.h",
+      "bytes": 72436,
+      "sha256": "9cde64b25857a10f26372f83e18ffcf2da951e1e9d7d519740e2eddc6991e002"
+    }
+  ]
+}

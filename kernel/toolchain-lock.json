@@ -1,0 +1,9 @@
+{
+  "repository": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
+  "commit": "eee65fafaf32761c5372473f0d4bcade91e3c7d0",
+  "url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/eee65fafaf32761c5372473f0d4bcade91e3c7d0/clang-r596125.tar.gz",
+  "version": "22.0.2\nbased on r596125\nfor additional information on LLVM revision and cherry-picks, see clang_source_info.md\n",
+  "archive": "clang-r596125-linux.tar.gz",
+  "bytes": 1092448803,
+  "sha256": "d9171282d4d09276f2ed1649137ed627c2586521b58b732fc0aff9fd6237f276"
+}

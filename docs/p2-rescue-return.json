@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "stage": "P2",
+  "role": "fastboot-boot-rehearsal-with-bounded-return",
+  "date": "2026-12-29",
+  "authorised_scope": "fastboot boot only; no flash, erase, format, oem command or partition write",
+  "device_commands_run": true,
+  "flashed": false,
+  "erase_run": false,
+  "partition_write_run": false,
+  "partition_edit_allowed": false,
+  "flash_allowed": false,
+  "runs": [
+    {
+      "index": 1,
+      "image": "omarchy-rescue.img",
+      "image_sha256": "0d3a2e57a6eb7fa06194d40dea3a7781be8697510eef8754c9eb259d02c308db",
+      "rescue_seconds": 180,
+      "send_to_adb_visible_s": 207.4,
+      "uptime_at_visible_s": null,
+      "inferred_android_kernel_start_s": 193.0,
+      "boot_completed": 1,
+      "partitions_unchanged": true
+    },
+    {
+      "index": 2,
+      "image": "omarchy-rescue.img",
+      "image_sha256": "72e032dc8b70b0eff9fca577e539c39b055443874e2fc47a94a23feaad779166",
+      "rescue_seconds": 180,
+      "send_to_adb_visible_s": 205.9,
+      "uptime_at_visible_s": 14.24,
+      "inferred_android_kernel_start_s": 191.7,
+      "boot_completed": 1,
+      "partitions_unchanged": true
+    },
+    {
+      "index": 3,
+      "image": "omarchy-boot.img",
+      "image_sha256": "bf32b1dbc4ab995f7ad0d82b0517eea545bb14c7f35bc6acce9ec857082dd130",
+      "mode": "root",
+      "provisioned": false,
+      "rescue_seconds": 180,
+      "send_to_adb_visible_s": 205.2,
+      "uptime_at_visible_s": 13.2,
+      "inferred_android_kernel_start_s": 192.0,
+      "boot_completed": 1,
+      "partitions_unchanged": true,
+      "block_devices_opened": 0,
+      "reason": "unprovisioned build refuses before any block device probe"
+    },
+    {
+      "index": 4,
+      "image": "omarchy-rescue.img",
+      "image_sha256": "b2230ada3b3478ff21dc6e80f022acc43f7e7043b1e45ef0b3f43ff99ee3d0a3",
+      "purpose": "causal control: compiled window shortened to 45 s",
+      "rescue_seconds": 45,
+      "send_to_adb_visible_s": 65.9,
+      "uptime_at_visible_s": 8.84,
+      "inferred_android_kernel_start_s": 57.1,
+      "boot_completed": 1,
+      "partitions_unchanged": true
+    }
+  ],
+  "control_experiment": {
+    "configured_difference_s": 135,
+    "measured_difference_s": 134.6,
+    "error_s": 0.4,
+    "conclusion": "the hold time follows the value compiled into PID 1, not a bootloader timeout"
+  },
+  "partition_integrity": {
+    "partitions": ["boot", "recovery", "dtbo", "vbmeta", "vbmeta_system", "vbmeta_vendor", "vbmeta_product", "vbmeta_odm"],
+    "unchanged_in_all_runs": true,
+    "matches_backup_manifest": true,
+    "boot_sha256": "3a4f3bd7d8df250cd61dee8ff06d0c4cb824bfa451cbc7c1f78c0eea81f0fceb",
+    "dtbo_sha256": "d9e1db27e039e73102cdc7e72546a88f3b72c2e86bf241f16999d3a7914843a1"
+  },
+  "correction": {
+    "earlier_claim": "first run appeared to hold only about 169 s",
+    "status": "retracted",
+    "cause": "uptime was read at a later point than assumed when deriving the start time",
+    "remeasured": 207.4,
+    "note": "wait_window() is retained as defensive hardening against discarded-signal EINTR, not as a fix for an observed defect"
+  },
+  "proven": [
+    "the storage-enabled persistent kernel loads and boots through ABL fastboot boot",
+    "the static PID 1 runs on hardware and applies its compiled mode and window",
+    "an unprovisioned build opens no block device and takes the rescue path",
+    "the bounded rescue path reboots into the untouched boot partition by itself",
+    "no boot-related partition changed in any run"
+  ],
+  "not_proven": [
+    "root mounting and switch_root were never exercised",
+    "no readable pstore or dropbox LAST_KMSG record survived the reboot, so in-kernel logging is unverified",
+    "display, USB, charger, suspend and thermal behaviour were not observed",
+    "anomalies inside the rescue window are invisible without serial or NCM"
+  ],
+  "runtime_ready": false,
+  "hardware_validated": false,
+  "next_gate": "P3 data backup and migration readiness before any partition edit"
+}

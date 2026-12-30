@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "role": "p3-data-backup-and-restore-plan",
+  "date": "2026-12-29",
+  "status": "plan-only",
+  "executed": false,
+  "device_operations": false,
+  "flash_allowed": false,
+  "partition_edit_allowed": false,
+  "data_wipe_allowed": false,
+  "current_data": {
+    "mount": "/data",
+    "block_device": "/dev/block/dm-45",
+    "partition": "userdata",
+    "filesystem": "f2fs",
+    "encryption": "fileencryption=ice, wrappedkey, metadata key directory",
+    "partition_kib": 237271020,
+    "used_kib": 17136148,
+    "used_gib": 16.342,
+    "available_kib": 220134872,
+    "measured": "2026-12-29",
+    "stale_warning": "re-measure before any backup; the GPT tool refuses to use an implicit value"
+  },
+  "strategy": {
+    "chosen": "file-level tar with owner, xattr and selinux labels",
+    "raw_image": {
+      "usable": false,
+      "reason": "an encrypted F2FS image is bound to its partition size; after shrinking it can be neither written back nor partially restored"
+    },
+    "adb_backup": "supplementary only, many apps opt out",
+    "mtp_copy": "minimum fallback for user media only"
+  },
+  "media_requirement": {
+    "formula": "archive = used x 1.1; two independent copies on separate media; plus one extraction target",
+    "archive_gib_estimate": 17.98,
+    "copy_a_gib": 18,
+    "copy_b_gib": 18,
+    "drill_extract_gib": 18,
+    "pc_workspace_free_gib": 60,
+    "recommended_media": "two independent media of at least 64 GiB each",
+    "escalation": "if fresh usage exceeds 40 GiB, move to 128 GiB class media"
+  },
+  "preconditions": [
+    "device is apollo/apollon and root or su is available",
+    "df, du -d1 and find counts recorded as the inventory baseline",
+    "tar --help probed for --xattrs, --selinux and --numeric-owner support",
+    "binary-safe stream via a Python file object, never PowerShell redirection",
+    "a reviewed backup script with device/size guards and a manifest is written before execution"
+  ],
+  "exclusions": [
+    "/data/local/tmp",
+    "/data/dalvik-cache",
+    "/data/system/package_cache",
+    "/data/misc/adb"
+  ],
+  "never_excluded": [
+    "/data/misc/vold",
+    "/data/system/users",
+    "/data/data",
+    "/data/media",
+    "/data/app"
+  ],
+  "consistency": {
+    "running_android": "single-file final consistency only, no cross-file snapshot",
+    "stronger": "tar from Recovery after mounting /data with user credentials",
+    "mitigation": "airplane mode, stop sync and downloads, record files changed during the backup"
+  },
+  "verification": [
+    "sha256 of the archive read twice on the PC",
+    "tar -tf exits 0 without unexpected EOF",
+    "archive entry count equals the inventory count minus the four exclusions",
+    "20 evenly spaced sample files hash-match between device and extracted archive",
+    "copy A and copy B hashes are identical",
+    "manifest records device, time, commands, used bytes, counts, hashes and exclusions"
+  ],
+  "encryption_boundary": {
+    "key_chain": "user credential -> Keymaster/TEE (keystore) -> wrapped keys (/data/misc/vold, metadata) -> per-file keys",
+    "unchanged_partitions": ["keystore", "metadata"],
+    "unproven": "whether a restored /data tree on a freshly created smaller userdata passes Android key validation",
+    "decision_point": "first boot after the P4 rebuild: lock screen, /data/data readability, media visibility",
+    "fallback": "restore /data/media and documents only, reinstall apps and log in again; must be chosen in writing before P4",
+    "no_shrink_alternative": "keep userdata unchanged and drop the internal 113 GiB root (external storage or no persistent dual boot)"
+  },
+  "restore_drill": {
+    "file_level": {
+      "environment": "Linux host or VM with an ext4 loop image, 20 GiB",
+      "steps": [
+        "truncate -s 20G drill.img",
+        "mkfs.ext4 -L drill drill.img",
+        "mount -o loop drill.img /mnt/drill",
+        "tar -xpf data-<date>.tar -C /mnt/drill"
+      ],
+      "acceptance": [
+        "find count matches the archive entry count",
+        "sample uid/gid/mode matches the device",
+        "getfattr shows security.selinux labels",
+        "20 sample sha256 match the device",
+        "du -sb deviation is explainable"
+      ],
+      "windows_rejected": true,
+      "wsl2_note": "verify losetup/mount -o loop first; otherwise use a separate Linux machine or VM and record which was used"
+    },
+    "android_side": {
+      "when": "P4 only",
+      "steps": [
+        "rebuild the smaller userdata under a separate destructive authorization",
+        "extract the archive into /data from Recovery/root before the first boot, preserving uid/gid/xattr/selinux",
+        "boot and check the decision point",
+        "apply the pre-agreed fallback if decryption fails"
+      ],
+      "unprecedented": true
+    }
+  },
+  "p4_entry_checklist": [
+    "fresh usage measured and archive verified on two separate media",
+    "file-level restore drill passed with recorded Linux environment and metadata checks",
+    "boot partitions and six LUN GPT copies re-verified",
+    "user has chosen in writing between accepting app-data loss and the no-shrink alternative",
+    "a reviewed GPT write context with userdata and super unmounted plus a rollback rehearsal",
+    "a separate data_wipe_allowed authorization limited to recreating userdata"
+  ],
+  "risks": [
+    "no cross-file snapshot while Android runs",
+    "file-based encryption recoverability is unproven on this device",
+    "Windows cannot validate Linux ownership, xattrs or SELinux labels",
+    "device tar capability for xattrs is not yet probed",
+    "media failure: verify every media by reading back, never append incrementally to a single medium",
+    "EDL is unavailable, so recovery depends on Fastboot/Recovery and the backups themselves"
+  ],
+  "related": {
+    "plan": "omarchy-persistent-plan.md",
+    "gpt_plan": "p3-gpt-plan.md",
+    "p0_measurement": "p0-storage-measurement.md",
+    "physical_rescue": "p0-physical-rescue.md",
+    "edl": "p0-edl-rescue.md",
+    "validation": "validation.md"
+  }
+}

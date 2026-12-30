@@ -1,0 +1,144 @@
+{
+  "recorded_utc": "2026-12-28T14:52:24.582972+00:00",
+  "image_sha256": "7e7bf215f2179ef50c425da5d773284befe4b6d764d89a4c32cc51cbec65ae01",
+  "ncm_verified": true,
+  "drm_and_kgsl_queries_passed": true,
+  "kms": {
+    "stage": "kms-colour-bars",
+    "passed": false,
+    "test_only_passed": false,
+    "display_changed": false,
+    "restored": false,
+    "failure": "TEST_ONLY",
+    "errno": 22,
+    "forward_test_errno": 22,
+    "restore_test_errno": 0,
+    "connector_id": 29,
+    "crtc_id": 184,
+    "plane_id": 58,
+    "pitch": 4352,
+    "mode": [
+      160917,
+      1080,
+      1120,
+      1132,
+      1175,
+      2400,
+      5866,
+      5868,
+      5894,
+      536870912
+    ],
+    "props": [
+      [
+        19,
+        0,
+        184
+      ],
+      [
+        21,
+        0,
+        200
+      ],
+      [
+        20,
+        0,
+        1
+      ],
+      [
+        16,
+        0,
+        198
+      ],
+      [
+        19,
+        0,
+        184
+      ],
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        0
+      ],
+      [
+        10,
+        0,
+        70778880
+      ],
+      [
+        11,
+        0,
+        157286400
+      ],
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        13,
+        0,
+        0
+      ],
+      [
+        14,
+        0,
+        1080
+      ],
+      [
+        15,
+        0,
+        2400
+      ],
+      [
+        79,
+        0,
+        0
+      ],
+      [
+        68,
+        0,
+        1
+      ]
+    ],
+    "baseline_errno": 0,
+    "mode_only_errno": 0,
+    "restore_omitted_rotation": 68
+  },
+  "worker_exit_code": 1,
+  "worker_timeout": false,
+  "stdout_truncated": false,
+  "minimum_observed_return_in_seconds": 3,
+  "auto_return_without_post": true,
+  "return_post_attempts": 0,
+  "android_return": {
+    "seconds": 205.58,
+    "boot_completed": "1",
+    "bootanim": "stopped",
+    "lineage": "24.0-20261107-NIGHTLY-apollon",
+    "boot_id": "b078b8b6-6fe6-4c5d-bd04-9d058347490a"
+  },
+  "partition_sha256": {
+    "boot": "3a4f3bd7d8df250cd61dee8ff06d0c4cb824bfa451cbc7c1f78c0eea81f0fceb",
+    "recovery": "4c764efb5e03ae758cb72e7cad55580cd48f34a296e11027c92f35f03dcb9359",
+    "dtbo": "d9e1db27e039e73102cdc7e72546a88f3b72c2e86bf241f16999d3a7914843a1",
+    "vbmeta": "2244b7e236e8e38fa16cf2a353e15d70a3e68035930c56bf8ab0aed3dc9b959f",
+    "vbmeta_system": "c05cb5ac76df60495a2b3e0d3941b305010ffeaf60b38307c27a495a00ec525d",
+    "vbmeta_vendor": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "vbmeta_product": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "vbmeta_odm": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+  },
+  "all_eight_match_original_backup": true,
+  "existing_dtbo_preserved": true,
+  "real_display_commit_performed": false,
+  "final_adb_uid": 2000,
+  "desktop_started": false,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "forward_einval_root_cause_confirmed": false
+}

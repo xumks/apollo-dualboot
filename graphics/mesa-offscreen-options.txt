@@ -1,0 +1,24 @@
+# Effective options used for the locked Mesa commit; build_runtime.py stages the
+# locked AArch64 Linux cross file, sysroot and dependencies separately.
+# This is a headless Vulkan test, with no EGL/GL/window-system or software driver.
+-Dbuildtype=release
+-Dplatforms=[]
+-Dvulkan-drivers=freedreno
+-Dfreedreno-kmds=kgsl
+-Dgallium-drivers=[]
+-Dopengl=false
+-Dgles1=disabled
+-Dgles2=disabled
+-Degl=disabled
+-Dglx=disabled
+-Dgbm=disabled
+-Dllvm=disabled
+-Dshader-cache=disabled
+
+# Runtime environment must be fixed by the future worker, not passed over USB:
+# VK_DRIVER_FILES=/opt/graphics/freedreno_icd.aarch64.json
+# MESA_SHADER_CACHE_DISABLE=true
+# HOME=/run/graphics
+# XDG_CACHE_HOME=/run/graphics/cache
+# TMPDIR=/run/graphics/tmp
+# Do not enable VK_KHR_display in the Vulkan instance on KGSL.

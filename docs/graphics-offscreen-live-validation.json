@@ -1,0 +1,97 @@
+{
+  "recorded_utc": "2026-12-28T13:58:39.535296+00:00",
+  "phase": "native offscreen GPU live validation complete",
+  "image_sha256": "35d4d8b305ed3856f2fa9d196cd098d3a67ad243e338bc420eb02722fa4d4011",
+  "image_bytes": 61571072,
+  "method": "fastboot boot, no persistent image installation",
+  "mesa_commit": "e24dc5bd1e7fe6101bdc866fb16a15a8fcae1aae",
+  "mesa_version": "26.2.0-devel",
+  "kernel": "4.19.325-cip136-st20-perf-apollo-ram-review",
+  "ncm_status_verified": true,
+  "ncm_graphics_verified": true,
+  "ram_root": true,
+  "block_devices": 0,
+  "gpu_result": {
+    "stage": "vulkan-offscreen-clear",
+    "passed": true,
+    "gpu": "Turnip Adreno (TM) 650",
+    "vendor_id": 20803,
+    "failure": "none",
+    "vk_result": 0,
+    "pixels_checked": 64,
+    "display_changed": false,
+    "shader_pipeline_tested": false
+  },
+  "worker_exit_codes": {
+    "drm-query": 0,
+    "kgsl-query": 0,
+    "vulkan-offscreen": 0
+  },
+  "test": {
+    "width": 8,
+    "height": 8,
+    "format": "R8G8B8A8_UNORM",
+    "operations": [
+      "GPU image clear",
+      "GPU image-to-buffer copy",
+      "fence completion",
+      "CPU readback verification"
+    ],
+    "expected_rgba": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "pixels_verified": 64,
+    "software_renderer_accepted": false
+  },
+  "minimal_gpu_command_path_verified": true,
+  "explicit_shader_pipeline_verified": false,
+  "auto_return": {
+    "pid1_deadline_seconds": 180,
+    "return_post_attempts": 0,
+    "status_samples": 54,
+    "first_remaining_seconds": 177,
+    "last_remaining_seconds": 3,
+    "android_completed_monitor_seconds": 212.91,
+    "verified": true
+  },
+  "lineage_version": "24.0-20261107-NIGHTLY-apollon",
+  "lineage_boot_completed": true,
+  "bootanim_stopped": true,
+  "hash_checks": {
+    "before": {
+      "boot": true,
+      "recovery": true,
+      "dtbo": true,
+      "vbmeta": true,
+      "vbmeta_system": true,
+      "vbmeta_vendor": true,
+      "vbmeta_product": true,
+      "vbmeta_odm": true
+    },
+    "after": {
+      "boot": true,
+      "recovery": true,
+      "dtbo": true,
+      "vbmeta": true,
+      "vbmeta_system": true,
+      "vbmeta_vendor": true,
+      "vbmeta_product": true,
+      "vbmeta_odm": true
+    }
+  },
+  "existing_dtbo_preserved": true,
+  "final_adb_uid": 2000,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "display_modeset_performed": false,
+  "desktop_started": false,
+  "limitations": [
+    "This verifies only clear/copy/readback through the native Adreno GPU command path, not an application shader pipeline, full graphics API conformance or performance.",
+    "Scanout, KGSL/SDE buffer sharing, desktop composition and persistent dual boot remain unvalidated.",
+    "Eight startup-partition hashes do not attest all partitions or firmware/PMIC state.",
+    "The timer cannot guarantee recovery from a global kernel hang."
+  ]
+}

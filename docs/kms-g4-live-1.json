@@ -1,0 +1,32 @@
+{
+  "image_sha256": "c8662f62a756363bf5169da338b5c7bcef351d98287f6d76470806c580ff2f59",
+  "worker_exit": 153,
+  "visual": "none",
+  "completed_samples": 49,
+  "transport_errors": 0,
+  "countdown": [
+    176,
+    2
+  ],
+  "return_post_attempts": 0,
+  "android_return": {
+    "seconds": 207.33,
+    "boot_completed": "1",
+    "bootanim": "stopped",
+    "lineage": "24.0-20261107-NIGHTLY-apollon"
+  },
+  "partitions_match": {
+    "boot": true,
+    "recovery": true,
+    "dtbo": true,
+    "vbmeta": true,
+    "vbmeta_system": true,
+    "vbmeta_vendor": true,
+    "vbmeta_product": true,
+    "vbmeta_odm": true
+  },
+  "adb_uid": 2000,
+  "direct_usb_host": false,
+  "desktop": false,
+  "graphics_passed": false
+}

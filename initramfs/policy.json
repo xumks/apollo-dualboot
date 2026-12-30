@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "purpose": "offline-review-only",
+  "runtime_enable_files": [],
+  "usb_vid": null,
+  "usb_pid": null,
+  "verified_udc": null,
+  "ncm_device_ipv4": "192.0.2.2",
+  "ncm_host_ipv4": "192.0.2.1",
+  "netmask": "255.255.255.252",
+  "status_port": 8080,
+  "status_path": "/status",
+  "default_route": false,
+  "dhcp": false,
+  "remote_shell": false,
+  "mass_storage": false,
+  "runtime_validated": false
+}

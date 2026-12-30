@@ -1,0 +1,698 @@
+{
+  "schema": 1,
+  "role": "p0-read-only-storage-measurement",
+  "date": "2026-12-29",
+  "status": "collected",
+  "device_access": "adb-shell-read-only",
+  "read_only": true,
+  "flash_allowed": false,
+  "partition_edit_allowed": false,
+  "partition_write_performed": false,
+  "device": {
+    "model": "M2007J3SC",
+    "codename": "apollo",
+    "product": "apollon",
+    "platform": "kona",
+    "os": "LineageOS 24.0-20261107-NIGHTLY-apollon",
+    "android_sdk": 37,
+    "boot_device": "1d84000.ufshc",
+    "verified_boot_color": "orange",
+    "a_b_slots": false,
+    "dynamic_partitions": true
+  },
+  "geometry": {
+    "lbaBytes": 4096,
+    "logicalBlockSize": 4096,
+    "physicalBlockSize": 4096,
+    "minimumIoSize": 8192,
+    "optimalIoSize": 0,
+    "alignmentOffset": null,
+    "rotational": false,
+    "note": "GPT LBA unit is 4096 bytes; /proc/partitions and sysfs report 512-byte units"
+  },
+  "gptStructureSda": {
+    "protectiveMbrLba": 0,
+    "headerLba": 1,
+    "entriesLba": 2,
+    "entriesSectors": 2,
+    "reservedPadLba": [
+      4,
+      5
+    ],
+    "backupEntriesLba": [
+      62201851,
+      62201854
+    ],
+    "backupHeaderLba": 62201855
+  },
+  "luns": [
+    {
+      "lun": "sda",
+      "totalLba": 62201856,
+      "totalBytes": 254778802176,
+      "totalGiB": 237.281,
+      "typedPartitions": 34,
+      "partitionNames": [
+        "switch",
+        "ssd",
+        "dbg",
+        "bk01",
+        "bk02",
+        "bk03",
+        "bk04",
+        "keystore",
+        "frp",
+        "bk05",
+        "misc",
+        "bk06",
+        "logfs",
+        "bk07",
+        "oops",
+        "devinfo",
+        "oem_misc1",
+        "metadata",
+        "bk08",
+        "splash",
+        "bk09",
+        "persist",
+        "persistbak",
+        "logdump",
+        "rawdump",
+        "minidump",
+        "mtdblk",
+        "recovery",
+        "cache",
+        "exaid",
+        "cust",
+        "super",
+        "bk010",
+        "userdata"
+      ],
+      "placeholderEntries": [],
+      "freeExtents": [],
+      "primaryHeaderCrcOk": true,
+      "primaryEntriesCrcOk": true,
+      "backupEntriesCrcOk": true,
+      "backupEntriesEqualToPrimary": true,
+      "firstUsableLba": 6,
+      "lastUsableLba": 62201850,
+      "diskGuid": "DE925AAE-B85F-2115-0A4C-DE8D0C056987",
+      "entriesCount": 64,
+      "entrySize": 128,
+      "partitions": [
+        {
+          "index": 1,
+          "name": "switch",
+          "firstLba": 6,
+          "lastLba": 7,
+          "bytes": 8192
+        },
+        {
+          "index": 2,
+          "name": "ssd",
+          "firstLba": 8,
+          "lastLba": 15,
+          "bytes": 32768
+        },
+        {
+          "index": 3,
+          "name": "dbg",
+          "firstLba": 16,
+          "lastLba": 23,
+          "bytes": 32768
+        },
+        {
+          "index": 4,
+          "name": "bk01",
+          "firstLba": 24,
+          "lastLba": 31,
+          "bytes": 32768
+        },
+        {
+          "index": 5,
+          "name": "bk02",
+          "firstLba": 32,
+          "lastLba": 63,
+          "bytes": 131072
+        },
+        {
+          "index": 6,
+          "name": "bk03",
+          "firstLba": 64,
+          "lastLba": 127,
+          "bytes": 262144
+        },
+        {
+          "index": 7,
+          "name": "bk04",
+          "firstLba": 128,
+          "lastLba": 255,
+          "bytes": 524288
+        },
+        {
+          "index": 8,
+          "name": "keystore",
+          "firstLba": 256,
+          "lastLba": 383,
+          "bytes": 524288
+        },
+        {
+          "index": 9,
+          "name": "frp",
+          "firstLba": 384,
+          "lastLba": 511,
+          "bytes": 524288
+        },
+        {
+          "index": 10,
+          "name": "bk05",
+          "firstLba": 512,
+          "lastLba": 1023,
+          "bytes": 2097152
+        },
+        {
+          "index": 11,
+          "name": "misc",
+          "firstLba": 1024,
+          "lastLba": 2047,
+          "bytes": 4194304
+        },
+        {
+          "index": 12,
+          "name": "bk06",
+          "firstLba": 2048,
+          "lastLba": 4095,
+          "bytes": 8388608
+        },
+        {
+          "index": 13,
+          "name": "logfs",
+          "firstLba": 4096,
+          "lastLba": 6143,
+          "bytes": 8388608
+        },
+        {
+          "index": 14,
+          "name": "bk07",
+          "firstLba": 6144,
+          "lastLba": 8191,
+          "bytes": 8388608
+        },
+        {
+          "index": 15,
+          "name": "oops",
+          "firstLba": 8192,
+          "lastLba": 12287,
+          "bytes": 16777216
+        },
+        {
+          "index": 16,
+          "name": "devinfo",
+          "firstLba": 12288,
+          "lastLba": 16383,
+          "bytes": 16777216
+        },
+        {
+          "index": 17,
+          "name": "oem_misc1",
+          "firstLba": 16384,
+          "lastLba": 16639,
+          "bytes": 1048576
+        },
+        {
+          "index": 18,
+          "name": "metadata",
+          "firstLba": 16640,
+          "lastLba": 20735,
+          "bytes": 16777216
+        },
+        {
+          "index": 19,
+          "name": "bk08",
+          "firstLba": 20736,
+          "lastLba": 24575,
+          "bytes": 15728640
+        },
+        {
+          "index": 20,
+          "name": "splash",
+          "firstLba": 24576,
+          "lastLba": 32767,
+          "bytes": 33554432
+        },
+        {
+          "index": 21,
+          "name": "bk09",
+          "firstLba": 32768,
+          "lastLba": 40959,
+          "bytes": 33554432
+        },
+        {
+          "index": 22,
+          "name": "persist",
+          "firstLba": 40960,
+          "lastLba": 57343,
+          "bytes": 67108864
+        },
+        {
+          "index": 23,
+          "name": "persistbak",
+          "firstLba": 57344,
+          "lastLba": 73727,
+          "bytes": 67108864
+        },
+        {
+          "index": 24,
+          "name": "logdump",
+          "firstLba": 73728,
+          "lastLba": 90111,
+          "bytes": 67108864
+        },
+        {
+          "index": 25,
+          "name": "rawdump",
+          "firstLba": 90112,
+          "lastLba": 122879,
+          "bytes": 134217728
+        },
+        {
+          "index": 26,
+          "name": "minidump",
+          "firstLba": 122880,
+          "lastLba": 147455,
+          "bytes": 100663296
+        },
+        {
+          "index": 27,
+          "name": "mtdblk",
+          "firstLba": 147456,
+          "lastLba": 155647,
+          "bytes": 33554432
+        },
+        {
+          "index": 28,
+          "name": "recovery",
+          "firstLba": 155648,
+          "lastLba": 188415,
+          "bytes": 134217728
+        },
+        {
+          "index": 29,
+          "name": "cache",
+          "firstLba": 188416,
+          "lastLba": 286719,
+          "bytes": 402653184
+        },
+        {
+          "index": 30,
+          "name": "exaid",
+          "firstLba": 286720,
+          "lastLba": 385023,
+          "bytes": 402653184
+        },
+        {
+          "index": 31,
+          "name": "cust",
+          "firstLba": 385024,
+          "lastLba": 647167,
+          "bytes": 1073741824
+        },
+        {
+          "index": 32,
+          "name": "super",
+          "firstLba": 647168,
+          "lastLba": 2875391,
+          "bytes": 9126805504
+        },
+        {
+          "index": 33,
+          "name": "bk010",
+          "firstLba": 2875392,
+          "lastLba": 2883583,
+          "bytes": 33554432
+        },
+        {
+          "index": 34,
+          "name": "userdata",
+          "firstLba": 2883584,
+          "lastLba": 62201850,
+          "bytes": 242967621632
+        }
+      ]
+    },
+    {
+      "lun": "sdb",
+      "totalLba": 4096,
+      "totalBytes": 16777216,
+      "totalGiB": 0.016,
+      "typedPartitions": 4,
+      "partitionNames": [
+        "xbl_4",
+        "xbl_5",
+        "xbl_config_4",
+        "xbl_config_5"
+      ],
+      "placeholderEntries": [
+        {
+          "index": 5,
+          "name": "last_parti",
+          "firstLba": 3846,
+          "lastLba": 4090,
+          "note": "zero type GUID, no kernel block device"
+        }
+      ],
+      "freeExtents": [],
+      "primaryHeaderCrcOk": true,
+      "primaryEntriesCrcOk": true,
+      "backupEntriesCrcOk": true,
+      "backupEntriesEqualToPrimary": true,
+      "firstUsableLba": 6,
+      "lastUsableLba": 4090,
+      "diskGuid": "5C61CF53-2B2B-54C3-F71B-921391001994",
+      "entriesCount": 32,
+      "entrySize": 128
+    },
+    {
+      "lun": "sdc",
+      "totalLba": 4096,
+      "totalBytes": 16777216,
+      "totalGiB": 0.016,
+      "typedPartitions": 4,
+      "partitionNames": [
+        "xbl_4bak",
+        "xbl_5bak",
+        "xbl_config_4bak",
+        "xbl_config_5bak"
+      ],
+      "placeholderEntries": [
+        {
+          "index": 5,
+          "name": "last_parti",
+          "firstLba": 3846,
+          "lastLba": 4090,
+          "note": "zero type GUID, no kernel block device"
+        }
+      ],
+      "freeExtents": [],
+      "primaryHeaderCrcOk": true,
+      "primaryEntriesCrcOk": true,
+      "backupEntriesCrcOk": true,
+      "backupEntriesEqualToPrimary": true,
+      "firstUsableLba": 6,
+      "lastUsableLba": 4090,
+      "diskGuid": "B3B00A1C-032F-CC9C-F656-D1485EF31FE9",
+      "entriesCount": 32,
+      "entrySize": 128
+    },
+    {
+      "lun": "sdd",
+      "totalLba": 8192,
+      "totalBytes": 33554432,
+      "totalGiB": 0.031,
+      "typedPartitions": 6,
+      "partitionNames": [
+        "ALIGN_TO_128K_1",
+        "cdt",
+        "bk31",
+        "ddr",
+        "bk32",
+        "mdmddr"
+      ],
+      "placeholderEntries": [
+        {
+          "index": 7,
+          "name": "last_parti",
+          "firstLba": 1600,
+          "lastLba": 8186,
+          "note": "zero type GUID, no kernel block device"
+        }
+      ],
+      "freeExtents": [
+        {
+          "firstLba": 1600,
+          "lastLba": 8186,
+          "MiB": 25.73
+        }
+      ],
+      "primaryHeaderCrcOk": true,
+      "primaryEntriesCrcOk": true,
+      "backupEntriesCrcOk": true,
+      "backupEntriesEqualToPrimary": true,
+      "firstUsableLba": 6,
+      "lastUsableLba": 8186,
+      "diskGuid": "2871CD70-65C4-9A05-7E74-F6066E187C28",
+      "entriesCount": 32,
+      "entrySize": 128
+    },
+    {
+      "lun": "sde",
+      "totalLba": 262144,
+      "totalBytes": 1073741824,
+      "totalGiB": 1.0,
+      "typedPartitions": 58,
+      "partitionNames": [
+        "bk41",
+        "multiimgoem",
+        "multiimgoembak",
+        "multiimgqti",
+        "multiimgqtibak",
+        "qupfw",
+        "qupfwbak",
+        "apdp",
+        "msadp",
+        "sec",
+        "secdata",
+        "limits",
+        "limits-cdsp",
+        "featenabler",
+        "featenablerbak",
+        "vbmeta",
+        "vbmeta_system",
+        "storsec",
+        "bk42",
+        "devcfg",
+        "devcfgbak",
+        "aop",
+        "aopbak",
+        "uefivarstore",
+        "vbmeta_vendor",
+        "vbmeta_product",
+        "vbmeta_odm",
+        "bk43",
+        "cmnlib",
+        "cmnlibbak",
+        "cmnlib64",
+        "cmnlib64bak",
+        "keymaster",
+        "keymasterbak",
+        "bluetooth",
+        "dip",
+        "uefisecapp",
+        "uefisecappbak",
+        "abl",
+        "ablbak",
+        "tz",
+        "tzbak",
+        "spunvm",
+        "hyp",
+        "hypbak",
+        "gsort",
+        "dtbo",
+        "logo",
+        "dsp",
+        "boot",
+        "modem",
+        "mdtp",
+        "mdtpbak",
+        "bk45",
+        "mdtpsecapp",
+        "mdtpsecappbak",
+        "imagefv",
+        "imagefvbak"
+      ],
+      "placeholderEntries": [
+        {
+          "index": 59,
+          "name": "last_parti",
+          "firstLba": 245760,
+          "lastLba": 262138,
+          "note": "zero type GUID, no kernel block device"
+        }
+      ],
+      "freeExtents": [
+        {
+          "firstLba": 245760,
+          "lastLba": 262138,
+          "MiB": 63.98
+        }
+      ],
+      "primaryHeaderCrcOk": true,
+      "primaryEntriesCrcOk": true,
+      "backupEntriesCrcOk": true,
+      "backupEntriesEqualToPrimary": true,
+      "firstUsableLba": 6,
+      "lastUsableLba": 262138,
+      "diskGuid": "BDBBCED0-770B-1C13-A226-A04919B4C6C0",
+      "entriesCount": 64,
+      "entrySize": 128
+    },
+    {
+      "lun": "sdf",
+      "totalLba": 16384,
+      "totalBytes": 67108864,
+      "totalGiB": 0.062,
+      "typedPartitions": 10,
+      "partitionNames": [
+        "ALIGN_TO_128K_2",
+        "modemst1",
+        "modemst2",
+        "fsg",
+        "fsc",
+        "bk51",
+        "mdm1m9kefs3",
+        "mdm1m9kefs1",
+        "mdm1m9kefs2",
+        "mdm1m9kefsc"
+      ],
+      "placeholderEntries": [
+        {
+          "index": 11,
+          "name": "last_parti",
+          "firstLba": 8192,
+          "lastLba": 16378,
+          "note": "zero type GUID, no kernel block device"
+        }
+      ],
+      "freeExtents": [
+        {
+          "firstLba": 8192,
+          "lastLba": 16378,
+          "MiB": 31.98
+        }
+      ],
+      "primaryHeaderCrcOk": true,
+      "primaryEntriesCrcOk": true,
+      "backupEntriesCrcOk": true,
+      "backupEntriesEqualToPrimary": true,
+      "firstUsableLba": 6,
+      "lastUsableLba": 16378,
+      "diskGuid": "DB903858-5D01-9963-415B-A23AD3D6B221",
+      "entriesCount": 32,
+      "entrySize": 128
+    }
+  ],
+  "crossCheck": {
+    "sources": [
+      "raw GPT parse",
+      "sgdisk --print",
+      "sysfs start/size and by-name"
+    ],
+    "kernelPartitions": 116,
+    "byNameLinks": 116,
+    "gptTypedEntries": 116,
+    "mismatches": [],
+    "sgdiskCountsPlaceholderEntries": true
+  },
+  "freeSpace": {
+    "sdaFreeSectors": 0,
+    "sdaFreeBytes": 0,
+    "userdataEndsAtLastUsableLba": true,
+    "nominalFreeOutsideSdaMiB": 121.69,
+    "nominalFreeUsable": false,
+    "reason": "all non-sda gaps lie inside manufacturer zero-type last_parti placeholders on firmware LUNs",
+    "conclusion": "no space for a new partition without shrinking userdata"
+  },
+  "capacityPlanExact": {
+    "targetLinuxGiB": 113,
+    "targetLba": 29622272,
+    "userdataFirstLba": 2883584,
+    "userdataNewLastLba": 32505855,
+    "userdataNewLba": 29622272,
+    "linuxFirstLba": 32505856,
+    "linuxLastLba": 62201850,
+    "linuxLba": 29695995,
+    "linuxBytes": 121634795520,
+    "linuxGiB": 113.281,
+    "linuxFirstLbaAlignedTo1MiB": true,
+    "freeTailIfLinuxExactly113GiB": {
+      "lba": 73723,
+      "MiB": 287.98
+    },
+    "gptFreeSlotsAfterAdd": 30,
+    "requiresUserdataShrink": true,
+    "requiresDataMigration": true,
+    "executable_now": false
+  },
+  "dataUsage": {
+    "device": "/dev/block/dm-45",
+    "filesystem": "f2fs",
+    "encryption": "fileencryption=ice, wrappedkey, metadata key directory",
+    "gptBytes": 242967621632,
+    "dfTotalKiB": 237271020,
+    "usedKiB": 17136148,
+    "availableKiB": 220134872,
+    "usedGiB": 16.342,
+    "inPlaceShrinkSupported": "not assumed"
+  },
+  "superMetadata": {
+    "bytes": 9126805504,
+    "firstSector512": 2048,
+    "metadataVersion": "10.0",
+    "metadataSize": 668,
+    "metadataSlotCount": 2,
+    "logicalPartitions": [
+      "system",
+      "vendor",
+      "product",
+      "odm",
+      "system_ext"
+    ],
+    "modified": false
+  },
+  "startupPartitionHashes": {
+    "boot": "3a4f3bd7d8df250cd61dee8ff06d0c4cb824bfa451cbc7c1f78c0eea81f0fceb",
+    "recovery": "4c764efb5e03ae758cb72e7cad55580cd48f34a296e11027c92f35f03dcb9359",
+    "dtbo": "d9e1db27e039e73102cdc7e72546a88f3b72c2e86bf241f16999d3a7914843a1",
+    "vbmeta": "2244b7e236e8e38fa16cf2a353e15d70a3e68035930c56bf8ab0aed3dc9b959f",
+    "vbmeta_system": "c05cb5ac76df60495a2b3e0d3941b305010ffeaf60b38307c27a495a00ec525d",
+    "vbmeta_vendor": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "vbmeta_product": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "vbmeta_odm": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+  },
+  "startupHashesMatchBackup": true,
+  "evidence": {
+    "collectionScript": "scripts/Collect-StorageLayout.ps1",
+    "primaryCopy": "local/20261229-153347-327-p0-storage",
+    "secondaryCopy": "backups/20261229T-p0-gpt",
+    "manifestSha256": "170ac36561c978a017b3da8ce8849e1cc4c0b7a6151cc6a9c5c1eda7da37c644",
+    "parseSha256": "728b5dc917d5d76f25e3490eab33874cc973aa957493658f93dfed38c319ec7d",
+    "rawDumpBytesEach": 139264,
+    "rawDumpSha256": {
+      "sda-head.bin": "C8336F32D5795B16EC9AFF74B262A20D341A02BA64075900B8C8B111B2B84583",
+      "sda-tail.bin": "C536F08F849A7A7D1D3C8A2E67173769553DD99CFCDE4AD4774D854970D4A547",
+      "sdb-head.bin": "2C83B14E80CF00F5D82C774D8DE929B3A5A5A3CE623486B6C8BDF6039184FA19",
+      "sdb-tail.bin": "57849EF3A698B62F05B321FA353AF79280C669ADBB60A9B4C8E11A45CB624878",
+      "sdc-head.bin": "0A3B165252591E3FBF0B616BA2EFD3AA72010E2DF6E7F73821D6E7BEE236F9D1",
+      "sdc-tail.bin": "8113A9148F253CA10E6CFD0EDF4E6BF6BB33A3C7F3CB5E131855F95D6B865065",
+      "sdd-head.bin": "959AE32076986EDF2AB14D267420ED7CE534C756F7054CC552ABC6A0D9685A5E",
+      "sdd-tail.bin": "CC207D671D49F8415825CACAABB16E59884F1C8A4DA0295500B52EC13B6C9AB1",
+      "sde-head.bin": "955BDFEEA1398BEBDED88B9DD75914876CFFFE5D3C5136F0D8A8BB43C1E219C5",
+      "sde-tail.bin": "064431CF640271F554818CAF8E19BFEFC722D1C9753C561EFE0142BA96F65BC1",
+      "sdf-head.bin": "F68DE62E36D24FD2BF5800A1F92D6753B7C001E4677E7DCFFBEC5C0CFAA1D199",
+      "sdf-tail.bin": "8F98D133776DD1AEDEDD8284A9F6F549185B5E2846026914FDC07DF0CDAA22D9"
+    },
+    "secondaryCopyMatchesPrimary": true
+  },
+  "pendingP0Items": [
+    "EDL/QDL entry verified but rescue unusable (driver Code 39, no QFIL/QPST/edl/firehose) - see p0-edl-rescue.md",
+    "userdata external backup capacity and restore drill not started",
+    "Omarchy Mobile apollo userland support not yet evaluated"
+  ],
+  "p0Status": {
+    "storageMeasurement": "complete",
+    "fastbootPhysicalEntry": "verified",
+    "recoveryPhysicalEntry": "verified",
+    "edlEntry": "verified",
+    "edlRescue": "unavailable"
+  }
+}

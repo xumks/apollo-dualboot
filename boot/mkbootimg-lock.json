@@ -1,0 +1,33 @@
+{
+  "repository": "https://android.googlesource.com/platform/system/tools/mkbootimg",
+  "commit": "d2bb0af5ba6d3198a3e99529c97eda1be0b5a093",
+  "url": "https://android.googlesource.com/platform/system/tools/mkbootimg/+archive/d2bb0af5ba6d3198a3e99529c97eda1be0b5a093.tar.gz",
+  "archive": "mkbootimg-d2bb0af5ba6d3198a3e99529c97eda1be0b5a093.tar.gz",
+  "bytes": 50079,
+  "sha256": "691356c49ddd4cfa4cfdb606ea19aa14e0685bd2c95d4bc85091bdf0baa6f47e",
+  "files": {
+    ".gitignore": "ef8a1af1847c80dc4ac41ea50ada2a9a0b41db1a599d6339dfd42c978c08fe58",
+    "Android.bp": "72e88b721bf8887312b6d62e20ae11db36586273d921d00623e4496904cbbcdb",
+    "BUILD.bazel": "f2080fa0bb3776770a0e231cbadb1e0e153797469802c67a6bf3e4de3b660a5a",
+    "mkbootimg.py": "37d84b3d162e0bc62e36c1f4e1c63c85ea0caa9f29be023eb2f8efe006ad948c",
+    "OWNERS": "e5a716cdcf9954301311ef90ad48efd80ea01ba884163ca4257e9c4d4165b1f4",
+    "PREUPLOAD.cfg": "f5d5f4deaa83f17a3238a142a34ca14f3c0a8be1d8deb480cef77e14e14d44c3",
+    "pylintrc": "ca822a05fc40518ca63c56d9b936bf58cf30efd958369ee09a62f665a243cf20",
+    "repack_bootimg.py": "b5e30899211f4d6ac7b1d6b53056585802aaab9f9b37f81da0f51ddb35291699",
+    "unpack_bootimg.py": "a9d260978a63bd06a24b6347e7dee8a28ff96639793caea15dff6aa491316308",
+    "gki/Android.bp": "ceab3dda1f463fe6e39941efb112c4ce71f16d6bdb77ab9e323e7a9ec49329d4",
+    "gki/boot_signature_info.sh": "6ad303133495047a4008207a42fd39485b0cc6240d404fa3767cc3b7fb9a33a3",
+    "gki/certify_bootimg.py": "e6cba3f8b543418a609f02bea7c334fe48343961be1f9d92c640b47a39486054",
+    "gki/certify_bootimg_test.py": "f64f6015e39bb0f688f70a1554f5e5c604d86fef4a9e1ec83363c5f52445dc79",
+    "gki/generate_gki_certificate.py": "1bb1feec68a13da18d581aa2c631798f86f6bc10b55d587b2dd31446a0f8a203",
+    "gki/testdata/testkey_rsa2048.pem": "f1d5765a2bdfb92fb08aee021107c7ac1a7a3f590dafd853771c85375ef0fbd7",
+    "gki/testdata/testkey_rsa4096.pem": "6a224754880a57ab9cbd308267cd157d94cf05a1c8cb851aec4090e045d24121",
+    "include/bootimg/bootimg.h": "9adba595989e15b3343969cdc508df666e0c05d3b8a38aa362bd9945302c814e",
+    "rust/Android.bp": "99132cb4348eb3eb9a6a282ff85e8ff4e6652a83609b4534aa2d51eafacc1977",
+    "rust/bootimg.rs": "f95495295f65063c66d3596fc3c2d168028976ee94f4b9c2ee1986b5bb9c156f",
+    "rust/OWNERS": "3bb6fc1e933aae7896fd52d2c273bfa73f96b56816c57e41ba80769c16040fee",
+    "rust/bindgen/bootimg.hpp": "87c3998cde6533880b6e6f7e2751fa6fcba0c681ffe00b35da6daf9a497d0a8e",
+    "tests/mkbootimg_test.py": "d74e3137d14a137a01b479d5b378b17b9af66d420edf2d7bd86fe73342efcdb5",
+    "tests/data/testkey_rsa2048.pem": "f1d5765a2bdfb92fb08aee021107c7ac1a7a3f590dafd853771c85375ef0fbd7"
+  }
+}

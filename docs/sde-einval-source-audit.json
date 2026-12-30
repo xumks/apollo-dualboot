@@ -1,0 +1,133 @@
+{
+  "kernel_commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "archive_sha256": "794c27d0b38a4db59d13f1e08720b83b593e51a878cdc6d1c440c9a2959c4e62",
+  "files": [
+    {
+      "path": "include/uapi/drm/drm_mode.h",
+      "sha256": "f7c1e510b96214166ceb68fcee72a6e85d1f5c2b21acbd8c01ff62cb6e1a2e24",
+      "markers": [
+        {
+          "line": 744,
+          "marker": "#define DRM_MODE_ATOMIC_TEST_ONLY 0x0100"
+        },
+        {
+          "line": 751,
+          "marker": "DRM_MODE_ATOMIC_TEST_ONLY |\\"
+        }
+      ]
+    },
+    {
+      "path": "techpack/display/msm/msm_fb.c",
+      "sha256": "6041c424896526c1753b20ca661902cc1b435025ff58a31fe7e8b20b62d32ed9",
+      "markers": []
+    },
+    {
+      "path": "techpack/display/msm/msm_gem.c",
+      "sha256": "96ae76f85d1c92ff0974d5c1241c339c5688de2bcca8a8d37a797cb858d83d45",
+      "markers": [
+        {
+          "line": 590,
+          "marker": "int msm_gem_dumb_create(struct drm_file *file, struct drm_device *dev,"
+        }
+      ]
+    },
+    {
+      "path": "techpack/display/msm/sde/sde_connector.c",
+      "sha256": "8ecf2406e02e8044a74df9fa296705fcfc507505b220c0195ed3f7bb2bb54afb",
+      "markers": []
+    },
+    {
+      "path": "techpack/display/msm/sde/sde_core_perf.c",
+      "sha256": "a545d52433bc08ac99ab8cff208f13c6c8098f053c7cbdc8b5abd4def76dbbf3",
+      "markers": []
+    },
+    {
+      "path": "techpack/display/msm/sde/sde_crtc.c",
+      "sha256": "c36223b61046c70ea6ecef72d1d7b98edc363837d65f4447a965129c08ff5606",
+      "markers": [
+        {
+          "line": 3267,
+          "marker": "* If no mixers have been allocated in sde_crtc_atomic_check(),"
+        },
+        {
+          "line": 3370,
+          "marker": "* If no mixers has been allocated in sde_crtc_atomic_check(),"
+        },
+        {
+          "line": 3676,
+          "marker": "* If no mixers has been allocated in sde_crtc_atomic_check(),"
+        },
+        {
+          "line": 4976,
+          "marker": "static int sde_crtc_atomic_check(struct drm_crtc *crtc,"
+        }
+      ]
+    },
+    {
+      "path": "techpack/display/msm/sde/sde_encoder.c",
+      "sha256": "fe837a01364b1d4c37bdec3c1b15040e29ab36887f1de896b7a7d529b19e0c50",
+      "markers": [
+        {
+          "line": 1074,
+          "marker": "static int _sde_encoder_atomic_check_reserve(struct drm_encoder *drm_enc,"
+        },
+        {
+          "line": 1200,
+          "marker": "ret = _sde_encoder_atomic_check_reserve(drm_enc, crtc_state,"
+        }
+      ]
+    },
+    {
+      "path": "techpack/display/msm/sde/sde_plane.c",
+      "sha256": "a881fde1c11f470ec59daf564da24c9ce5a61f83c8968c93870fa41b9f90d2d1",
+      "markers": [
+        {
+          "line": 2530,
+          "marker": "static int _sde_plane_validate_shared_crtc(struct sde_plane *psde,"
+        },
+        {
+          "line": 2567,
+          "marker": "static int _sde_plane_validate_fb(struct sde_plane *psde,"
+        },
+        {
+          "line": 2708,
+          "marker": "ret = _sde_plane_validate_shared_crtc(psde, state);"
+        },
+        {
+          "line": 2713,
+          "marker": "ret = _sde_plane_validate_fb(psde, state);"
+        },
+        {
+          "line": 3554,
+          "marker": "static const struct drm_prop_enum_list e_fb_translation_mode[] = {"
+        },
+        {
+          "line": 3789,
+          "marker": "msm_property_install_enum(&psde->property_info, \"fb_translation_mode\","
+        },
+        {
+          "line": 3791,
+          "marker": "0, e_fb_translation_mode,"
+        },
+        {
+          "line": 3792,
+          "marker": "ARRAY_SIZE(e_fb_translation_mode),"
+        }
+      ]
+    },
+    {
+      "path": "techpack/display/msm/sde/sde_rm.c",
+      "sha256": "ee2bd22ccf5a8422af80d56bf9e78e9ba5bad0bc04b2795d5c7f235b33da8b2c",
+      "markers": []
+    }
+  ],
+  "confirmed_root_cause": false,
+  "findings": [
+    "Continuous-splash SSPP ownership may reject a CRTC that appears idle in standard DRM properties.",
+    "Framebuffer nonsecure/secure attributes must match fb_translation_mode; old tool relied on defaults.",
+    "Plane geometry/scaler/multirect, CRTC ROI/performance, encoder topology reservation can all reject an active configuration.",
+    "Dumb buffers use driver-aligned pitch and MSM_BO_SCANOUT|MSM_BO_WC; 4352-byte pitch alone is not evidence of error.",
+    "A successful inactive restore TEST_ONLY does not exercise the forward enable/modeset path."
+  ],
+  "correction_scope": "Compatibility handling and diagnostic observability; no assertion that EINVAL is fixed on hardware"
+}

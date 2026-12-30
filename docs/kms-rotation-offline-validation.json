@@ -1,0 +1,14 @@
+{
+  "image_sha256": "7e7bf215f2179ef50c425da5d773284befe4b6d764d89a4c32cc51cbec65ae01",
+  "reproducible_build": true,
+  "historical_live_candidate_preserved": true,
+  "real_commit_marker_absent": true,
+  "prior_snapshot_with_new_diagnostics_bytes": 558,
+  "stdout_limit_bytes": 1024,
+  "truncation_must_fail": true,
+  "python_regression_tests": 68,
+  "phone_accessed": false,
+  "candidate_booted": false,
+  "forward_einval_resolved": false,
+  "rotation_fix_hardware_validated": false
+}

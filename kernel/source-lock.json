@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/LineageOS/android_kernel_xiaomi_sm8250",
+  "commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "url": "https://codeload.github.com/LineageOS/android_kernel_xiaomi_sm8250/tar.gz/6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "archive": "kernel-6b34d24765327d746074c8e53b5ad0d24a51acc7.tar.gz",
+  "bytes": 209732569,
+  "sha256": "794c27d0b38a4db59d13f1e08720b83b593e51a878cdc6d1c440c9a2959c4e62"
+}

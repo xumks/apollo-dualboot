@@ -1,0 +1,33 @@
+{
+  "profile": "temporary-ncm-validation",
+  "image_sha256": "360236831769fd906162480b449cd0cc0a7dd02afd830eda838a42e75570a940",
+  "temporary_boot_command": "fastboot boot",
+  "fastboot_download_okay": true,
+  "fastboot_boot_okay": true,
+  "ncm_status_verified": true,
+  "observed_kernel": "4.19.325-cip136-st20-perf-apollo-ram-review",
+  "observed_root": "RAM",
+  "observed_block_devices": 0,
+  "observed_udc_state": "configured",
+  "observed_return_in_seconds": 146,
+  "return_request_attempted": true,
+  "return_http_acknowledgment_verified": false,
+  "lineage_return_verified": true,
+  "lineage_version": "24.0-20261107-NIGHTLY-apollon",
+  "android_boot_completed": "1",
+  "android_bootanim": "stopped",
+  "before_eight_hashes_match_backup": true,
+  "after_eight_hashes_match_backup": true,
+  "dtbo_preserved": true,
+  "final_adb_uid": 2000,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "host_network_settings_changed": false,
+  "limitations": [
+    "Host monitor initially failed decoding the Chinese adapter name; explicit UTF-8 fixed the host reader without changing the image.",
+    "Status was verified, then the POST return attempt encountered transport loss and Android reappeared. HTTP acknowledgment was not verified; early USB unbind is a possible cause.",
+    "The 180-second fallback was not independently exercised; kernel hangs still require physical keys.",
+    "Display, GPU acceleration, persistent Linux installation and dual-boot selection remain untested.",
+    "Eight startup-partition hashes do not attest every partition or firmware/PMIC state."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "phase": "graphics-offline-candidate-complete",
+  "candidates": {
+    "query": {
+      "image_sha256": "4f4ef995968e9e2bcd5c7e8f971b9004cffd780a706889b8410de82e0c60abf8",
+      "bytes": 61571072,
+      "rebuild_identical": true,
+      "init_sha256": "326975e57466046fa2994e2afb3542aa3b43d655984d1a2addea3e050d7c07a8"
+    },
+    "offscreen": {
+      "image_sha256": "35d4d8b305ed3856f2fa9d196cd098d3a67ad243e338bc420eb02722fa4d4011",
+      "bytes": 61571072,
+      "rebuild_identical": true,
+      "init_sha256": "6b7ca6cd7b8ac013ea4bc038722a5f29730aaafea548a3052a3f70953943a84a"
+    }
+  },
+  "mesa_commit": "e24dc5bd1e7fe6101bdc866fb16a15a8fcae1aae",
+  "mesa_version": "26.2.0-devel",
+  "runtime_elf_count": 12,
+  "runtime_elf_bytes": 22690504,
+  "dependency_closure_complete": true,
+  "host_loader_test": {
+    "passed": true,
+    "method": "qemu-aarch64 userspace only; no boot image",
+    "gpu_available": false,
+    "kgsl_open_enoent_verified": true,
+    "expected_no_gpu_exit": 1,
+    "stdout": "{\"stage\":\"vulkan-offscreen-clear\",\"passed\":false,\"gpu\":\"\",\"vendor_id\":0,\"failure\":\"vkEnumeratePhysicalDevices(instance,&count,NULL)\",\"vk_result\":-3,\"pixels_checked\":0,\"display_changed\":false,\"shader_pipeline_tested\":false}\n"
+  },
+  "ncm_graphics_host_tests": {
+    "passed": true,
+    "checks": [
+      "status",
+      "return-ack",
+      "graphics-endpoint",
+      "partial-HTTP-headers",
+      "child-completion",
+      "child-timeout",
+      "nonblocking-reap",
+      "child-output-overflow",
+      "parent-deadline-not-reset",
+      "parent-deadline-exit",
+      "JSON-escaping",
+      "result-bounds"
+    ]
+  },
+  "aarch64_pid1_guard": {
+    "passed": true,
+    "userspace_only": true,
+    "target_executed": false,
+    "exit_codes": {
+      "query": 64,
+      "offscreen": 64
+    },
+    "init_sha256": {
+      "query": "326975e57466046fa2994e2afb3542aa3b43d655984d1a2addea3e050d7c07a8",
+      "offscreen": "6b7ca6cd7b8ac013ea4bc038722a5f29730aaafea548a3052a3f70953943a84a"
+    }
+  },
+  "known_good_ncm_source_preserved": true,
+  "original_dtbo_preserved": true,
+  "parent_return_timeout_seconds": 180,
+  "additional_offline_stage_completed": true,
+  "target_executed": false,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "hardware_acceleration_validated": false,
+  "modeset_implemented": false,
+  "next_live_order": [
+    "Query-only temporary boot and return/hash verification first",
+    "Offscreen temporary boot only after successful query stage and separate live authorization"
+  ],
+  "limits": [
+    "Host user-mode emulation is not phone GPU or boot-image validation.",
+    "Compressed/expanded Recovery size envelopes are not an ABL runtime relocation proof.",
+    "Timer/worker isolation cannot recover global kernel hangs."
+  ],
+  "live_query_evidence": "graphics-query-live-validation.json",
+  "query_live_passed": true,
+  "live_offscreen_evidence": "graphics-offscreen-live-validation.json",
+  "minimal_offscreen_live_passed": true
+}

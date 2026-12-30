@@ -1,0 +1,19 @@
+{
+  "image_sha256": "252365d686ccc2677f9d56453d9b2553fcfd5c60938ef6e5a9b0f300439e1863",
+  "image_bytes": 61612032,
+  "reproducible_build": true,
+  "previous_live_image_preserved": true,
+  "kernel_and_dtb_unchanged": true,
+  "ncm_and_timer_pid1_binary_unchanged": true,
+  "mock_seven_step_test_passed": true,
+  "representative_full_diagnostic_stdout_bytes": 749,
+  "stdout_limit_bytes": 1024,
+  "truncation_must_fail": true,
+  "pinned_kernel_files_verified": 10,
+  "python_regression_tests": 68,
+  "phone_accessed": false,
+  "candidate_booted": false,
+  "forward_einval_resolved": false,
+  "display_commit_allowed": false,
+  "flash_allowed": false
+}

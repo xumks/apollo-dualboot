@@ -1,0 +1,75 @@
+{
+  "image_sha256": "597a017c1645103d59944f1c20ab1d20c1edc5bfb165abd56d05f056fe9017e3",
+  "kms": {
+    "g3": true,
+    "vendor": 20803,
+    "gpu650": true,
+    "rendered": 240,
+    "presented": 240,
+    "elapsed_ms": 11957,
+    "max_gap_ms": 56,
+    "flip_error": 0,
+    "vk_error": 0,
+    "vk_line": 0,
+    "stage": "kms-colour-bars",
+    "profile": "short-display",
+    "passed": true,
+    "test_only_passed": true,
+    "display_changed": true,
+    "restored": true,
+    "active_seen": true,
+    "rotation_omitted": 1,
+    "failure": "none",
+    "crtc_id": 184,
+    "plane_id": 80,
+    "events": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1
+    ],
+    "log": [
+      0,
+      ""
+    ]
+  },
+  "visual_observation": "sequence-black",
+  "physical_restore_confirmed": false,
+  "completed_samples": 46,
+  "transport_errors": 0,
+  "countdown_observed": [
+    176,
+    2
+  ],
+  "return_post_attempts": 0,
+  "android_return": {
+    "seconds": 209.92,
+    "boot_completed": "1",
+    "bootanim": "stopped",
+    "lineage": "24.0-20261107-NIGHTLY-apollon"
+  },
+  "distinct_boot_ids": true,
+  "partition_matches": {
+    "boot": true,
+    "recovery": true,
+    "dtbo": true,
+    "vbmeta": true,
+    "vbmeta_system": true,
+    "vbmeta_vendor": true,
+    "vbmeta_product": true,
+    "vbmeta_odm": true
+  },
+  "final_adb_uid": 2000,
+  "visible_animation_confirmed": true,
+  "target_seconds": 12,
+  "gpu": "Turnip Adreno (TM) 650",
+  "pixel_checks": 1200,
+  "measured_commit_fps": 19.988,
+  "fb_id_changes": 239,
+  "zero_copy": false,
+  "desktop": false,
+  "shader_sha256": "4e74a43d35eeb818747a6af342f2b06f8311acf66e89117cb96216cec33a98fe"
+}

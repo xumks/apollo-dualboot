@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "role": "p3-gpt-partition-plan",
+  "date": "2026-12-29",
+  "status": "offline-drill-only",
+  "execute_on_device": false,
+  "flash_allowed": false,
+  "partition_edit_allowed": false,
+  "data_wipe_allowed": false,
+  "device_time": "2026-12-29",
+  "inputs": {
+    "head": {
+      "file": "local/20261229-153347-327-p0-storage/raw/sda-head.bin",
+      "second_copy": "backups/20261229T-p0-gpt/raw/sda-head.bin",
+      "bytes": 139264,
+      "sectors": 34,
+      "sha256": "c8336f32d5795b16ec9aff74b262a20d341a02ba64075900b8c8b111b2b84583"
+    },
+    "tail": {
+      "file": "local/20261229-153347-327-p0-storage/raw/sda-tail.bin",
+      "second_copy": "backups/20261229T-p0-gpt/raw/sda-tail.bin",
+      "bytes": 139264,
+      "sectors": 34,
+      "sha256": "c536f08f849a7a7d1d3c8a2e67173769553dd99cfcde4ad4774d854970d4a547"
+    },
+    "lba_bytes": 4096,
+    "total_lba": 62201856,
+    "first_usable_lba": 6,
+    "last_usable_lba": 62201850,
+    "disk_guid": "DE925AAE-B85F-2115-0A4C-DE8D0C056987",
+    "entries_count": 64,
+    "entry_size": 128,
+    "primary": {
+      "header_lba": 1,
+      "entries_lba": 2,
+      "entries_bytes": 8192
+    },
+    "backup": {
+      "entries_lba": 62201851,
+      "header_lba": 62201855,
+      "tail_base_lba": 62201822
+    },
+    "protective_mbr": {
+      "lba": 0,
+      "signature": "55AA",
+      "type": "0xEE",
+      "start_lba": 1,
+      "declared_sectors": 4294967295,
+      "note": "firmware stores the 2 TiB clamp instead of disk_lba-1; kept byte-identical"
+    }
+  },
+  "target_layout": {
+    "userdata": {
+      "name": "userdata",
+      "first_lba": 2883584,
+      "old_last_lba": 62201850,
+      "new_last_lba": 32505855,
+      "sectors": 29622272,
+      "bytes": 121332826112,
+      "gib": 113.0,
+      "change": "last_lba only"
+    },
+    "linux": {
+      "name": "linux",
+      "type_guid": "0FC63DAF-8483-4772-8E79-3D69D8477DE4",
+      "first_lba": 32505856,
+      "last_lba": 62201850,
+      "sectors": 29695995,
+      "bytes": 121634795520,
+      "gib": 113.281231,
+      "new_entry_index": 35,
+      "alignment_lba": 256,
+      "alignment_bytes": 1048576
+    },
+    "gap_lba": 0,
+    "size_delta_bytes": 0,
+    "free_entry_slots_after": 29,
+    "unchanged_entries": 33,
+    "headroom_gib": 96.658,
+    "used_gib_at_planning": 16.342,
+    "min_headroom_gib_policy": 20
+  },
+  "modified_structures": [
+    "primary partition entry array byte 40..47 of entry 34 (userdata last_lba)",
+    "primary partition entry array entry 35 (all fields)",
+    "backup partition entry array (byte-identical copy of the primary array)",
+    "primary header offset 88 partition_entry_array_crc32",
+    "primary header offset 16 header_crc32",
+    "backup header offset 88 partition_entry_array_crc32",
+    "backup header offset 16 header_crc32"
+  ],
+  "crc": {
+    "algorithm": "crc32 ieee (zlib crc32)",
+    "entry_array": "8192 bytes = 64 x 128",
+    "header": "92 bytes with crc field zeroed",
+    "unique_guid": "sha256(disk_guid, name, first_lba) with RFC 4122 version/variant bits, deterministic"
+  },
+  "invariants": {
+    "protective_mbr_unchanged": true,
+    "disk_guid_unchanged": true,
+    "num_entries_unchanged": 64,
+    "entry_size_unchanged": 128,
+    "first_last_usable_unchanged": true,
+    "entries_1_to_33_byte_identical": true,
+    "no_overlap": true,
+    "within_usable_area": true,
+    "backup_equals_primary": true
+  },
+  "refusals": [
+    "input CRC or mirror mismatch",
+    "userdata not last or not ending at last usable LBA",
+    "target not a whole number of GiB",
+    "target does not shrink userdata",
+    "target crosses last usable LBA",
+    "headroom below used + 20 GiB",
+    "new name already exists",
+    "no free entry slot",
+    "new partition unaligned or without room",
+    "existing drill output would be overwritten"
+  ],
+  "drill": {
+    "tool": "scripts/gpt_edit.py",
+    "tests": "tests/test_gpt_edit.py",
+    "test_count": 15,
+    "output_dir": "local/20261229-p3-gpt-drill",
+    "outputs": {
+      "head": {
+        "file": "sda-head.p3.bin",
+        "sha256": "97af9895a63c0c21e1d4e28f27e6d7888d1a779d998d48a22d1c0bba98974fba"
+      },
+      "tail": {
+        "file": "sda-tail.p3.bin",
+        "sha256": "12f96f5aa70541b88c0c5ca5fe273b3db72765c24d4e4ac77c839bc8f1727df4"
+      },
+      "report": "edit-report.json",
+      "independent": "independent-verify.json"
+    },
+    "independent_reader": "tests/test_gpt_edit.py read_gpt (separate struct implementation)",
+    "verification": {
+      "primary_header_crc_ok": true,
+      "backup_header_crc_ok": true,
+      "entries_mirror_equal": true,
+      "protective_mbr_ok": true,
+      "entry_count": 35,
+      "last_three": [
+        "bk010",
+        "userdata",
+        "linux"
+      ],
+      "userdata": [
+        2883584,
+        32505855
+      ],
+      "linux": [
+        32505856,
+        62201850
+      ],
+      "preserved_entries_identical": true
+    },
+    "device_operations": false
+  },
+  "p4_execution_order": [
+    "re-measure GPT and data usage; abort if any number differs from this plan",
+    "verify boot partitions, six LUN GPT copies, super metadata and file-level data backup with proven restore",
+    "fix a reviewed write context with userdata and super unmounted (open gap, see risks)",
+    "write only the two verified GPT sector ranges and read back 35 entries with valid CRCs",
+    "accept the destructive userdata re-create/format step separately",
+    "create ext4 only on the linux partition and install the root filesystem"
+  ],
+  "rollback": {
+    "before_userdata_rebuild": "write back sda-head.bin and sda-tail.bin; encrypted F2FS remains mountable",
+    "after_userdata_rebuild": "GPT restore only recovers the table; user data must come from the file-level backup",
+    "no_edl": true,
+    "note": "EDL/QDL rescue is unavailable (driver Code 39, no firehose); physical Fastboot/Recovery remain the only recovery entries"
+  },
+  "risks": [
+    "shrinking an encrypted F2FS makes it unmountable; a userdata rebuild is unavoidable",
+    "no reviewed tool exists yet for writing the 68 GPT sectors from a non-Android context",
+    "20 GiB headroom is a policy threshold and must be recomputed with fresh usage data",
+    "interactive sgdisk edits are rejected: its defaults realign entries",
+    "every OTA must trigger a GPT re-read and entry re-check",
+    "linux root encryption (LUKS2) and rescue/NCM unlock interaction remains undecided"
+  ],
+  "acceptance": [
+    "device re-read shows 35 entries with the exact LBAs above and valid CRCs",
+    "entries 1..33 byte-identical to the input dump",
+    "Android boots, physical Fastboot/Recovery work, user data restored from the verified backup",
+    "only ext4 exists on the linux partition",
+    "one rollback rehearsal proves the original system still boots before any format"
+  ],
+  "related": {
+    "plan": "omarchy-persistent-plan.md",
+    "data_backup": "p3-data-backup.md",
+    "p0_measurement": "p0-storage-measurement.md",
+    "physical_rescue": "p0-physical-rescue.md",
+    "edl": "p0-edl-rescue.md",
+    "validation": "validation.md"
+  }
+}

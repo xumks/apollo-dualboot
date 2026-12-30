@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "status": "provisioned",
+  "gpt_partition_name": "linux",
+  "filesystem": "ext4",
+  "root_partuuid": "d94a27d6-877c-2755-af15-ff767edee3d5",
+  "root_ext4_uuid": "394bf49f-d4a8-4577-bfef-06407f836dbb",
+  "note": "Filled after the authorised P4 GPT edit and mkfs.ext4 on 2026-12-29. Images are not rebuilt yet; rebuild omarchy-boot.img/omarchy-rescue.img before booting this root."
+}

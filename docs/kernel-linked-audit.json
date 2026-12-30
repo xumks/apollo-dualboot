@@ -1,0 +1,774 @@
+{
+  "raw_image_sha256": "83e0248d0074190fa1b05b9662455a2ee4d42a2c0399a052608dabeafc48c6f9",
+  "raw_image_bytes": 53387288,
+  "vmlinux_sha256": "d7b2765494f673a717e166d44f2cf24d074dff0a1e7d40f49e6c2f7b1d8480fb",
+  "config_sha256": "9ad5bf22cd0da5a5ede8182dc363998ce46a073a2ec2749be51a9a6028beb9aa",
+  "embedded_config_matches": true,
+  "config_contract": {
+    "kernel_profile": {
+      "required_missing_or_modular": {},
+      "disallowed_storage": {},
+      "controller_glue_candidates": {
+        "CONFIG_USB_DWC3_MSM": "y",
+        "CONFIG_USB_DWC3_QCOM": "y"
+      },
+      "peripheral_mode_configured": true,
+      "profile_eligible": true,
+      "note": "Config evidence only; does not prove pre-PID1 or firmware no-write behavior"
+    },
+    "protected": {
+      "display": {
+        "count": 17,
+        "changed": {}
+      },
+      "power": {
+        "count": 66,
+        "changed": {}
+      },
+      "usb_shared": {
+        "count": 97,
+        "changed": {}
+      },
+      "platform": {
+        "count": 3,
+        "changed": {}
+      }
+    },
+    "all_changes": {
+      "CONFIG_BLK_DEV_BSG": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_BLK_DEV_CRYPTOLOOP": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_BLK_DEV_DM": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_BLK_DEV_DM_BUILTIN": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_BLK_DEV_LOOP": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_BLK_DEV_LOOP_MIN_COUNT": {
+        "before": "16",
+        "after": "absent"
+      },
+      "CONFIG_BLK_DEV_RAM": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_BLK_DEV_RAM_COUNT": {
+        "before": "16",
+        "after": "absent"
+      },
+      "CONFIG_BLK_DEV_RAM_SIZE": {
+        "before": "8192",
+        "after": "absent"
+      },
+      "CONFIG_BLK_DEV_SD": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_BT_HCIBTSDIO": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_CC_VERSION_TEXT": {
+        "before": "\"Android (15071444, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)\"",
+        "after": "\"Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)\""
+      },
+      "CONFIG_CHR_DEV_SG": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_CRYPTO_DEV_QCOM_ICE": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_ANDROID_VERITY": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_ANDROID_VERITY_AT_MOST_ONCE_DEFAULT_ENABLED": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_BOW": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_BUFIO": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_CACHE": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_CRYPT": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_DEBUG": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_DEBUG_BLOCK_MANAGER_LOCKING": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_DEFAULT_KEY": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_DELAY": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_ERA": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_FLAKEY": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_INTEGRITY": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_LOG_WRITES": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_MIRROR": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_MQ_DEFAULT": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_MULTIPATH": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_RAID": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_SNAPSHOT": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_SWITCH": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_THIN_PROVISIONING": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_UEVENT": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_UNSTRIPED": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_USER": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_VERITY": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_VERITY_AVB": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_VERITY_FEC": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_DM_VERITY_HASH_PREFETCH_MIN_SIZE": {
+        "before": "1",
+        "after": "absent"
+      },
+      "CONFIG_DM_WRITECACHE": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_DM_ZERO": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_FTL": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_INFTL": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_JFFS2_FS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_KS7010": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_LEDS_TRIGGER_MTD": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_LOCALVERSION": {
+        "before": "\"-perf\"",
+        "after": "\"-perf-apollo-ram-review\""
+      },
+      "CONFIG_LOCALVERSION_AUTO": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_MMC": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_MMC_ARMMMCI": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_BLOCK": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_BLOCK_DEFERRED_RESUME": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_BLOCK_MINORS": {
+        "before": "32",
+        "after": "absent"
+      },
+      "CONFIG_MMC_CB710": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_CQHCI": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_CQHCI_CRYPTO": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_CQHCI_CRYPTO_QTI": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_CRYPTO": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_DEBUG": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_DW": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_IPC_LOGGING": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_MTK": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_CADENCE": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_F_SDH30": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_IO_ACCESSORS": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_MSM": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_OF_ARASAN": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_OF_AT91": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_OF_DWCMSHC": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_PCI": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_PLTFM": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SDHCI_XENON": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_SPI": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_TEST": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_TIFM_SD": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_TOSHIBA_PCI": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_USDHI6ROL0": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_USHC": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_VIA_SDMMC": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MMC_VUB300": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_MTD_ABSENT": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_AFS_PARTS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_AR7_PARTS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_BLKDEVS": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_BLOCK": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_BLOCK2MTD": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_CFI": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_CFI_I1": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_CFI_I2": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_CMDLINE_PARTS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_COMPLEX_MAPPINGS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_DATAFLASH": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_DOCG3": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_INTEL_VR_NOR": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_JEDECPROBE": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_LPDDR": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_MAP_BANK_WIDTH_1": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_MAP_BANK_WIDTH_2": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_MAP_BANK_WIDTH_4": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_MCHP23K256": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_MTDRAM": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_NAND": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_OF_PARTS": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_ONENAND": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_OOPS": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_MTD_PARTITIONED_MASTER": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_PHRAM": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_PLATRAM": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_PMC551": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_RAM": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_REDBOOT_PARTS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_ROM": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_SLRAM": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_SPI_NAND": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_SPI_NOR": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_SST25L": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_SWAP": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_TESTS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_MTD_UBI": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_NFTL": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_PHY_QCOM_UFS": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_PSTORE_PMSG": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_PWRSEQ_EMMC": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_PWRSEQ_SIMPLE": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_RFD_FTL": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_RTL8723BS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_SCSI_UFSHCD": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_SCSI_UFSHCD_CMD_LOGGING": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_SCSI_UFSHCD_PCI": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_SCSI_UFSHCD_PLATFORM": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_SCSI_UFS_CRYPTO": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_SCSI_UFS_CRYPTO_QTI": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_SCSI_UFS_DWC_TC_PLATFORM": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_SCSI_UFS_QCOM": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_SDIO_UART": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_SMS_SDIO_DRV": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_SM_FTL": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_SSFDC": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_CONFIGFS_MASS_STORAGE": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_USB_F_MASS_STORAGE": {
+        "before": "y",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_USB_STORAGE_ALAUDA": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_CYPRESS_ATACB": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_DATAFAB": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_DEBUG": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_ENE_UB6250": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_FREECOM": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_ISD200": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_JUMPSHOT": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_KARMA": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_ONETOUCH": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_REALTEK": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_SDDR09": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_SDDR55": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_STORAGE_USBAT": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_USB_UAS": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_WILC1000_SDIO": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_ZRAM": {
+        "before": "y",
+        "after": "n"
+      },
+      "CONFIG_ZRAM_DEDUP": {
+        "before": "n",
+        "after": "absent"
+      },
+      "CONFIG_ZRAM_WRITEBACK": {
+        "before": "n",
+        "after": "absent"
+      }
+    },
+    "protected_config_preserved": true,
+    "hardware_validated": false,
+    "runtime_ready": false
+  },
+  "required_symbol_evidence": {
+    "usb_ncm": [
+      "ncm_alloc",
+      "ncm_alloc.01abd247be647710dd9e95f05469030f",
+      "ncm_alloc.01abd247be647710dd9e95f05469030f.cfi_jt",
+      "ncm_alloc_inst",
+      "ncm_alloc_inst.01abd247be647710dd9e95f05469030f",
+      "ncm_alloc_inst.01abd247be647710dd9e95f05469030f.cfi_jt",
+      "ncm_alloc_inst.__key",
+      "ncm_bind",
+      "ncm_bind.01abd247be647710dd9e95f05469030f",
+      "ncm_bind.01abd247be647710dd9e95f05469030f.cfi_jt"
+    ],
+    "usb_dwc3": [
+      "dwc3_msm_probe",
+      "dwc3_msm_probe.951c7c4cd523ed5a6694f1b15438e6c6",
+      "dwc3_msm_probe.951c7c4cd523ed5a6694f1b15438e6c6.cfi_jt",
+      "dwc3_msm_probe.__key",
+      "dwc3_probe",
+      "dwc3_probe.__key",
+      "dwc3_probe.ca45f8f7fde0078bc7264ec7cdb59477",
+      "dwc3_probe.ca45f8f7fde0078bc7264ec7cdb59477.cfi_jt"
+    ],
+    "display_dsi_sde": [
+      "dsi_display_dev_probe",
+      "dsi_display_dev_probe.cfi_jt",
+      "sde_kms_hw_init",
+      "sde_kms_hw_init.34f2bc045774c35687c0e2f23b7c3f73",
+      "sde_kms_hw_init.34f2bc045774c35687c0e2f23b7c3f73.cfi_jt",
+      "sde_kms_hw_init.__key",
+      "sde_kms_hw_init.__key.87",
+      "sde_kms_init"
+    ],
+    "charger_smb5": [
+      "smb5_probe",
+      "smb5_probe.500d3eab09d5178b2cfc2884c321c47c",
+      "smb5_probe.500d3eab09d5178b2cfc2884c321c47c.cfi_jt",
+      "smb5_probe.__key",
+      "smblib_after_ffc_chg_dis_work",
+      "smblib_after_ffc_chg_dis_work.count",
+      "smblib_after_ffc_chg_dis_work.dee9b4602dcf09e75567b2f19cb2270d",
+      "smblib_after_ffc_chg_dis_work.dee9b4602dcf09e75567b2f19cb2270d.cfi_jt",
+      "smblib_after_ffc_chg_en_work",
+      "smblib_after_ffc_chg_en_work.dee9b4602dcf09e75567b2f19cb2270d",
+      "smblib_after_ffc_chg_en_work.dee9b4602dcf09e75567b2f19cb2270d.cfi_jt",
+      "smblib_apsd_enable"
+    ],
+    "fuel_gauge_gen4": [
+      "fg_gen4_probe",
+      "fg_gen4_probe.627eaf5c3d4a6cf8d0ed4378c0068b67",
+      "fg_gen4_probe.627eaf5c3d4a6cf8d0ed4378c0068b67.cfi_jt",
+      "fg_gen4_probe.__key",
+      "fg_gen4_probe.__key.10",
+      "fg_gen4_probe.__key.12",
+      "fg_gen4_probe.__key.6",
+      "fg_gen4_probe.__key.8"
+    ]
+  },
+  "forbidden_symbol_evidence": {
+    "ufs": [],
+    "mmc": [],
+    "mtd": [],
+    "scsi_disk": [],
+    "device_mapper": [],
+    "loop": [],
+    "zram": []
+  },
+  "selected_symbol_checks_passed": true,
+  "caveat": "Selected symbol evidence only; no exhaustive proof of functionality or absence of writes",
+  "hardware_validated": false,
+  "runtime_ready": false
+}

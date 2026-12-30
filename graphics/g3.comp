@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: MIT
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0,std430) writeonly buffer Target { uint pixel[]; };
+layout(push_constant) uniform Animation { uint frame; };
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    int f=int(frame);
+    ivec2 center=ivec2(200+abs((f*17)%1360-680),240+abs((f*32)%3840-1920));
+    ivec2 d=p-center;
+    int r=d.x*d.x+d.y*d.y;
+    uint accent=(f/60)%2==0 ? 0x18e8ffu : 0xff9844u;
+    uint c=0x08132du+uint(p.y/60)*0x010102u;
+    if ((p.x+p.y+f*6)%160<3) c=0x375983u;
+    if (r<38025 && r>34225) c=accent;
+    if (r<22500) c=accent;
+    if (r<6400) c=0xffffffu;
+    if (p.y>=2352) c=p.x*240<(f+1)*1080 ? accent : 0x112244u;
+    if (p.y==0 && p.x==0) c=0x120000u+frame;
+    pixel[p.y*1088+p.x]=c;
+}

@@ -1,0 +1,217 @@
+{
+  "kernel_source_commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "original_boot_sha256": "3a4f3bd7d8df250cd61dee8ff06d0c4cb824bfa451cbc7c1f78c0eea81f0fceb",
+  "original_dtbo_partition_sha256": "d9e1db27e039e73102cdc7e72546a88f3b72c2e86bf241f16999d3a7914843a1",
+  "original_apollo_overlay_sha256": "e7caf4531d9bd7736e453ae5176a05a9b91645bbac6d0410dfbfe3bee2371502",
+  "overlay_index": 1,
+  "helper_source_sha256": "4633f607d61ade6d4fa8ae14031b356bbda7e13eb1b455d5e3a884fa4dace254",
+  "host_extra_include": "limits.h (same C limits definitions; no libfdt source patch)",
+  "libfdt_sources": {
+    "fdt_ro.c": "8774cbaafebf5f17c9a6d263cb0293374991643770d19a76305439fdeaaa3ea1",
+    "fdt_overlay.c": "56548128d7751019898d980a28372fb86cec51d6961e1a914f4a7f7896558ba8",
+    "fdt_sw.c": "122c254811c02e8c1d7f1f5d895aa7bca531c5a2d681ca0c90bb09611db9d290",
+    "fdt_addresses.c": "d37f78139281b7347543fa10e200a5cf20236005806c92491428edec8b373fdb",
+    "fdt_strerror.c": "18f05f252b43286085510ba870c0b3d4a28b94ec1ba5498196e3ebeef07c9e9e",
+    "fdt.c": "0c9f246b5181fa06fea53fe3efddf37f76f601bf31dd63fe340c0a2b9ccdabe2",
+    "fdt_wip.c": "a04a7084833f2f4aa777a4c7bee3740aeeeacbc89786342222fe6de50f539424",
+    "fdt_rw.c": "fe862bc596d2fcfe079ddad5fd1c1639065ce14a90bb666c56a95c1c7e504557",
+    "fdt_empty_tree.c": "05cdf807697be3141b97e0dc21642c3a7e784a0470e72edd5e97e4f34d8e76d7"
+  },
+  "pairs": [
+    {
+      "index": 0,
+      "base_sha256": "3cfa0f247930cd437d9c17be6832a4cdf14bd0f88bdb6a706333da8b62ea7473",
+      "merged_sha256": "2f68bf3ea5722a5a7d2c41c4a44a9e574c6372e9f0deeb077b86a70f79632403",
+      "merged_fdt_bytes": 880943,
+      "nodes": 4072,
+      "overlay_applied": true,
+      "device_nodes": [
+        {
+          "path": "/soc/qcom,dsi-display-secondary",
+          "compatible": [
+            "qcom,dsi-display"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/qcom,dsi-display-primary",
+          "compatible": [
+            "qcom,dsi-display"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/qcom,spmi@c440000/qcom,pm8150b@2/qpnp,fg",
+          "compatible": [
+            "qcom,fg-gen4"
+          ],
+          "status": [
+            "ok"
+          ]
+        },
+        {
+          "path": "/soc/qcom,spmi@c440000/qcom,pm8150b@2/qcom,qpnp-smb5",
+          "compatible": [
+            "qcom,qpnp-smb5"
+          ],
+          "status": [
+            "ok"
+          ]
+        },
+        {
+          "path": "/soc/ssusb@a600000/dwc3@a600000",
+          "compatible": [
+            "snps,dwc3"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/ssusb@a800000/dwc3@a800000",
+          "compatible": [
+            "snps,dwc3"
+          ],
+          "status": [
+            "okay"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "base_sha256": "97a8deb0ab8c844bc6ebcba30c9e0878293bce0a979a65683ced4fe84e74c651",
+      "merged_sha256": "f97f6ca9165395631febdb0e66f5f1dd21e88be1400b4a74f0c1a2b05f904fcc",
+      "merged_fdt_bytes": 880939,
+      "nodes": 4072,
+      "overlay_applied": true,
+      "device_nodes": [
+        {
+          "path": "/soc/qcom,dsi-display-secondary",
+          "compatible": [
+            "qcom,dsi-display"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/qcom,dsi-display-primary",
+          "compatible": [
+            "qcom,dsi-display"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/qcom,spmi@c440000/qcom,pm8150b@2/qpnp,fg",
+          "compatible": [
+            "qcom,fg-gen4"
+          ],
+          "status": [
+            "ok"
+          ]
+        },
+        {
+          "path": "/soc/qcom,spmi@c440000/qcom,pm8150b@2/qcom,qpnp-smb5",
+          "compatible": [
+            "qcom,qpnp-smb5"
+          ],
+          "status": [
+            "ok"
+          ]
+        },
+        {
+          "path": "/soc/ssusb@a600000/dwc3@a600000",
+          "compatible": [
+            "snps,dwc3"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/ssusb@a800000/dwc3@a800000",
+          "compatible": [
+            "snps,dwc3"
+          ],
+          "status": [
+            "okay"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "base_sha256": "1dcb217af664befc5da8c5ced373f2ece32c2c6bb4023c1f0bc2efa90b40db48",
+      "merged_sha256": "890669d75133087b5b779ebb0030d2d528910b9fa572a9ff4f951c399c954165",
+      "merged_fdt_bytes": 874021,
+      "nodes": 4025,
+      "overlay_applied": true,
+      "device_nodes": [
+        {
+          "path": "/soc/qcom,dsi-display-secondary",
+          "compatible": [
+            "qcom,dsi-display"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/qcom,dsi-display-primary",
+          "compatible": [
+            "qcom,dsi-display"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/qcom,spmi@c440000/qcom,pm8150b@2/qpnp,fg",
+          "compatible": [
+            "qcom,fg-gen4"
+          ],
+          "status": [
+            "ok"
+          ]
+        },
+        {
+          "path": "/soc/qcom,spmi@c440000/qcom,pm8150b@2/qcom,qpnp-smb5",
+          "compatible": [
+            "qcom,qpnp-smb5"
+          ],
+          "status": [
+            "ok"
+          ]
+        },
+        {
+          "path": "/soc/ssusb@a600000/dwc3@a600000",
+          "compatible": [
+            "snps,dwc3"
+          ],
+          "status": [
+            "okay"
+          ]
+        },
+        {
+          "path": "/soc/ssusb@a800000/dwc3@a800000",
+          "compatible": [
+            "snps,dwc3"
+          ],
+          "status": [
+            "okay"
+          ]
+        }
+      ]
+    }
+  ],
+  "all_pairs_applied": true,
+  "runtime_selection_verified": false,
+  "hardware_validated": false
+}

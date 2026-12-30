@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-28",
+  "test": "original-recovery-ram-boot-roundtrip",
+  "original_recovery_sha256": "4c764efb5e03ae758cb72e7cad55580cd48f34a296e11027c92f35f03dcb9359",
+  "fastboot_boot_accepted": true,
+  "recovery_userspace_verified": true,
+  "runtime_dtb_idx": "0",
+  "runtime_dtbo_idx": "1",
+  "runtime_fdt_bytes": 844888,
+  "runtime_nodes": 4073,
+  "runtime_initrd_bytes": 15353275,
+  "runtime_initrd_length_matches_recovery": true,
+  "returned_to_original_lineage": true,
+  "boot_id_changed": true,
+  "before_partition_matches": {
+    "boot": true,
+    "recovery": true,
+    "dtbo": true,
+    "vbmeta": true,
+    "vbmeta_system": true,
+    "vbmeta_vendor": true,
+    "vbmeta_product": true,
+    "vbmeta_odm": true
+  },
+  "after_partition_matches": {
+    "boot": true,
+    "recovery": true,
+    "dtbo": true,
+    "vbmeta": true,
+    "vbmeta_system": true,
+    "vbmeta_vendor": true,
+    "vbmeta_product": true,
+    "vbmeta_odm": true
+  },
+  "all_eight_partitions_unchanged": true,
+  "bootloader_appended_block2mtd": true,
+  "experimental_linux_started": false,
+  "flash_executed": false,
+  "adb_restored_non_root": true,
+  "experimental_deployment_allowed": false
+}

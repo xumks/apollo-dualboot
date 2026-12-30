@@ -1,0 +1,483 @@
+{
+  "kernel_commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "archive_sha256": "794c27d0b38a4db59d13f1e08720b83b593e51a878cdc6d1c440c9a2959c4e62",
+  "files": {
+    "drivers/char/mem.c": {
+      "sha256": "22f2c751cca42ea3fcb45a2bbef23677fc7d8727f35a9697dcb5452476cd0b05",
+      "markers": [
+        {
+          "text": "[11] = { \"kmsg\"",
+          "lines": [
+            899
+          ]
+        }
+      ]
+    },
+    "drivers/gpu/drm/drm_atomic.c": {
+      "sha256": "8e65bee0b9b4c06b43c011004ddbc51d38aa958a87b97e3126118e0bc71a38da",
+      "markers": [
+        {
+          "text": "drm_atomic_plane_check(",
+          "lines": [
+            1031,
+            2082
+          ]
+        },
+        {
+          "text": "is_power_of_2(val & DRM_MODE_ROTATE_MASK)",
+          "lines": [
+            913
+          ]
+        },
+        {
+          "text": "DRM_DEBUG_ATOMIC(\"[PLANE:%d:%s] invalid pixel format",
+          "lines": [
+            1065
+          ]
+        },
+        {
+          "text": "DRM_DEBUG_ATOMIC(\"[PLANE:%d:%s] switching CRTC directly",
+          "lines": [
+            1105
+          ]
+        }
+      ]
+    },
+    "drivers/gpu/drm/drm_atomic_helper.c": {
+      "sha256": "ba79e864f2188fadcc4ad929cd6d40adbcecc52e8ec81091d288f15776f592d7",
+      "markers": [
+        {
+          "text": "drm_atomic_helper_check_planes(",
+          "lines": [
+            840,
+            902,
+            930
+          ]
+        }
+      ]
+    },
+    "drivers/gpu/drm/drm_drv.c": {
+      "sha256": "5b1f2484fa52b755ea4fe4876e9e5e7752afda9d1f951ec4e4f17503ecdecc93",
+      "markers": [
+        {
+          "text": "unsigned int drm_debug = 0;",
+          "lines": [
+            51
+          ]
+        }
+      ]
+    },
+    "drivers/gpu/drm/drm_plane.c": {
+      "sha256": "de4d495ec8d7ea9f27dfff500b1c8a7b9800b29f2f2ce65626a22cbb35fe7c85",
+      "markers": [
+        {
+          "text": "int drm_plane_check_pixel_format(",
+          "lines": [
+            559
+          ]
+        },
+        {
+          "text": "if (!plane->funcs->format_mod_supported)",
+          "lines": [
+            119
+          ]
+        },
+        {
+          "text": "if (config->allow_fb_modifiers)",
+          "lines": [
+            274
+          ]
+        },
+        {
+          "text": "create_in_format_blob(dev, plane);",
+          "lines": [
+            275
+          ]
+        },
+        {
+          "text": "drm_object_attach_property(&plane->base, config->modifiers_property",
+          "lines": [
+            140
+          ]
+        },
+        {
+          "text": "if (!plane->modifier_count)",
+          "lines": [
+            575
+          ]
+        }
+      ]
+    },
+    "drivers/gpu/drm/drm_print.c": {
+      "sha256": "56c5b0f4fbe7b4d10ac1775498245806086d7c1d50b3b008b2456b77ac8e1237",
+      "markers": [
+        {
+          "text": "void drm_err(",
+          "lines": [
+            244
+          ]
+        },
+        {
+          "text": "printk(KERN_ERR \"[\" DRM_NAME \":%ps] *ERROR* ",
+          "lines": [
+            253
+          ]
+        },
+        {
+          "text": "void drm_dbg(",
+          "lines": [
+            225
+          ]
+        },
+        {
+          "text": "if (!(drm_debug & category))",
+          "lines": [
+            207,
+            230
+          ]
+        }
+      ]
+    },
+    "drivers/gpu/drm/drm_property.c": {
+      "sha256": "acc26fddb5589caddc485a61efdc2d7e26b893b295df6213326af47840c61a7c",
+      "markers": [
+        {
+          "text": "int drm_mode_getblob_ioctl(",
+          "lines": [
+            756
+          ]
+        }
+      ]
+    },
+    "kernel/printk/printk.c": {
+      "sha256": "5e95d2a4b514af58e423048f6b64e180d07f2e6ab7fff83fc1d46614ae60b96b",
+      "markers": [
+        {
+          "text": "static ssize_t devkmsg_read(",
+          "lines": [
+            842
+          ]
+        },
+        {
+          "text": "static loff_t devkmsg_llseek(",
+          "lines": [
+            908
+          ]
+        },
+        {
+          "text": "case SEEK_END:",
+          "lines": [
+            934
+          ]
+        },
+        {
+          "text": "static int devkmsg_open(",
+          "lines": [
+            969
+          ]
+        },
+        {
+          "text": "msg_print_ext_header(",
+          "lines": [
+            710,
+            883,
+            2074,
+            2460
+          ]
+        },
+        {
+          "text": "msg_print_ext_body(",
+          "lines": [
+            722,
+            885,
+            2077,
+            2463
+          ]
+        },
+        {
+          "text": "append_char(&p, e, '\\n')",
+          "lines": [
+            738,
+            752,
+            764
+          ]
+        }
+      ]
+    },
+    "techpack/display/msm/msm_fb.c": {
+      "sha256": "6041c424896526c1753b20ca661902cc1b435025ff58a31fe7e8b20b62d32ed9",
+      "markers": [
+        {
+          "text": "struct drm_framebuffer *msm_framebuffer_init(",
+          "lines": [
+            378
+          ]
+        },
+        {
+          "text": "int msm_fb_obj_get_attrs(",
+          "lines": [
+            532
+          ]
+        },
+        {
+          "text": "NULL attachment in gem object flags",
+          "lines": [
+            540
+          ]
+        }
+      ]
+    },
+    "techpack/display/msm/sde/sde_crtc.c": {
+      "sha256": "c36223b61046c70ea6ecef72d1d7b98edc363837d65f4447a965129c08ff5606",
+      "markers": [
+        {
+          "text": "static int _sde_crtc_atomic_check_pstates(",
+          "lines": [
+            4923
+          ]
+        },
+        {
+          "text": "static int _sde_crtc_check_zpos(",
+          "lines": [
+            4855
+          ]
+        },
+        {
+          "text": "static int _sde_crtc_check_secure_state(",
+          "lines": [
+            4670
+          ]
+        },
+        {
+          "text": "int sde_crtc_state_find_plane_fb_modes(",
+          "lines": [
+            1731
+          ]
+        },
+        {
+          "text": "static int _sde_crtc_validate_src_split_order(",
+          "lines": [
+            1256
+          ]
+        },
+        {
+          "text": "static int _sde_crtc_check_dest_scaler_data(",
+          "lines": [
+            2921
+          ]
+        },
+        {
+          "text": "static int _sde_crtc_check_rois(",
+          "lines": [
+            1117
+          ]
+        },
+        {
+          "text": "static int sde_crtc_atomic_check(",
+          "lines": [
+            4976
+          ]
+        }
+      ]
+    },
+    "techpack/display/msm/sde/sde_encoder.c": {
+      "sha256": "fe837a01364b1d4c37bdec3c1b15040e29ab36887f1de896b7a7d529b19e0c50",
+      "markers": [
+        {
+          "text": "#define SDE_ERROR_ENC",
+          "lines": [
+            50
+          ]
+        }
+      ]
+    },
+    "techpack/display/msm/sde/sde_kms.c": {
+      "sha256": "921272e10c684edefbb9a4c37d55600463030e1e49e57aeb553f745e53a2f8b7",
+      "markers": [
+        {
+          "text": "static int _sde_kms_hw_init_blocks(",
+          "lines": [
+            3632
+          ]
+        },
+        {
+          "text": "_sde_kms_drm_obj_init(sde_kms);",
+          "lines": [
+            3797
+          ]
+        },
+        {
+          "text": "rc = _sde_kms_hw_init_blocks(sde_kms, dev, priv);",
+          "lines": [
+            3855
+          ]
+        },
+        {
+          "text": "dev->mode_config.allow_fb_modifiers = true;",
+          "lines": [
+            3873
+          ]
+        },
+        {
+          "text": "plane = sde_plane_init(dev, catalog->sspp[i].id, primary,",
+          "lines": [
+            1740
+          ]
+        }
+      ]
+    },
+    "techpack/display/msm/sde/sde_kms.h": {
+      "sha256": "56fe346a9c7d46823c1179294e7a328f8dcb9ce7112c3aa4e9a09b7f75a2ec70",
+      "markers": [
+        {
+          "text": "#define SDE_ERROR(fmt, ...)",
+          "lines": [
+            82
+          ]
+        },
+        {
+          "text": "#define SDE_DEBUG(fmt, ...)",
+          "lines": [
+            50
+          ]
+        }
+      ]
+    },
+    "techpack/display/msm/sde/sde_plane.c": {
+      "sha256": "a881fde1c11f470ec59daf564da24c9ce5a61f83c8968c93870fa41b9f90d2d1",
+      "markers": [
+        {
+          "text": "#define pr_fmt(fmt)",
+          "lines": [
+            20
+          ]
+        },
+        {
+          "text": "#define SDE_ERROR_PLANE",
+          "lines": [
+            44
+          ]
+        },
+        {
+          "text": "sde_plane_duplicate_state(",
+          "lines": [
+            4230
+          ]
+        },
+        {
+          "text": "sde_plane_reset(",
+          "lines": [
+            4280
+          ]
+        },
+        {
+          "text": "static int sde_plane_rot_atomic_check(",
+          "lines": [
+            1454
+          ]
+        },
+        {
+          "text": "static int _sde_atomic_check_decimation_scaler(",
+          "lines": [
+            2376
+          ]
+        },
+        {
+          "text": "static int _sde_plane_validate_scaler_v2(",
+          "lines": [
+            2131
+          ]
+        },
+        {
+          "text": "static int _sde_plane_validate_shared_crtc(",
+          "lines": [
+            2530
+          ]
+        },
+        {
+          "text": "static int _sde_plane_validate_fb(",
+          "lines": [
+            2567
+          ]
+        },
+        {
+          "text": "static int sde_plane_sspp_atomic_check(",
+          "lines": [
+            2600
+          ]
+        },
+        {
+          "text": "static int sde_plane_atomic_check(",
+          "lines": [
+            2730
+          ]
+        },
+        {
+          "text": "drm_universal_plane_init(dev, plane, 0xff,",
+          "lines": [
+            4692
+          ]
+        },
+        {
+          "text": "static int _sde_plane_validate_shared_crtc(",
+          "lines": [
+            2530
+          ]
+        }
+      ]
+    }
+  },
+  "source_matches_pinned_archive": true,
+  "kernel_modified": false,
+  "log_filter_audit": {
+    "sde_error_expands_to_pr_err": true,
+    "sde_plane_pr_fmt_adds_drm_prefix": true,
+    "sde_error_plane_expands_to_plane_prefix": true,
+    "sde_encoder_error_expands_to_enc_prefix": true,
+    "drm_error_prints_kern_err_star_error": true,
+    "drm_err_is_kern_err": true,
+    "drm_debug_default_zero": true,
+    "drm_dbg_gated_by_drm_debug": true,
+    "sde_debug_falls_back_to_pr_debug": true,
+    "filter_error_markers": [
+      "[sde error]",
+      "*ERROR*"
+    ],
+    "filter_warning_or_higher_drm_prefix_level_max": 4,
+    "silent_by_default": [
+      "DRM_DEBUG_ATOMIC/DRM_DEBUG_KMS (drm_dbg, drm_debug=0)",
+      "SDE_DEBUG (pr_debug/drm_dbg, dynamic debug off)"
+    ]
+  },
+  "in_formats_audit": {
+    "sde_kms_plane_init_lines": [
+      1740
+    ],
+    "drm_obj_init_call_line": 3797,
+    "hw_init_blocks_call_line": 3855,
+    "allow_fb_modifiers_true_line": 3873,
+    "planes_created_before_allow_fb_modifiers": true,
+    "sde_plane_init_passes_null_modifiers": true,
+    "sde_plane_funcs_has_no_format_mod_supported": true,
+    "drm_plane_create_in_format_blob_gated": true,
+    "drm_plane_attaches_modifiers_property": true,
+    "drm_plane_modifier_zero_bypass": true,
+    "expected_linear_status_only_if_installed": "IN_FORMATS property absent when allow_fb_modifiers was false at plane init (-1)"
+  },
+  "rejection_analysis": {
+    "drm_core_plane_check_debug_only": true,
+    "drm_core_checks_expected_satisfied": [
+      "CRTC and FB both set",
+      "possible_crtcs includes selected CRTC",
+      "format is in plane format_types",
+      "modifier_count is zero so drm_plane_check_pixel_format returns 0 after format match",
+      "CRTC/source bounds within 1080x2400 framebuffer",
+      "old CRTC was null so direct CRTC switch check does not trigger"
+    ],
+    "sde_fb_attr_internal_einval_ignored": "_sde_plane_validate_fb only rejects when msm_fb_obj_get_attrs returns 0 and flags conflict; no import_attach returns -EINVAL and skips that branch",
+    "sde_shared_crtc_logged_candidate": "_sde_plane_validate_shared_crtc logs SDE_ERROR_PLANE if a continuous-splash pipe belongs to another CRTC",
+    "scaler_v2_not_entered": "sde_plane_duplicate_state/reset leave scaler_check_state zero (SDE_PLANE_SCLCHECK_NONE) unless userspace sets scaler properties",
+    "crtc_plane_mask_transition_needs_old_plane_mask": "_sde_crtc_check_secure_state_smmu_translation requires state->plane_mask and old crtc->state->plane_mask; old inactive baseline has zero"
+  },
+  "forward_einval_root_cause_confirmed": false
+}

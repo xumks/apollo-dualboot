@@ -1,0 +1,42 @@
+{
+  "kernel_commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "files": [
+    {
+      "path": "drivers/gpu/drm/drm_atomic.c",
+      "sha256": "8e65bee0b9b4c06b43c011004ddbc51d38aa958a87b97e3126118e0bc71a38da",
+      "markers": [
+        {
+          "line": 913,
+          "predicate": "if (!is_power_of_2(val & DRM_MODE_ROTATE_MASK)) {"
+        }
+      ]
+    },
+    {
+      "path": "drivers/gpu/drm/drm_modes.c",
+      "sha256": "0df44e394d71afbccb2882f877bf2b763337a4f022d5b7029ad32188f7f410ef",
+      "markers": [
+        {
+          "line": 1111,
+          "predicate": "if (mode->flags & ~DRM_MODE_FLAG_ALL)"
+        }
+      ]
+    },
+    {
+      "path": "include/uapi/drm/drm_mode.h",
+      "sha256": "f7c1e510b96214166ceb68fcee72a6e85d1f5c2b21acbd8c01ff62cb6e1a2e24",
+      "markers": [
+        {
+          "line": 122,
+          "predicate": "#define  DRM_MODE_FLAG_VID_MODE_PANEL\t(1<<29)"
+        },
+        {
+          "line": 140,
+          "predicate": "DRM_MODE_FLAG_VID_MODE_PANEL |\t\\"
+        }
+      ]
+    }
+  ],
+  "restore_rejection_identified": "Snapshot rotation=0 violates the core rotation setter validation; forward rotation=1 satisfies it",
+  "forward_rejection_confirmed": false,
+  "vendor_mode_bit_29_allowed": true
+}

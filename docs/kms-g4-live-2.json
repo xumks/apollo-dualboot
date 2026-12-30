@@ -1,0 +1,94 @@
+{
+  "image_sha256": "4b31b357b3247971e3c55fcd09d725f736e61cc037a726188ce95c461b374388",
+  "worker_exit": 1,
+  "visual": "not-observed",
+  "completed_samples": 53,
+  "transport_errors": 0,
+  "countdown": [
+    176,
+    1
+  ],
+  "return_post_attempts": 0,
+  "android_return": {
+    "seconds": 211.5,
+    "boot_completed": "1",
+    "bootanim": "stopped",
+    "lineage": "24.0-20261107-NIGHTLY-apollon"
+  },
+  "partitions_match": {
+    "boot": true,
+    "recovery": true,
+    "dtbo": true,
+    "vbmeta": true,
+    "vbmeta_system": true,
+    "vbmeta_vendor": true,
+    "vbmeta_product": true,
+    "vbmeta_odm": true
+  },
+  "adb_uid": 2000,
+  "direct_usb_host": false,
+  "desktop": false,
+  "graphics_passed": false,
+  "failure": "gpu-init",
+  "kms": {
+    "g4": true,
+    "commits": 2,
+    "keys": 0,
+    "motions": 0,
+    "clicks": 0,
+    "g3": true,
+    "vendor": 20803,
+    "gpu650": false,
+    "rendered": 0,
+    "presented": 0,
+    "elapsed_ms": 0,
+    "max_gap_ms": 0,
+    "flip_error": 0,
+    "vk_error": 0,
+    "vk_line": 0,
+    "stage": "kms-colour-bars",
+    "profile": "short-display",
+    "passed": false,
+    "test_only_passed": false,
+    "display_changed": false,
+    "restored": false,
+    "active_seen": false,
+    "rotation_omitted": 0,
+    "failure": "gpu-init",
+    "crtc_id": 184,
+    "plane_id": 0,
+    "events": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "log": [
+      0,
+      ""
+    ]
+  },
+  "checks": {
+    "drm-query": true,
+    "kgsl-query": true,
+    "wayland_gpu": false,
+    "ncm_keyboard": false,
+    "ncm_pointer": false,
+    "kms-colour-bars": false
+  },
+  "host_input_packets_sent": {
+    "motions": 634,
+    "keys": 128,
+    "clicks": 64
+  },
+  "worker_input": {
+    "commits": 2,
+    "keys": 0,
+    "motions": 0,
+    "clicks": 0
+  },
+  "note": "kms-colour-bars exited normally with status 1; SIGXFSZ (153) did not recur. gpu_init returned without a Vulkan CHECK error and Wayland surface commits reached 2, but no display or input processing occurred."
+}

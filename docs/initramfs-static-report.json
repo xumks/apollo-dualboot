@@ -1,0 +1,125 @@
+{
+  "archive_check_ok": true,
+  "archive_sha256": "63ed0d45109901704bbdafe6812a820d7284e7cd84b1b0ec4b8bf615731cfe65",
+  "files": [
+    {
+      "name": "dev",
+      "mode": "0o40755",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "proc",
+      "mode": "0o40755",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sys",
+      "mode": "0o40755",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "config",
+      "mode": "0o40755",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "etc",
+      "mode": "0o40755",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "etc/apollo",
+      "mode": "0o40755",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dev/console",
+      "mode": "0o20600",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dev/null",
+      "mode": "0o20600",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dev/zero",
+      "mode": "0o20600",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dev/urandom",
+      "mode": "0o20600",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "init",
+      "mode": "0o100755",
+      "size": 2182888,
+      "sha256": "a9988797fec7543beccd92ab4378d8dec2a55be26af4f6de11ef5b0e28b84a67"
+    },
+    {
+      "name": "etc/apollo/policy.json",
+      "mode": "0o100644",
+      "size": 418,
+      "sha256": "910ffda81eb548c79b2da7a73b6483ac8c1978de581fa20a9f2d03e6e8873728"
+    },
+    {
+      "name": "etc/apollo/BUILD-STATUS",
+      "mode": "0o100644",
+      "size": 76,
+      "sha256": "f141cd4261cc698a44a89b0cc7342672fd95c0e54407443bb715381e48c38493"
+    }
+  ],
+  "init_elf": {
+    "machine": "AArch64",
+    "static": true,
+    "interpreter": false,
+    "executable_stack": false,
+    "sha256": "a9988797fec7543beccd92ab4378d8dec2a55be26af4f6de11ef5b0e28b84a67"
+  },
+  "kernel": {
+    "required_missing_or_modular": {},
+    "disallowed_storage": {
+      "CONFIG_SCSI_UFSHCD": "y",
+      "CONFIG_SCSI_UFS_QCOM": "y",
+      "CONFIG_MMC": "y",
+      "CONFIG_MTD": "y",
+      "CONFIG_USB_STORAGE": "y",
+      "CONFIG_BLK_DEV_SD": "y",
+      "CONFIG_CHR_DEV_SG": "y",
+      "CONFIG_BLK_DEV_BSG": "y",
+      "CONFIG_PSTORE_PMSG": "y",
+      "CONFIG_USB_CONFIGFS_MASS_STORAGE": "y",
+      "CONFIG_BLK_DEV_LOOP": "y",
+      "CONFIG_BLK_DEV_RAM": "y",
+      "CONFIG_ZRAM": "y",
+      "CONFIG_BLK_DEV_DM": "y"
+    },
+    "controller_glue_candidates": {
+      "CONFIG_USB_DWC3_MSM": "y",
+      "CONFIG_USB_DWC3_QCOM": "y"
+    },
+    "peripheral_mode_configured": true,
+    "profile_eligible": false,
+    "note": "Config evidence only; does not prove pre-PID1 or firmware no-write behavior"
+  },
+  "runtime_ready": false,
+  "blockers": [
+    "No hardware validation",
+    "No reviewed USB VID/PID or UDC",
+    "No pre-PID1 storage-write audit",
+    "Runtime enable files deliberately absent",
+    "Kernel profile is ineligible"
+  ]
+}

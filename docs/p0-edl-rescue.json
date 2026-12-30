@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "role": "p0-edl-qdl-rescue-capability",
+  "date": "2026-12-29",
+  "status": "entry-confirmed-rescue-unavailable",
+  "read_only": true,
+  "flash_allowed": false,
+  "partition_edit_allowed": false,
+  "tools_installed_or_downloaded": false,
+  "firehose_used": false,
+  "partition_write_performed": false,
+  "entry": {
+    "physical_keys": "volume-up + volume-down + power, hold 10-15 s from powered off",
+    "screen": "stays black, no logo",
+    "adb_devices": "empty",
+    "fastboot_devices": "empty",
+    "result": "passed"
+  },
+  "pc_enumeration": {
+    "friendly_name": "Quectel QDLoader 9008 (COM10)",
+    "instance_id": "USB\\VID_05C6&PID_9008\\5&56518F7&0&3",
+    "vendor_id": "05C6",
+    "product_id": "9008",
+    "device_class": "Ports",
+    "status": "Error",
+    "problem_code": "CM_PROB_DRIVER_FAILED_LOAD (39)",
+    "bound_driver_inf": "oem330.inf",
+    "bound_driver_version": "5.0.1.2",
+    "bound_driver_provider": "Quectel"
+  },
+  "toolchain_inventory": {
+    "qfil": "missing",
+    "qpst": "missing",
+    "fh_loader": "missing",
+    "qsaharaserver": "missing",
+    "python_edl_module": "missing",
+    "firehose_programmer": "missing",
+    "qualcomm_driver_inf_present": ["qcser.inf (Qualcomm Incorporated, 2.1.0.5)"],
+    "insufficient_for_rescue": true
+  },
+  "exit": {
+    "method": "hold power 20 s",
+    "returned_to_android": true,
+    "sys_boot_completed": "1",
+    "bootanim": "stopped",
+    "verified_boot_state": "orange",
+    "adb_root_used_for_readonly_hashes": true,
+    "adb_unroot_restored": true,
+    "final_adb_uid": "2000(shell)",
+    "duration_in_edl_minutes_approx": 20
+  },
+  "integrity_after_exit": {
+    "boot": "3a4f3bd7d8df250cd61dee8ff06d0c4cb824bfa451cbc7c1f78c0eea81f0fceb",
+    "recovery": "4c764efb5e03ae758cb72e7cad55580cd48f34a296e11027c92f35f03dcb9359",
+    "dtbo": "d9e1db27e039e73102cdc7e72546a88f3b72c2e86bf241f16999d3a7914843a1",
+    "vbmeta": "2244b7e236e8e38fa16cf2a353e15d70a3e68035930c56bf8ab0aed3dc9b959f",
+    "vbmeta_system": "c05cb5ac76df60495a2b3e0d3941b305010ffeaf60b38307c27a495a00ec525d",
+    "vbmeta_vendor": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "vbmeta_product": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "vbmeta_odm": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "matches_backup": true,
+    "misc": "ca65bb296e3583f84c4df77a1810f6c6a8d0689b47eea92a122bb5ce77b0483e",
+    "misc_note": "BCB changed from 7caec47f... after recovery entry to ca65bb29... after normal boot; expected design behaviour, misc not in backup baseline"
+  },
+  "p0_status": {
+    "storage_measurement": "complete",
+    "fastboot_physical_entry": "verified",
+    "recovery_physical_entry": "verified",
+    "edl_entry": "verified",
+    "edl_rescue": "unavailable",
+    "userdata_backup_and_restore_drill": "not-started"
+  },
+  "blocking_decision": {
+    "blocked": "any partition edit that relies on EDL as recovery fallback",
+    "requires_separate_decision": [
+      "install a working Qualcomm HS-USB QDLoader 9008 driver or resolve Code 39 binding",
+      "install QFIL/QPST or the open-source edl tool",
+      "obtain a device-specific firehose programmer with verified provenance",
+      "define a read-only identification and targeted-partition backup drill before any restore path"
+    ]
+  },
+  "evidence": {
+    "dir": "local/20261229-162802-p0-edl",
+    "files": [
+      {"name": "edl-adb-devices.txt", "bytes": 31, "sha256": "2C78F42F4DB6072E94B1EC707521BDE5219484D210A5B9A35B30172914A1967D"},
+      {"name": "edl-fastboot-devices.txt", "bytes": 0, "sha256": null},
+      {"name": "edl-pnp-devices.txt", "bytes": 383, "sha256": "E8F421F72B7C6BEB8EA537F0ACD51F5D4C4DCF47C0DDD79A6E0E1F3CB9A90C65"},
+      {"name": "edl-driver-info.txt", "bytes": 75, "sha256": "28161D8EA0BD48AFFF33E491A5E6D86087D8A06D73EE660989052893DCCD32D3"},
+      {"name": "edl-exit-adb-devices.txt", "bytes": 48, "sha256": "C9999CE95EF14C7BDC33E8E2A0DECDFF6EE919EEBC3B30F2B95BEE8415502961"},
+      {"name": "edl-exit-verify.txt", "bytes": 1124, "sha256": "4D62BECEAFB4D3ADF43258A5A89ECE262722EB9A02A13C09387F0BF3D2F452DC"},
+      {"name": "edl-exit-adb-root.txt", "bytes": 30, "sha256": "93D1754EC6779B95E0C21CE11A3FAA2BB8231C8882D5F36CE67F942C1455E6C5"},
+      {"name": "edl-exit-adb-unroot.txt", "bytes": 280, "sha256": "DA0C47B34B9C97AC3DB55BBFB5A94B5CFD446905EC1D4FCB1FFF67B33862B0E4"}
+    ],
+    "identifiers_excluded": true
+  }
+}

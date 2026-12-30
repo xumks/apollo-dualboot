@@ -1,0 +1,68 @@
+{
+  "boot_dtbs": 3,
+  "overlay_count": 12,
+  "apollo_overlay_index": 1,
+  "apollo_board_id": [
+    "0x0000002a",
+    "0x00000000"
+  ],
+  "apollo_fragments": 134,
+  "required_external_symbols": 145,
+  "downstream_symbol_checks": [
+    {
+      "model": [
+        "Qualcomm Technologies, Inc. kona v2.1 SoC"
+      ],
+      "missing": [],
+      "symbol_count": 1385
+    },
+    {
+      "model": [
+        "Qualcomm Technologies, Inc. kona v2 SoC"
+      ],
+      "missing": [],
+      "symbol_count": 1385
+    },
+    {
+      "model": [
+        "Qualcomm Technologies, Inc. kona v1 SoC"
+      ],
+      "missing": [],
+      "symbol_count": 1384
+    }
+  ],
+  "boot_config": [
+    "CONFIG_IKCONFIG=y",
+    "CONFIG_BLK_DEV_INITRD=y",
+    "CONFIG_RD_GZIP=y",
+    "# CONFIG_KEXEC is not set",
+    "CONFIG_RELOCATABLE=y",
+    "CONFIG_CMDLINE=\"cgroup_disable=pressure ramoops_memreserve=4M\"",
+    "CONFIG_CMDLINE_EXTEND=y",
+    "# CONFIG_CMDLINE_FORCE is not set",
+    "# CONFIG_DEVTMPFS is not set",
+    "CONFIG_SCSI_UFSHCD=y",
+    "CONFIG_SCSI_UFS_QCOM=y",
+    "CONFIG_USB_CONFIGFS=y",
+    "# CONFIG_USB_CONFIGFS_ACM is not set",
+    "CONFIG_USB_CONFIGFS_NCM=y"
+  ],
+  "recovery_config": [
+    "CONFIG_IKCONFIG=y",
+    "CONFIG_BLK_DEV_INITRD=y",
+    "CONFIG_RD_GZIP=y",
+    "# CONFIG_KEXEC is not set",
+    "CONFIG_RELOCATABLE=y",
+    "CONFIG_CMDLINE=\"cgroup_disable=pressure ramoops_memreserve=4M\"",
+    "CONFIG_CMDLINE_EXTEND=y",
+    "# CONFIG_CMDLINE_FORCE is not set",
+    "# CONFIG_DEVTMPFS is not set",
+    "CONFIG_SCSI_UFSHCD=y",
+    "CONFIG_SCSI_UFS_QCOM=y",
+    "CONFIG_USB_CONFIGFS=y",
+    "# CONFIG_USB_CONFIGFS_ACM is not set",
+    "CONFIG_USB_CONFIGFS_NCM=y"
+  ],
+  "recovery_dtbo_matches_partition_prefix": true,
+  "embedded_recovery_dtbo_size": 5517312
+}

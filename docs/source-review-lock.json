@@ -1,0 +1,240 @@
+[
+  {
+    "repo": "u-boot/u-boot",
+    "commit": "ece349ade2973e220f524ce59e59711cc919263f",
+    "path": "doc/board/qualcomm/board.rst",
+    "url": "https://raw.githubusercontent.com/u-boot/u-boot/ece349ade2973e220f524ce59e59711cc919263f/doc/board/qualcomm/board.rst",
+    "sha256": "9d1be6c2da1ef52db5aaad79cd634a0f055c42ca7b6aa13e01ed2f22563270ef"
+  },
+  {
+    "repo": "u-boot/u-boot",
+    "commit": "ece349ade2973e220f524ce59e59711cc919263f",
+    "path": "configs/qcom_defconfig",
+    "url": "https://raw.githubusercontent.com/u-boot/u-boot/ece349ade2973e220f524ce59e59711cc919263f/configs/qcom_defconfig",
+    "sha256": "36df430919cdcb6af70e7aab7286f71703783b3dc6d11c6346ce669bcc95576e"
+  },
+  {
+    "repo": "u-boot/u-boot",
+    "commit": "ece349ade2973e220f524ce59e59711cc919263f",
+    "path": "arch/arm/mach-snapdragon/board.c",
+    "url": "https://raw.githubusercontent.com/u-boot/u-boot/ece349ade2973e220f524ce59e59711cc919263f/arch/arm/mach-snapdragon/board.c",
+    "sha256": "d8511c8a6de613cf0c839ed0d1b4951dda9e93a2ffe0aaf45ff752c94bc4e04b"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/BootLinux.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/BootLinux.c",
+    "sha256": "63702580308a217796022b133979c705e6de34cb75c5c79b7eb6d89176131573"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/FastbootLib/FastbootCmds.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/FastbootLib/FastbootCmds.c",
+    "sha256": "5cf81fccb9419caeec1e7eb4d96627f7c2753963a5a7ba9599d4ba1b42f08e0b"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/LocateDeviceTree.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/LocateDeviceTree.c",
+    "sha256": "432836bde7c7b8bb5a7864d209af6a948ae0a4373ab651dac10cb94bb8da304e"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/UpdateDeviceTree.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/UpdateDeviceTree.c",
+    "sha256": "cd324161a61d27425279aa42f94f82d3a07bf7e670c93429fa6150df18350517"
+  },
+  {
+    "repo": "u-boot/u-boot",
+    "commit": "ece349ade2973e220f524ce59e59711cc919263f",
+    "path": "board/qualcomm/default.env",
+    "url": "https://raw.githubusercontent.com/u-boot/u-boot/ece349ade2973e220f524ce59e59711cc919263f/board/qualcomm/default.env",
+    "sha256": "4b115bb7e61a36658ff8fabe0d0d445b67765198d38cc1db7e3fcd3289064248"
+  },
+  {
+    "repo": "royka1/linux",
+    "commit": "a56a2fc569790472b10ec1b4e7e5cc4e858b37fd",
+    "path": "arch/arm64/boot/dts/qcom/sm8250-xiaomi-apollo.dts",
+    "url": "https://gitlab.nura.eco/royka1/linux/-/raw/a56a2fc569790472b10ec1b4e7e5cc4e858b37fd/arch/arm64/boot/dts/qcom/sm8250-xiaomi-apollo.dts",
+    "sha256": "74cf53ad95a29f86c204838b47422fe6b2ebd986b70b36ecede98ae785423a66"
+  },
+  {
+    "repo": "royka1/linux",
+    "commit": "a56a2fc569790472b10ec1b4e7e5cc4e858b37fd",
+    "path": "arch/arm64/boot/dts/qcom/sm8250.dtsi",
+    "url": "https://gitlab.nura.eco/royka1/linux/-/raw/a56a2fc569790472b10ec1b4e7e5cc4e858b37fd/arch/arm64/boot/dts/qcom/sm8250.dtsi",
+    "sha256": "c492fa090b90264bdd1e62d293b93dc94dced5c72a3d0cd070f6464a62c3be33"
+  },
+  {
+    "repo": "royka1/linux",
+    "commit": "a56a2fc569790472b10ec1b4e7e5cc4e858b37fd",
+    "path": "arch/arm64/kernel/setup.c",
+    "url": "https://gitlab.nura.eco/royka1/linux/-/raw/a56a2fc569790472b10ec1b4e7e5cc4e858b37fd/arch/arm64/kernel/setup.c",
+    "sha256": "d0572642224a071b14de5fdd61243d2086016faf3c29765817fd459b503110d6"
+  },
+  {
+    "repo": "royka1/linux",
+    "commit": "a56a2fc569790472b10ec1b4e7e5cc4e858b37fd",
+    "path": "drivers/of/fdt.c",
+    "url": "https://gitlab.nura.eco/royka1/linux/-/raw/a56a2fc569790472b10ec1b4e7e5cc4e858b37fd/drivers/of/fdt.c",
+    "sha256": "b69f335ad0237d3bc4189fd16f9cdd69bdf46fda62b6efc8ca12b008b3c37003"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/Board.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/Board.c",
+    "sha256": "b2ad4f306aadc20d1ce5f4ba66d7d473241df5b827113850f65d3abf291f8408"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/BootStats.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/BootStats.c",
+    "sha256": "10583773690e24775cbf3b99d14a6dcddfb7b646ff4207da4235a3e50ec9563a"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/Decompress.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/Decompress.c",
+    "sha256": "bc3c8eec1828ac845b6b1749a7895b275952dae994372e18dfa18616940703e6"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/DeviceInfo.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/DeviceInfo.c",
+    "sha256": "c6964f3ac613d7f1b8f3de491d76e088c92e6caa79d3313d193f04f94cf55993"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/DrawUI.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/DrawUI.c",
+    "sha256": "21fa2764eac3e4349b3bedae41955a07995f874409bbb294d817d13ee686fb76"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/FastbootMenu.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/FastbootMenu.c",
+    "sha256": "bf948aedc18efbfe13c81b35503d78328674ad5fc7484e208746fae1da7d6889"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/FdtRw.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/FdtRw.c",
+    "sha256": "dc41fec644d413f3ad46f163c6bd4833bd6d4ee9f063280da6e552fd8d4b9a69"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/HypervisorMvCalls.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/HypervisorMvCalls.c",
+    "sha256": "7166da56d127eeb61fe7ee1f99eb59e5abb420ec074cfa10faa22c611d5c1c7b"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/KeyPad.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/KeyPad.c",
+    "sha256": "eb18b7660121d453a8eb263bfb61d5ba2901885fdd9bfc4a684169a7c4c1311a"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/LECmdLine.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/LECmdLine.c",
+    "sha256": "578f62d425c3723d7d6270063e51b99c29dd7486d499de0c060f04207b2a0371"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/LECmdLine.h",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/LECmdLine.h",
+    "sha256": "2ac2623ece3ce69ca4034bbf1539556094a6d3d0f6556d0fa126cbf38fbd1568"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/LinuxLoaderLib.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/LinuxLoaderLib.c",
+    "sha256": "9edb7726f525073217eb81321b8dbd0a3bbd0e68cd079f55203d8de22f9b4bcb"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/MenuKeysDetection.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/MenuKeysDetection.c",
+    "sha256": "9373ef7fc948a33bee77bd2a303edba7c660753d7d9bcdb847ac4ab7829113e8"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/PartialGoods.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/PartialGoods.c",
+    "sha256": "be91ab7a546c006551037a966373ed622b029b033f748b14abce72dcd33434ab"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/PartitionTableUpdate.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/PartitionTableUpdate.c",
+    "sha256": "7d03e2bda24147f924da5aa329cf1b766dcbca14a63fe4208bd490bb1f599f03"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/Recovery.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/Recovery.c",
+    "sha256": "a4dd7b6e65bdd1ae945168095a7f522f1a8dda73e616e3e30b167c8fe7a781ba"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/Rtic.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/Rtic.c",
+    "sha256": "ae239a607c341285b92b76d7c425e861ddba140d47ede9a32910ffd0761e2c4b"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/ShutdownServices.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/ShutdownServices.c",
+    "sha256": "6e597ed0ad8e673f599e5e03672ef3efe0234435cd5c53a7ab8567881c4135ad"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/ThreadStack.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/ThreadStack.c",
+    "sha256": "acabf47efbc9451d956786de8b05fea619b46285384a1feb29d618222729f527"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/UnlockMenu.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/UnlockMenu.c",
+    "sha256": "3127a70604619faf8b85b1a8c5c18beba6dc9f418c64b85e7e7dab6b2116750c"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/UpdateCmdLine.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/UpdateCmdLine.c",
+    "sha256": "7444e8dd035f737c01775cfd29ba6afc39699cb9e11dcf863698f2ffe29ac670"
+  },
+  {
+    "repo": "SHIFTPHONES/android_bootable_bootloader_edk2",
+    "commit": "7d391d8b1059ed48259728cab004ca6f16ee3de2",
+    "path": "QcomModulePkg/Library/BootLib/VerifiedBootMenu.c",
+    "url": "https://raw.githubusercontent.com/SHIFTPHONES/android_bootable_bootloader_edk2/7d391d8b1059ed48259728cab004ca6f16ee3de2/QcomModulePkg/Library/BootLib/VerifiedBootMenu.c",
+    "sha256": "2c03459a32c5f4d3e4d56078d5c26a5096a660f57430c5fb59ffbc862cc7c3b5"
+  }
+]

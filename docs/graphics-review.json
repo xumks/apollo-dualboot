@@ -1,0 +1,196 @@
+{
+  "stage": "offline-graphics-preparation",
+  "hardware_executed": false,
+  "boot_image_built": false,
+  "kernel_source_commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "mesa_review_commit": "e24dc5bd1e7fe6101bdc866fb16a15a8fcae1aae",
+  "known_good_ncm_image_sha256": "c5911daa31a86a85e70850b186e7b003c4bdcb9332aef8d93a44b38370815415",
+  "known_good_pid1_source_preserved": true,
+  "kernel_contract": {
+    "required_missing_or_modular": {},
+    "disallowed_storage": {},
+    "controller_glue_candidates": {
+      "CONFIG_USB_DWC3_MSM": "y",
+      "CONFIG_USB_DWC3_QCOM": "y"
+    },
+    "peripheral_mode_configured": true,
+    "profile_eligible": true,
+    "note": "Config evidence only; does not prove pre-PID1 or firmware no-write behavior"
+  },
+  "original_dtbo_preserved": true,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "android_observations": {
+    "gpu": "Adreno650v3",
+    "modes": [
+      "1080x2400x144x160917vid",
+      "1080x2400x120x160917vid",
+      "1080x2400x90x160917vid",
+      "1080x2400x60x160917vid"
+    ],
+    "display_driver": "msm_drm / qcom,sde-kms",
+    "gpu_driver": "kgsl-3d",
+    "display_boot_arguments": [
+      "msm_drm.dsi_display0=qcom,mdss_dsi_j3s_37_02_0a_dsc_video:"
+    ],
+    "fb0_present": false,
+    "note": "Android evidence; not proof that the RAM Linux graphics path works"
+  },
+  "original_applied_tree": {
+    "selected_panel": [
+      "/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_j3s_37_02_0a_dsc_video"
+    ],
+    "gpu": [
+      "/soc/qcom,kgsl-3d0@3d00000"
+    ],
+    "zap": [
+      "/soc/qcom,kgsl-hyp"
+    ]
+  },
+  "firmware": {
+    "files": [
+      {
+        "name": "a650_gmu.bin",
+        "source": "/vendor/firmware/a650_gmu.bin",
+        "bytes": 41548,
+        "sha256": "df79fa8482fcc7587bb239b9c9e2b24bce4729893b990fe3f82b30da8175b01c",
+        "redistribution_authorized": false
+      },
+      {
+        "name": "a650_sqe.fw",
+        "source": "/vendor/firmware/a650_sqe.fw",
+        "bytes": 31632,
+        "sha256": "b4c27420fd6a5c6b511b254cc0fad8cdd40eea38ceb3418f895a1084f4460487",
+        "redistribution_authorized": false
+      },
+      {
+        "name": "a650_zap.b00",
+        "source": "/vendor/firmware/a650_zap.b00",
+        "bytes": 148,
+        "sha256": "ec9b9d5a67456384809624b14a00d15d36297e5f2e75728504cd872bc95e0947",
+        "redistribution_authorized": false
+      },
+      {
+        "name": "a650_zap.b01",
+        "source": "/vendor/firmware/a650_zap.b01",
+        "bytes": 6712,
+        "sha256": "e40e95a8a036591e2ed4eb1c0058bfa04a20f63e5de9ceec452a1278953e9e41",
+        "redistribution_authorized": false
+      },
+      {
+        "name": "a650_zap.b02",
+        "source": "/vendor/firmware/a650_zap.b02",
+        "bytes": 1676,
+        "sha256": "a415e5452fa8f597670a6e51010e97bfabca7d20fbce8044caed64d9d5873113",
+        "redistribution_authorized": false
+      },
+      {
+        "name": "a650_zap.elf",
+        "source": "/vendor/firmware/a650_zap.elf",
+        "bytes": 13964,
+        "sha256": "d6cc281beb3b94d16a99b002ae26a7cab9d60481975d40dd60e5a2c24fe21a09",
+        "redistribution_authorized": false
+      },
+      {
+        "name": "a650_zap.mdt",
+        "source": "/vendor/firmware/a650_zap.mdt",
+        "bytes": 6860,
+        "sha256": "2458df52f746782f179d01e727be01d107a75ff1096c143168952203d4b5ee7a",
+        "redistribution_authorized": false
+      }
+    ],
+    "total_bytes": 102540,
+    "fragment_sha256": "4b1176fecacce19ef608cde9a0cd9871a033e7b9efd7ae48b2b24e998b79f126",
+    "fragment_bytes": 47500,
+    "embedded_in_boot_image": false,
+    "public_redistribution_authorized": false
+  },
+  "host_checks": {
+    "passed": true,
+    "abi": {
+      "selftest": true,
+      "kgsl_info_bytes": 40,
+      "kgsl_property_bytes": 24,
+      "drm_connector_bytes": 80,
+      "device_access": false
+    },
+    "host_device_entry_points_compiled_out": true,
+    "selected_kgsl_uapi_match": true,
+    "selected_kgsl_uapi": {
+      "kernel": {
+        "KGSL_PROP_DEVICE_INFO": 1,
+        "KGSL_PROP_UCHE_GMEM_VADDR": 19,
+        "KGSL_PROP_HIGHEST_BANK_BIT": 23,
+        "KGSL_PROP_UBWC_MODE": 27,
+        "IOCTL_KGSL_DEVICE_GETPROPERTY": 3222800642,
+        "IOCTL_KGSL_DRAWCTXT_CREATE": 3221752083,
+        "IOCTL_KGSL_DRAWCTXT_DESTROY": 1074006292,
+        "IOCTL_KGSL_GPUMEM_ALLOC_ID": 3224373556,
+        "IOCTL_KGSL_GPUMEM_FREE_ID": 3221752117,
+        "IOCTL_KGSL_GPU_COMMAND": 3225422154,
+        "IOCTL_KGSL_TIMESTAMP_EVENT": 3223324979
+      },
+      "mesa": {
+        "KGSL_PROP_DEVICE_INFO": 1,
+        "KGSL_PROP_UCHE_GMEM_VADDR": 19,
+        "KGSL_PROP_HIGHEST_BANK_BIT": 23,
+        "KGSL_PROP_UBWC_MODE": 27,
+        "IOCTL_KGSL_DEVICE_GETPROPERTY": 3222800642,
+        "IOCTL_KGSL_DRAWCTXT_CREATE": 3221752083,
+        "IOCTL_KGSL_DRAWCTXT_DESTROY": 1074006292,
+        "IOCTL_KGSL_GPUMEM_ALLOC_ID": 3224373556,
+        "IOCTL_KGSL_GPUMEM_FREE_ID": 3221752117,
+        "IOCTL_KGSL_GPU_COMMAND": 3225422154,
+        "IOCTL_KGSL_TIMESTAMP_EVENT": 3223324979
+      }
+    },
+    "source_sha256": "05aef35f935e07a7aa13ad29904668674a93eb7d5ad06a8966af1e28e62f48c2"
+  },
+  "probe": {
+    "source_sha256": "05aef35f935e07a7aa13ad29904668674a93eb7d5ad06a8966af1e28e62f48c2",
+    "elf": {
+      "machine": "AArch64",
+      "static": true,
+      "interpreter": false,
+      "executable_stack": false,
+      "sha256": "f6c994ed7373b6c1a1f51c82a65f2df0447434c9d2a8d2d986f51bf60b44bff6"
+    },
+    "modes": [
+      "--selftest",
+      "--drm-query",
+      "--kgsl-query"
+    ],
+    "modeset": false,
+    "gpu_submission": false,
+    "target_executed": false
+  },
+  "vulkan_smoke": {
+    "source_sha256": "37ee6446002e5b06f600af347b5bb6cb46fe4b16209ce0b1798b45d8dce7660a",
+    "object_sha256": "961fd815d9b103bb6c0cd9014d33ecb60131fba3fc257caf4d9ac3a5a8227983",
+    "object_machine": "AArch64",
+    "linked": false,
+    "target_executed": false,
+    "offscreen_pixels": 64,
+    "shader_pipeline_tested": false
+  },
+  "compiler": {
+    "sha256": "7d31c6f6fad98987b6c9d21b800afaa8b3e37f052e94aaddc941d42ff2a35579",
+    "flags": [
+      "--target=aarch64-linux-android28",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fstack-protector-strong",
+      "-D_FORTIFY_SOURCE=2",
+      "-ffile-prefix-map=C:\\Users\\Welays\\Downloads\\X17\\Apollo-DualBoot=/src"
+    ]
+  },
+  "unresolved": [
+    "Graphics worker supervision and fixed NCM result endpoint are designed but not integrated into PID1.",
+    "AArch64 Linux Vulkan loader, full pinned Mesa source and runtime dependency bundle are not built.",
+    "KGSL property/ioctl compatibility, firmware loading and memory allocation require RAM-Linux validation.",
+    "KMS scanout allocation, framebuffer import and SDE atomic properties are not implemented or validated.",
+    "The existing 180-second parent timer cannot recover a global kernel hang."
+  ]
+}

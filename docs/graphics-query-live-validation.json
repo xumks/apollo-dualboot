@@ -1,0 +1,199 @@
+{
+  "recorded_utc": "2026-12-28T13:49:44.371091+00:00",
+  "phase": "query-only live validation complete",
+  "successful_image_sha256": "4f4ef995968e9e2bcd5c7e8f971b9004cffd780a706889b8410de82e0c60abf8",
+  "successful_image_bytes": 61571072,
+  "ncm_status_verified": true,
+  "ncm_graphics_verified": true,
+  "query_passed": true,
+  "drm": {
+    "driver_version": [
+      1,
+      3,
+      0
+    ],
+    "crtc_count": 2,
+    "connector_count": 2,
+    "dsi_connectors": [
+      {
+        "id": 29,
+        "type": 16,
+        "connection": 1,
+        "mode_count": 4,
+        "modes": [
+          {
+            "width": 1080,
+            "height": 2400,
+            "vrefresh": 144,
+            "clock_khz": 160917
+          },
+          {
+            "width": 1080,
+            "height": 2400,
+            "vrefresh": 120,
+            "clock_khz": 160917
+          },
+          {
+            "width": 1080,
+            "height": 2400,
+            "vrefresh": 90,
+            "clock_khz": 160917
+          },
+          {
+            "width": 1080,
+            "height": 2400,
+            "vrefresh": 60,
+            "clock_khz": 160917
+          }
+        ]
+      }
+    ]
+  },
+  "kgsl": {
+    "stage": "kgsl-query",
+    "gpu_id_from_chip": 650,
+    "chip_id": 100990978,
+    "gmem_bytes": 1179648,
+    "gpu_submission": false,
+    "hardware_acceleration_proven": false
+  },
+  "automatic_return_seconds_from_pid1": 180,
+  "automatic_return_verified": true,
+  "return_post_attempts": 0,
+  "lineage_boot_completed": true,
+  "bootanim_stopped": true,
+  "final_adb_uid": 2000,
+  "attempts": [
+    {
+      "attempt": 1,
+      "image_sha256": "7c6b8ec187b1e94f9699a37adbe43af30c4a1b42b03700031e82e0c9f5170d30",
+      "query_passed": false,
+      "worker_exit_codes": [
+        127,
+        127
+      ],
+      "samples": 43,
+      "first_remaining_seconds": 175,
+      "last_remaining_seconds": 3,
+      "android_completed_monitor_seconds": 212.8,
+      "automatic_return_verified": true,
+      "return_post_attempts": 0,
+      "hash_checks": {
+        "before": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        },
+        "after": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "image_sha256": "a5995f7c4cf14719be7c6b57db7d5cbbc5a3d97d731c808a61b2417bb737590e",
+      "query_passed": false,
+      "worker_exit_codes": [
+        134,
+        134
+      ],
+      "samples": 54,
+      "first_remaining_seconds": 177,
+      "last_remaining_seconds": 1,
+      "android_completed_monitor_seconds": 214.69,
+      "automatic_return_verified": true,
+      "return_post_attempts": 0,
+      "hash_checks": {
+        "before": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        },
+        "after": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        }
+      }
+    },
+    {
+      "attempt": 3,
+      "image_sha256": "4f4ef995968e9e2bcd5c7e8f971b9004cffd780a706889b8410de82e0c60abf8",
+      "query_passed": true,
+      "worker_exit_codes": [
+        0,
+        0
+      ],
+      "samples": 51,
+      "first_remaining_seconds": 177,
+      "last_remaining_seconds": 3,
+      "android_completed_monitor_seconds": 213.2,
+      "automatic_return_verified": true,
+      "return_post_attempts": 0,
+      "hash_checks": {
+        "before": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        },
+        "after": {
+          "boot": true,
+          "recovery": true,
+          "dtbo": true,
+          "vbmeta": true,
+          "vbmeta_system": true,
+          "vbmeta_vendor": true,
+          "vbmeta_product": true,
+          "vbmeta_odm": true
+        }
+      }
+    }
+  ],
+  "fixes": [
+    "Initial archive placed runtime files before their parent directories; worker exec returned 127. Parent-first packing and unpack validation were added.",
+    "The directory-fixed Bionic query aborted with signal 6. A host 512 MiB AS-limit comparison reproduced Scudo map failure, while GNU static libc passed. The packaged query now uses GNU static libc with the existing memory limit retained."
+  ],
+  "host_memory_comparison": {
+    "bionic_exit": -6,
+    "glibc_exit": 0
+  },
+  "offscreen_candidate_booted": false,
+  "gpu_command_submission": false,
+  "modeset_performed": false,
+  "hardware_acceleration_proven": false,
+  "original_dtbo_preserved": true,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "limitations": [
+    "Queries do not validate shader execution, offscreen rendering, scanout or performance.",
+    "Eight startup-partition hashes do not attest all partitions or firmware/PMIC state.",
+    "The timer cannot guarantee recovery from a global kernel hang."
+  ]
+}

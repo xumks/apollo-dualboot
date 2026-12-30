@@ -1,0 +1,9 @@
+/local/
+/artifacts/
+/backups/
+*.img
+*.bin
+*.zip
+*.raw
+__pycache__/
+*.pyc

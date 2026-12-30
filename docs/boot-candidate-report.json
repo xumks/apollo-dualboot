@@ -1,0 +1,182 @@
+{
+  "candidate_sha256": "177c14e16fb0521f75601b170f25b9ccca5728ebcdc01fb682ad5cb4d970aaef",
+  "candidate_bytes": 55721984,
+  "structural_checks_passed": true,
+  "header_version": 2,
+  "pagesize": 4096,
+  "load_fields": {
+    "kernel_addr": "0x8000",
+    "ramdisk_addr": "0x1000000",
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "dtb_addr": "0x1f00000"
+  },
+  "original_os_metadata_preserved": true,
+  "cmdline": "androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 cgroup.memory=nokmem,nosocket reboot=panic_warm rdinit=/init ro panic=0",
+  "components": {
+    "kernel": {
+      "offset": 4096,
+      "bytes": 53387288,
+      "sha256": "83e0248d0074190fa1b05b9662455a2ee4d42a2c0399a052608dabeafc48c6f9"
+    },
+    "ramdisk": {
+      "offset": 53395456,
+      "bytes": 899575,
+      "sha256": "63ed0d45109901704bbdafe6812a820d7284e7cd84b1b0ec4b8bf615731cfe65"
+    },
+    "dtb": {
+      "offset": 54296576,
+      "bytes": 1424944,
+      "sha256": "dc0dabd0671edb7a5e5b5db494f2471e1ba547255323c9afd9f3599ebe9ba5fd"
+    }
+  },
+  "original_dtb_bundle_preserved": true,
+  "embedded_recovery_dtbo": false,
+  "existing_dtbo_sha256": "d9e1db27e039e73102cdc7e72546a88f3b72c2e86bf241f16999d3a7914843a1",
+  "legacy_image_id_valid": true,
+  "payloads_within_original_size_envelope": true,
+  "naive_header_address_overlaps": [
+    [
+      "kernel",
+      "ramdisk"
+    ],
+    [
+      "kernel",
+      "dtb"
+    ]
+  ],
+  "runtime_address_layout_verified": false,
+  "initramfs_static_checks": {
+    "archive_check_ok": true,
+    "archive_sha256": "63ed0d45109901704bbdafe6812a820d7284e7cd84b1b0ec4b8bf615731cfe65",
+    "files": [
+      {
+        "name": "dev",
+        "mode": "0o40755",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "proc",
+        "mode": "0o40755",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "sys",
+        "mode": "0o40755",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "config",
+        "mode": "0o40755",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "etc",
+        "mode": "0o40755",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "etc/apollo",
+        "mode": "0o40755",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "dev/console",
+        "mode": "0o20600",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "dev/null",
+        "mode": "0o20600",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "dev/zero",
+        "mode": "0o20600",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "dev/urandom",
+        "mode": "0o20600",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "init",
+        "mode": "0o100755",
+        "size": 2182888,
+        "sha256": "a9988797fec7543beccd92ab4378d8dec2a55be26af4f6de11ef5b0e28b84a67"
+      },
+      {
+        "name": "etc/apollo/policy.json",
+        "mode": "0o100644",
+        "size": 418,
+        "sha256": "910ffda81eb548c79b2da7a73b6483ac8c1978de581fa20a9f2d03e6e8873728"
+      },
+      {
+        "name": "etc/apollo/BUILD-STATUS",
+        "mode": "0o100644",
+        "size": 76,
+        "sha256": "f141cd4261cc698a44a89b0cc7342672fd95c0e54407443bb715381e48c38493"
+      }
+    ],
+    "init_elf": {
+      "machine": "AArch64",
+      "static": true,
+      "interpreter": false,
+      "executable_stack": false,
+      "sha256": "a9988797fec7543beccd92ab4378d8dec2a55be26af4f6de11ef5b0e28b84a67"
+    },
+    "kernel": {
+      "required_missing_or_modular": {},
+      "disallowed_storage": {},
+      "controller_glue_candidates": {
+        "CONFIG_USB_DWC3_MSM": "y",
+        "CONFIG_USB_DWC3_QCOM": "y"
+      },
+      "peripheral_mode_configured": true,
+      "profile_eligible": true,
+      "note": "Config evidence only; does not prove pre-PID1 or firmware no-write behavior"
+    },
+    "runtime_ready": false,
+    "blockers": [
+      "No hardware validation",
+      "No reviewed USB VID/PID or UDC",
+      "No pre-PID1 storage-write audit",
+      "Runtime enable files deliberately absent"
+    ]
+  },
+  "raw_arm64_header_geometry": {
+    "original": {
+      "text_offset": 524288,
+      "image_size": 64675840,
+      "flags": 10
+    },
+    "candidate": {
+      "text_offset": 524288,
+      "image_size": 64593920,
+      "flags": 10
+    }
+  },
+  "runtime_ready": false,
+  "deployment_allowed": false,
+  "hardware_validated": false,
+  "blockers": [
+    "Exact Xiaomi ABL temporary boot and relocation behavior not established",
+    "Header addresses cannot be treated as a verified runtime allocation map",
+    "Pre-PID1 PMIC/firmware writes are not excluded",
+    "NCM enable files and reviewed USB identity deliberately absent",
+    "No target execution or rescue-return test of this candidate"
+  ],
+  "aosp_unpack_components_match": true,
+  "aosp_tool_commit": "d2bb0af5ba6d3198a3e99529c97eda1be0b5a093"
+}

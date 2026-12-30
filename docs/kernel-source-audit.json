@@ -1,0 +1,121 @@
+{
+  "files": {
+    "techpack/Kbuild": "4c16ac27f43c5b8fbe3cc87de0ee90d7bdbd1ecacba13b20b830bdef8c42fd41",
+    "techpack/display/Makefile": "a603e222e3bbbfd285c3b5c6aec6fcacba6cf5c38401f3fc51e7e4bddb6c1bcc",
+    "techpack/display/config/konadisp.conf": "705d3ac2359c633f6fca0a2c135b29f69432855f1922831c00a5688485446529",
+    "techpack/display/config/konadispconf.h": "cbb25f1d4b2ccb15c64ffb29d84da3679b8150d97f359d5a9b8b26fce5f2ab3f",
+    "drivers/usb/dwc3/Kconfig": "08d45fdbfba20449ef8bae562ecd4fff35c8b4c4e0999c722b91e0036057e2c8",
+    "drivers/power/supply/qcom/Kconfig": "fa5f76200309224ba1a312087289aa8086592bf478278bec176ad86fe11bdeb1",
+    "drivers/power/supply/qcom/qpnp-smb5.c": "f1f866321bd0d6ab4fb9dff930bf7075d6e5cc8b0de00159c1b0070e116bf41a",
+    "drivers/power/supply/qcom/qpnp-fg-gen4.c": "0f5676829cb2a40daa191a456998c700d744afe8346e07dd3c7af2a7e8685957",
+    "drivers/scsi/ufs/Kconfig": "42b71c120c65c26e39b9d01c02485ab51069572e0efc5f9040cc925dce8bd526",
+    "drivers/usb/gadget/function/f_ncm.c": "dace2c7280c581d4270a14976093f651ba3eb00f8cbbca826cea8bb49aa13d1e",
+    "drivers/usb/gadget/function/u_ether.c": "5742fa50bd5da0e6b69e5430deb1c3a3178c174d3a433f13df391024bb4fc63e"
+  },
+  "missing": [],
+  "display_make_overrides": {
+    "CONFIG_DRM_MSM": "y",
+    "CONFIG_DRM_MSM_SDE": "y",
+    "CONFIG_SYNC_FILE": "y",
+    "CONFIG_DRM_MSM_DSI": "y",
+    "CONFIG_DRM_MSM_DP": "y",
+    "CONFIG_QCOM_MDSS_DP_PLL": "y",
+    "CONFIG_DSI_PARSER": "y",
+    "CONFIG_DRM_SDE_WB": "y",
+    "CONFIG_DRM_MSM_REGISTER_LOGGING": "y",
+    "CONFIG_QCOM_MDSS_PLL": "y",
+    "CONFIG_MSM_SDE_ROTATOR": "y",
+    "CONFIG_MSM_SDE_ROTATOR_EVTLOG_DEBUG": "y",
+    "CONFIG_DRM_SDE_RSC": "y"
+  },
+  "display_header_defines": {
+    "CONFIG_DRM_MSM": "1",
+    "CONFIG_DRM_MSM_SDE": "1",
+    "CONFIG_SYNC_FILE": "1",
+    "CONFIG_DRM_MSM_DSI": "1",
+    "CONFIG_DRM_MSM_DP": "1",
+    "CONFIG_QCOM_MDSS_DP_PLL": "1",
+    "CONFIG_DSI_PARSER": "1",
+    "CONFIG_DRM_SDE_WB": "1",
+    "CONFIG_DRM_MSM_REGISTER_LOGGING": "1",
+    "CONFIG_DRM_SDE_EVTLOG_DEBUG": "1",
+    "CONFIG_QCOM_MDSS_PLL": "1",
+    "CONFIG_MSM_SDE_ROTATOR": "1",
+    "CONFIG_MSM_SDE_ROTATOR_EVTLOG_DEBUG": "1",
+    "CONFIG_DRM_SDE_RSC": "1"
+  },
+  "references": [
+    {
+      "path": "techpack/display/msm/dsi/dsi_display.c",
+      "line": 5569,
+      "text": "firm_req = !request_firmware_nowait("
+    },
+    {
+      "path": "techpack/display/msm/dsi/dsi_display.c",
+      "line": 5575,
+      "text": "firm_req = !request_firmware_nowait("
+    },
+    {
+      "path": "techpack/display/msm/dsi/dsi_parser.c",
+      "line": 913,
+      "text": "rc = request_firmware(&parser->fw, parser->file_name, parser->dev);"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 752,
+      "text": "rc = nvmem_device_read(chip->fg_nvmem, SDAM_CAP_LEARN_OFFSET, 2,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 1328,
+      "text": "rc = nvmem_device_read(chip->fg_nvmem,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 1413,
+      "text": "rc = nvmem_device_write(chip->fg_nvmem, SDAM_CAP_LEARN_OFFSET,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 1421,
+      "text": "rc = nvmem_device_write(chip->fg_nvmem,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 1528,
+      "text": "rc = nvmem_device_read(chip->fg_nvmem,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 1556,
+      "text": "rc = nvmem_device_write(chip->fg_nvmem,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 2579,
+      "text": "rc = nvmem_device_read(chip->fg_nvmem, SDAM_COOKIE_OFFSET_4BYTE, 4,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 2600,
+      "text": "rc = nvmem_device_write(chip->fg_nvmem, SDAM_CYCLE_COUNT_OFFSET,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 2649,
+      "text": "rc = nvmem_device_write(chip->fg_nvmem,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 2661,
+      "text": "rc = nvmem_device_write(chip->fg_nvmem,"
+    },
+    {
+      "path": "drivers/power/supply/qcom/qpnp-fg-gen4.c",
+      "line": 2670,
+      "text": "rc = nvmem_device_write(chip->fg_nvmem,"
+    }
+  ],
+  "caveat": "Selected static evidence, not a complete dependency or no-write proof",
+  "hardware_validated": false
+}

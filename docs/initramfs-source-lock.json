@@ -1,0 +1,44 @@
+[
+  {
+    "repo": "LineageOS/android_kernel_xiaomi_sm8250",
+    "commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+    "path": "drivers/usb/gadget/function/f_ncm.c",
+    "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_xiaomi_sm8250/6b34d24765327d746074c8e53b5ad0d24a51acc7/drivers/usb/gadget/function/f_ncm.c",
+    "sha256": "dace2c7280c581d4270a14976093f651ba3eb00f8cbbca826cea8bb49aa13d1e"
+  },
+  {
+    "repo": "LineageOS/android_kernel_xiaomi_sm8250",
+    "commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+    "path": "drivers/usb/gadget/function/u_ether.c",
+    "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_xiaomi_sm8250/6b34d24765327d746074c8e53b5ad0d24a51acc7/drivers/usb/gadget/function/u_ether.c",
+    "sha256": "5742fa50bd5da0e6b69e5430deb1c3a3178c174d3a433f13df391024bb4fc63e"
+  },
+  {
+    "repo": "LineageOS/android_kernel_xiaomi_sm8250",
+    "commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+    "path": "drivers/usb/gadget/function/u_ether_configfs.h",
+    "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_xiaomi_sm8250/6b34d24765327d746074c8e53b5ad0d24a51acc7/drivers/usb/gadget/function/u_ether_configfs.h",
+    "sha256": "d1507b7e74c5c619a9b57e055217931877412613667b562acf77c939638d8692"
+  },
+  {
+    "repo": "LineageOS/android_kernel_xiaomi_sm8250",
+    "commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+    "path": "drivers/usb/gadget/configfs.c",
+    "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_xiaomi_sm8250/6b34d24765327d746074c8e53b5ad0d24a51acc7/drivers/usb/gadget/configfs.c",
+    "sha256": "283d7b8048cc1e41e80f53d26eb0fb7f8a1970614366b3500571a2a177e0b3bc"
+  },
+  {
+    "repo": "LineageOS/android_kernel_xiaomi_sm8250",
+    "commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+    "path": "drivers/scsi/ufs/ufshcd.c",
+    "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_xiaomi_sm8250/6b34d24765327d746074c8e53b5ad0d24a51acc7/drivers/scsi/ufs/ufshcd.c",
+    "sha256": "df1c452398ffbb46db9575c9cb43cbc6a256dbf4ad4f998594e360539de426c4"
+  },
+  {
+    "repo": "LineageOS/android_kernel_xiaomi_sm8250",
+    "commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+    "path": "block/ioctl.c",
+    "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_xiaomi_sm8250/6b34d24765327d746074c8e53b5ad0d24a51acc7/block/ioctl.c",
+    "sha256": "d1fdd79288463224091f4b3dbd648fe1b8d5d424fe0fa9ac897e856c20aa7ecf"
+  }
+]

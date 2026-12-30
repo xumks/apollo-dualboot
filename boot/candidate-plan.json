@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "role": "offline-temporary-ram-review-only",
+  "header_version": 2,
+  "pagesize": 4096,
+  "use_original_dtb_bundle": true,
+  "embed_recovery_dtbo": false,
+  "use_regenerated_overlay": false,
+  "preserve_original_load_fields": true,
+  "preserve_original_os_metadata": true,
+  "cmdline": "androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 cgroup.memory=nokmem,nosocket reboot=panic_warm rdinit=/init ro panic=0 console=tty0 fbcon=nodefer firmware_class.path=/lib/firmware msm_drm.dsi_display0=qcom,mdss_dsi_j3s_37_02_0a_dsc_video:",
+  "ncm_runtime_enable": false,
+  "hardware_validated": false,
+  "deployment_allowed": false
+}

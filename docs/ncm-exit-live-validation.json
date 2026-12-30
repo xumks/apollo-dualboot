@@ -1,0 +1,92 @@
+{
+  "recorded_utc": "2026-12-28T09:41:18.633045+00:00",
+  "image_sha256": "c5911daa31a86a85e70850b186e7b003c4bdcb9332aef8d93a44b38370815415",
+  "image_bytes": 55730176,
+  "kernel_sha256": "83e0248d0074190fa1b05b9662455a2ee4d42a2c0399a052608dabeafc48c6f9",
+  "dtb_sha256": "dc0dabd0671edb7a5e5b5db494f2471e1ba547255323c9afd9f3599ebe9ba5fd",
+  "method": "Two separate fastboot boot runs; no flash or partition editing",
+  "http_return": {
+    "acknowledged": true,
+    "post_attempts": 1,
+    "protocol_errors": [],
+    "lineage_boot_completed": true,
+    "eight_hashes_match_before_and_after": true
+  },
+  "automatic_return": {
+    "configured_pid1_deadline_seconds": 180,
+    "status_samples": 53,
+    "first_remaining_seconds": 177,
+    "last_remaining_seconds": 0,
+    "last_sample_monitor_seconds": 185.09,
+    "lineage_completed_monitor_seconds": 212.23,
+    "return_post_attempts": 0,
+    "lineage_boot_completed": true,
+    "eight_hashes_match_before_and_after": true
+  },
+  "partition_hash_checks": {
+    "before-linux-ncm-ack-2": {
+      "all_match": true,
+      "partitions": {
+        "boot": true,
+        "recovery": true,
+        "dtbo": true,
+        "vbmeta": true,
+        "vbmeta_system": true,
+        "vbmeta_vendor": true,
+        "vbmeta_product": true,
+        "vbmeta_odm": true
+      }
+    },
+    "after-linux-ncm-ack-2": {
+      "all_match": true,
+      "partitions": {
+        "boot": true,
+        "recovery": true,
+        "dtbo": true,
+        "vbmeta": true,
+        "vbmeta_system": true,
+        "vbmeta_vendor": true,
+        "vbmeta_product": true,
+        "vbmeta_odm": true
+      }
+    },
+    "before-linux-ncm-timeout-3": {
+      "all_match": true,
+      "partitions": {
+        "boot": true,
+        "recovery": true,
+        "dtbo": true,
+        "vbmeta": true,
+        "vbmeta_system": true,
+        "vbmeta_vendor": true,
+        "vbmeta_product": true,
+        "vbmeta_odm": true
+      }
+    },
+    "after-linux-ncm-timeout-3": {
+      "all_match": true,
+      "partitions": {
+        "boot": true,
+        "recovery": true,
+        "dtbo": true,
+        "vbmeta": true,
+        "vbmeta_system": true,
+        "vbmeta_vendor": true,
+        "vbmeta_product": true,
+        "vbmeta_odm": true
+      }
+    }
+  },
+  "existing_dtbo_preserved": true,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "final_adb_uid": 2000,
+  "python_tests_passed": 51,
+  "native_host_protocol_tests_passed": true,
+  "limitations": [
+    "The 180-second timer starts in PID1, not at fastboot invocation; monitor times include enumeration and Android boot.",
+    "The timer cannot recover a kernel hang or a blocked kernel operation.",
+    "Eight startup-partition hashes do not attest all partitions or firmware/PMIC state.",
+    "Display, Adreno acceleration, USB host peripherals and persistent dual-boot remain unvalidated."
+  ]
+}

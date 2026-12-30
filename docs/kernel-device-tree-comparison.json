@@ -1,0 +1,39 @@
+{
+  "compiled_tree_files": 15,
+  "base_dtbs": [
+    {
+      "model": [
+        "Qualcomm Technologies, Inc. kona v2.1 SoC"
+      ],
+      "sha256": "3cfa0f247930cd437d9c17be6832a4cdf14bd0f88bdb6a706333da8b62ea7473",
+      "matching_files": [
+        "vendor/qcom/kona-v2.1.dtb"
+      ]
+    },
+    {
+      "model": [
+        "Qualcomm Technologies, Inc. kona v2 SoC"
+      ],
+      "sha256": "97a8deb0ab8c844bc6ebcba30c9e0878293bce0a979a65683ced4fe84e74c651",
+      "matching_files": [
+        "vendor/qcom/kona-v2.dtb"
+      ]
+    },
+    {
+      "model": [
+        "Qualcomm Technologies, Inc. kona v1 SoC"
+      ],
+      "sha256": "1dcb217af664befc5da8c5ced373f2ece32c2c6bb4023c1f0bc2efa90b40db48",
+      "matching_files": [
+        "vendor/qcom/kona.dtb"
+      ]
+    }
+  ],
+  "apollo_overlay_sha256": "e7caf4531d9bd7736e453ae5176a05a9b91645bbac6d0410dfbfe3bee2371502",
+  "matching_apollo_overlay_files": [],
+  "existing_dtbo_partition_modified": false,
+  "hardware_validated": false,
+  "base_dtbs_byte_identical": true,
+  "apollo_overlay_byte_identical": false,
+  "all_generated_trees_byte_identical": false
+}

@@ -1,0 +1,109 @@
+{
+  "structural_checks_passed": true,
+  "image_sha256": "35d4d8b305ed3856f2fa9d196cd098d3a67ad243e338bc420eb02722fa4d4011",
+  "image_bytes": 61571072,
+  "header_version": 2,
+  "stage_limit": 3,
+  "parent_return_timeout_seconds": 180,
+  "original_dtbo_sha256": "d9e1db27e039e73102cdc7e72546a88f3b72c2e86bf241f16999d3a7914843a1",
+  "original_dtb_bundle_preserved": true,
+  "original_kernel_preserved": true,
+  "original_metadata_and_load_fields_preserved": true,
+  "ramdisk_compressed_bytes": 6748738,
+  "original_boot_ramdisk_compressed_bytes": 1317517,
+  "tested_recovery_ramdisk_compressed_bytes": 15353275,
+  "tested_recovery_expanded_archive_bytes": 35481600,
+  "ramdisk_exceeds_original_boot_size": true,
+  "within_tested_recovery_size_envelope": true,
+  "ramfs_checks": {
+    "profile": "temporary-graphics-validation",
+    "archive_check_ok": true,
+    "sha256": "c6f39af34c25bdcb9a675ffec1398a68d5375f9d21a68e8eb432f43d89fe6321",
+    "entry_count": 44,
+    "parent_directories_precede_children": true,
+    "expanded_file_bytes": 25013165,
+    "init": {
+      "machine": "AArch64",
+      "static": true,
+      "interpreter": false,
+      "executable_stack": false,
+      "sha256": "6b7ca6cd7b8ac013ea4bc038722a5f29730aaafea548a3052a3f70953943a84a"
+    },
+    "policy": {
+      "schema": 1,
+      "purpose": "temporary-graphics-validation",
+      "temporary_only": true,
+      "usb_vid": "0x0525",
+      "usb_pid": "0xa4a1",
+      "verified_udc": "a600000.dwc3",
+      "device_ipv6": "fe80::a11:0:0:2",
+      "port": 8080,
+      "return_timeout_seconds": 180,
+      "endpoints": [
+        "GET /status",
+        "POST /return",
+        "GET /graphics"
+      ],
+      "remote_shell": false,
+      "mass_storage": false,
+      "default_route": false,
+      "host_network_changes": false,
+      "deployment_allowed": false,
+      "graphics_stage_limit": 3,
+      "worker_timeout_seconds": 8,
+      "worker_result_bytes": 1024,
+      "modeset": false,
+      "gpu_submission": true,
+      "parent_deadline_reset": false
+    },
+    "elf_closure": {
+      "complete": true,
+      "elf_files": 12,
+      "dependencies": 25
+    },
+    "kernel": {
+      "required_missing_or_modular": {},
+      "disallowed_storage": {},
+      "controller_glue_candidates": {
+        "CONFIG_USB_DWC3_MSM": "y",
+        "CONFIG_USB_DWC3_QCOM": "y"
+      },
+      "peripheral_mode_configured": true,
+      "profile_eligible": true,
+      "note": "Config evidence only; does not prove pre-PID1 or firmware no-write behavior"
+    },
+    "parent_deadline_seconds": 180,
+    "runtime_ready": false,
+    "hardware_validated": false,
+    "deployment_allowed": false
+  },
+  "cmdline": "androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 cgroup.memory=nokmem,nosocket reboot=panic_warm rdinit=/init ro panic=0 firmware_class.path=/lib/firmware msm_drm.dsi_display0=qcom,mdss_dsi_j3s_37_02_0a_dsc_video:",
+  "components": {
+    "kernel": {
+      "bytes": 53387288,
+      "sha256": "83e0248d0074190fa1b05b9662455a2ee4d42a2c0399a052608dabeafc48c6f9"
+    },
+    "ramdisk": {
+      "bytes": 6748738,
+      "sha256": "c6f39af34c25bdcb9a675ffec1398a68d5375f9d21a68e8eb432f43d89fe6321"
+    },
+    "dtb": {
+      "bytes": 1424944,
+      "sha256": "dc0dabd0671edb7a5e5b5db494f2471e1ba547255323c9afd9f3599ebe9ba5fd"
+    }
+  },
+  "runtime_address_layout_verified": false,
+  "hardware_validated": false,
+  "target_executed": false,
+  "flash_allowed": false,
+  "deployment_allowed": false,
+  "blockers": [
+    "Static size envelopes do not verify ABL runtime relocation for the larger initramfs.",
+    "Graphics, firmware activation and the modified PID1 still require a separately authorized temporary boot.",
+    "No display modesetting, shader pipeline, persistent installation or dual-boot menu is provided."
+  ],
+  "aosp_unpack_matches": true,
+  "mkbootimg_commit": "d2bb0af5ba6d3198a3e99529c97eda1be0b5a093",
+  "live_offscreen_evidence": "graphics-offscreen-live-validation.json",
+  "minimal_offscreen_live_passed": true
+}

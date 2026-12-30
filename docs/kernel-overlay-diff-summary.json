@@ -1,0 +1,14 @@
+{
+  "candidate": "vendor/qcom/apollo-sm8250-overlay.dtbo",
+  "old_declared_bytes": 459753,
+  "old_fdt_bytes": 459753,
+  "new_file_bytes": 476360,
+  "new_fdt_bytes": 476360,
+  "old_nodes": 1797,
+  "new_nodes": 2402,
+  "all_parsed_properties_identical": false,
+  "original_payload_sha256": "e7caf4531d9bd7736e453ae5176a05a9b91645bbac6d0410dfbfe3bee2371502",
+  "candidate_sha256": "afa965e5aafd446ac9593d4a9083be2f6cb7a4fba6885b521910d0f6a950a31c",
+  "structural_property_changes": 21271,
+  "applied_tree_semantic_equivalence_tested": false
+}

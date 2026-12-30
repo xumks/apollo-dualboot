@@ -1,0 +1,157 @@
+{
+  "recorded_utc": "2026-12-28T14:36:12.110384+00:00",
+  "image_sha256": "89592f639c0c8e906ed4442467164a33f40c793e8fe873c33935930e5405a861",
+  "ncm_verified": true,
+  "drm_and_kgsl_queries_passed": true,
+  "kms": {
+    "stage": "kms-colour-bars",
+    "passed": false,
+    "test_only_passed": false,
+    "display_changed": false,
+    "restored": false,
+    "failure": "TEST_ONLY",
+    "errno": 22,
+    "forward_test_errno": 22,
+    "restore_test_errno": 22,
+    "connector_id": 29,
+    "crtc_id": 184,
+    "plane_id": 58,
+    "pitch": 4352,
+    "mode": [
+      160917,
+      1080,
+      1120,
+      1132,
+      1175,
+      2400,
+      5866,
+      5868,
+      5894,
+      536870912
+    ],
+    "props": [
+      [
+        19,
+        0,
+        184
+      ],
+      [
+        21,
+        0,
+        200
+      ],
+      [
+        20,
+        0,
+        1
+      ],
+      [
+        16,
+        0,
+        198
+      ],
+      [
+        19,
+        0,
+        184
+      ],
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        0
+      ],
+      [
+        10,
+        0,
+        70778880
+      ],
+      [
+        11,
+        0,
+        157286400
+      ],
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        13,
+        0,
+        0
+      ],
+      [
+        14,
+        0,
+        1080
+      ],
+      [
+        15,
+        0,
+        2400
+      ],
+      [
+        79,
+        0,
+        0
+      ],
+      [
+        68,
+        0,
+        1
+      ]
+    ]
+  },
+  "all_checks_passed": false,
+  "restore_request_invalid_rotation_identified": true,
+  "forward_root_cause_confirmed": false,
+  "vendor_mode_flag_bit29_allowed": true,
+  "source_evidence": "kms-revised-core-audit.json",
+  "auto_return": {
+    "deadline_seconds": 180,
+    "post_attempts": 0,
+    "samples": 54,
+    "first_remaining": 177,
+    "last_remaining": 0,
+    "android_completed_seconds": 211.22,
+    "verified": true
+  },
+  "hash_checks": {
+    "before": {
+      "boot": true,
+      "recovery": true,
+      "dtbo": true,
+      "vbmeta": true,
+      "vbmeta_system": true,
+      "vbmeta_vendor": true,
+      "vbmeta_product": true,
+      "vbmeta_odm": true
+    },
+    "after": {
+      "boot": true,
+      "recovery": true,
+      "dtbo": true,
+      "vbmeta": true,
+      "vbmeta_system": true,
+      "vbmeta_vendor": true,
+      "vbmeta_product": true,
+      "vbmeta_odm": true
+    }
+  },
+  "lineage_boot_completed": true,
+  "final_adb_uid": 2000,
+  "dtbo_preserved": true,
+  "display_candidate_started": false,
+  "real_mode_commit": false,
+  "desktop_started": false,
+  "flash_performed": false,
+  "partition_edit_performed": false,
+  "conditional_progression_allowed": false,
+  "progression_blocker": "Atomic validation still fails; user conditional success gate is not met",
+  "next_work": "Offline restore policy correction and SDE forward-state diagnosis; no real display or persistent installation"
+}

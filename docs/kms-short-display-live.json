@@ -1,0 +1,58 @@
+{
+  "image_sha256": "142affcff12ca24aaeaed0eb0b0c8a9a833ed955003512cca91ff5df4bac899e",
+  "kms": {
+    "stage": "kms-colour-bars",
+    "profile": "short-display",
+    "passed": true,
+    "test_only_passed": true,
+    "display_changed": true,
+    "restored": true,
+    "active_seen": true,
+    "rotation_omitted": 1,
+    "failure": "none",
+    "crtc_id": 184,
+    "plane_id": 80,
+    "events": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1
+    ],
+    "log": [
+      0,
+      ""
+    ]
+  },
+  "requested_hold_seconds": 2,
+  "visual_observation": "uncertain",
+  "visible_bars_confirmed": false,
+  "physical_restore_confirmed": false,
+  "completed_samples": 49,
+  "transport_errors": 0,
+  "countdown_observed": [
+    176,
+    1
+  ],
+  "return_post_attempts": 0,
+  "android_return": {
+    "seconds": 207.28,
+    "boot_completed": "1",
+    "bootanim": "stopped",
+    "lineage": "24.0-20261107-NIGHTLY-apollon"
+  },
+  "distinct_boot_ids": true,
+  "partition_matches": {
+    "boot": true,
+    "recovery": true,
+    "dtbo": true,
+    "vbmeta": true,
+    "vbmeta_system": true,
+    "vbmeta_vendor": true,
+    "vbmeta_product": true,
+    "vbmeta_odm": true
+  },
+  "final_adb_uid": 2000
+}

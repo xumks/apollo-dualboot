@@ -1,0 +1,92 @@
+{
+  "repository": "https://github.com/LineageOS/android_kernel_xiaomi_sm8250",
+  "commit": "6b34d24765327d746074c8e53b5ad0d24a51acc7",
+  "archive_sha256": "794c27d0b38a4db59d13f1e08720b83b593e51a878cdc6d1c440c9a2959c4e62",
+  "files": [
+    {
+      "path": "drivers/base/firmware_loader/main.c",
+      "bytes": 32297,
+      "sha256": "06bb1a66b691d4f93c23d4fc494fcdd1dd1fc527f414d33cd8776f9678208b65"
+    },
+    {
+      "path": "drivers/gpu/msm/adreno-gpulist.h",
+      "bytes": 56486,
+      "sha256": "9415d48a5247d76b665963774a72573bdafb0009653642d0930128dcbc0d050e"
+    },
+    {
+      "path": "drivers/gpu/msm/adreno_a6xx.c",
+      "bytes": 100716,
+      "sha256": "004f56dff36de0e37e09e47ea98e5c9f650a0c78e31c6882abc82c31a2ae9cf1"
+    },
+    {
+      "path": "drivers/gpu/msm/adreno_a6xx_gmu.c",
+      "bytes": 51460,
+      "sha256": "d3cb5a1c14a6cde2794ef3e4e268220a738a15420ad74faa7b09aa1c9e7a6f86"
+    },
+    {
+      "path": "drivers/soc/qcom/peripheral-loader.c",
+      "bytes": 46063,
+      "sha256": "4eb33dcd873f7b1089537ecdbf4eac3acc870c06a596756a87e7937875118be4"
+    },
+    {
+      "path": "drivers/soc/qcom/subsys-pil-tz.c",
+      "bytes": 32046,
+      "sha256": "de72b940c8c17cac62d5436a94ac7fac3ba20939bd15227d7ed11b1f3ffedb5a"
+    },
+    {
+      "path": "include/uapi/drm/drm.h",
+      "bytes": 31352,
+      "sha256": "db00f6d1630faeb5b662d966258a4e0a8e5b47dad42bc1c5fe14647069726e19"
+    },
+    {
+      "path": "include/uapi/drm/drm_mode.h",
+      "bytes": 24750,
+      "sha256": "f7c1e510b96214166ceb68fcee72a6e85d1f5c2b21acbd8c01ff62cb6e1a2e24"
+    },
+    {
+      "path": "include/uapi/linux/msm_kgsl.h",
+      "bytes": 58670,
+      "sha256": "55b33bc9c3b7135651aa625271857bfbd7d51c11459647f8eade1a42387fd7e2"
+    },
+    {
+      "path": "techpack/display/config/konadisp.conf",
+      "bytes": 396,
+      "sha256": "705d3ac2359c633f6fca0a2c135b29f69432855f1922831c00a5688485446529"
+    },
+    {
+      "path": "techpack/display/config/konadispconf.h",
+      "bytes": 566,
+      "sha256": "cbb25f1d4b2ccb15c64ffb29d84da3679b8150d97f359d5a9b8b26fce5f2ab3f"
+    },
+    {
+      "path": "techpack/display/msm/dsi/dsi_display.c",
+      "bytes": 206314,
+      "sha256": "54abf17d019618db2474ff191a185bf54dba1853c03f579a88954e5b094aaa75"
+    },
+    {
+      "path": "techpack/display/msm/msm_drv.c",
+      "bytes": 57113,
+      "sha256": "1c04bd6c345229f9e767f9d165b9a029a2d91012d1cc9f8cf53b6bf6cefc05b7"
+    },
+    {
+      "path": "techpack/display/msm/msm_fb.c",
+      "bytes": 13268,
+      "sha256": "6041c424896526c1753b20ca661902cc1b435025ff58a31fe7e8b20b62d32ed9"
+    },
+    {
+      "path": "techpack/display/msm/msm_gem.c",
+      "bytes": 30046,
+      "sha256": "96ae76f85d1c92ff0974d5c1241c339c5688de2bcca8a8d37a797cb858d83d45"
+    },
+    {
+      "path": "techpack/display/msm/msm_gem_prime.c",
+      "bytes": 5470,
+      "sha256": "77bb9046142b831c9976040fcd7c6327db09db965ffac3a57c01ac4e6f3b1b31"
+    },
+    {
+      "path": "techpack/display/msm/sde/sde_kms.c",
+      "bytes": 102173,
+      "sha256": "921272e10c684edefbb9a4c37d55600463030e1e49e57aeb553f745e53a2f8b7"
+    }
+  ]
+}
