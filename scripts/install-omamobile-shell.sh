@@ -143,6 +143,30 @@ sed -i '/apollo-home/d' "$UNIT"
 systemctl daemon-reload
 systemctl cat apollo-hypr.service | grep -E '^(Requires|After|Environment=OMARCHY|ExecStart)' || true
 
+say '== sandbox exceptions'
+# Two units this stack pulls in cannot build their sandbox on 4.19: upower asks
+# for PrivateUsers=yes and dies at 217/USER, shadow.service brings up /proc with
+# the private-namespace options and dies at 226/NAMESPACE. The battery
+# percentage in the status bar is upower's, so a failed upower also means a shell
+# without a battery reading.
+mkdir -p /etc/systemd/system/upower.service.d /etc/systemd/system/shadow.service.d
+printf '[Service]\nPrivateUsers=no\n' > /etc/systemd/system/upower.service.d/apollo.conf
+cat > /etc/systemd/system/shadow.service.d/apollo.conf <<'CONF'
+[Service]
+PrivateTmp=no
+PrivateDevices=no
+PrivateNetwork=no
+ProtectSystem=full
+ProtectHome=read-only
+ProtectProc=default
+ProcSubset=all
+CONF
+systemctl daemon-reload
+systemctl reset-failed upower.service shadow.service
+systemctl enable --now upower.service >/dev/null 2>&1 || true
+systemctl start shadow.service >/dev/null 2>&1 || true
+say "  upower $(systemctl is-active upower.service), shadow $(systemctl is-active shadow.service), $(systemctl --failed --no-legend | wc -l) failed"
+
 say '== user setup'
 # The helpers are user tools: they need the session's HOME, runtime directory and
 # OMARCHY_PATH, and a working directory the user can reach (runuser keeps root's).

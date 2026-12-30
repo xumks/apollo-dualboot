@@ -358,7 +358,9 @@ fi
 # rebuilt root filesystem reaches the same state without manual steps.
 printf '== desktop and boot menu layer\n'
 mkdir -p "$STAGING/usr/local/lib/apollo" "$STAGING/etc/systemd/logind.conf.d" \
-         "$STAGING/etc/systemd/system/seatd.service.d" "$STAGING/etc/apollo" \
+         "$STAGING/etc/systemd/system/seatd.service.d" \
+         "$STAGING/etc/systemd/system/upower.service.d" \
+         "$STAGING/etc/systemd/system/shadow.service.d" "$STAGING/etc/apollo" \
          "$STAGING/home/apollo/.config/hypr" "$STAGING/home/apollo/.config/waybar" \
          "$STAGING/home/apollo/.config/mako"
 
@@ -397,6 +399,29 @@ cat > "$STAGING/etc/systemd/system/seatd.service.d/apollo.conf" <<'CONF'
 [Service]
 ProtectProc=default
 ProtectSystem=full
+CONF
+
+# The phone stack pulls in two more units whose sandbox this kernel cannot build.
+# upower fails at 217/USER because PrivateUsers=yes needs a user namespace setup
+# that returns EINVAL here, and shadow.service mounts /proc with the private
+# namespace options and fails at 226/NAMESPACE. Everything else those units ask
+# for is kept, so both run with the protections that do work; the battery
+# percentage in the status bar comes from upower, so leaving it failed also
+# leaves the shell without a battery reading.
+cat > "$STAGING/etc/systemd/system/upower.service.d/apollo.conf" <<'CONF'
+[Service]
+PrivateUsers=no
+CONF
+
+cat > "$STAGING/etc/systemd/system/shadow.service.d/apollo.conf" <<'CONF'
+[Service]
+PrivateTmp=no
+PrivateDevices=no
+PrivateNetwork=no
+ProtectSystem=full
+ProtectHome=read-only
+ProtectProc=default
+ProcSubset=all
 CONF
 
 # The power key belongs to the boot menu first and to the session afterwards.

@@ -379,6 +379,17 @@ Server = https://pkgs.omarchy.org/stable/$arch
 2. **Qt 后端**。面板没有 GPU 驱动，走 llvmpipe；`/usr/lib/omamobile/shell-env.d/10-apollo.conf` 里设 `QT_QUICK_BACKEND=software`，否则 Qt Quick 的 OpenGL 路径会卡住。
 3. **会话单元**。`apollo-hypr.service` 增加 `Environment=OMARCHY_PATH=/usr/share/omarchy`（用户配置靠它找发行版默认值）、`Requires/After=user@1001.service`（`/run/user/1001` 由 systemd 重建，否则 Wayland socket 消失）、`ExecStart=/usr/bin/dbus-run-session -- /usr/bin/Hyprland`（Omarchy 的辅助工具要会话总线）。
 
+### 安装后多出的两个失败单元
+
+装完这套包，`systemctl --failed` 从 0 变成 2，两者都是同一类内核缺口（第九轮起一直存在的沙箱限制）：
+
+| 单元 | 报错 | 处理 |
+| --- | --- | --- |
+| `upower.service` | `Failed to set up user namespacing: Invalid argument`，`217/USER` | 补 `PrivateUsers=no`：4.19 建不出它要的用户命名空间，其余沙箱保留 |
+| `shadow.service` | `Failed to set up mount namespacing, while processing '/proc': Invalid argument`，`226/NAMESPACE` | 补 `PrivateTmp/PrivateDevices/PrivateNetwork=no` + `ProtectProc=default` + `ProcSubset=all`，文件系统保护保留（`ProtectSystem=full`、`ProtectHome=read-only`） |
+
+`upower` 是状态栏电量百分比的来源，不修就没有电量；`shadow` 只是开机核对 `/etc/passwd` 与 `/etc/shadow`，修不好也不影响使用，但保持失败单元为 0 更便于观察。改完两个 drop-in 后再次 `systemctl --failed` 为空。
+
 ### 配置与主屏
 
 - `~/.config/hypr/` 换成 Omarchy 的骨架（`/usr/share/omarchy/config/hypr/*.lua`），`monitors.lua` 设 DSI-1 scale 2、`Virtual-1` 关闭，`looknfeel.lua` 末尾 `dofile("/usr/share/omamobile/shell/hypr/phone.lua")` 加载手机规则（窗口规则、状态栏、触摸手势）。旧的独立配置留成 `hyprland.apollo.lua`。
