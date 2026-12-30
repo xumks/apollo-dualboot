@@ -14,6 +14,7 @@
 #include <poll.h>
 #include <signal.h>
 #include <stdint.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -50,9 +51,12 @@ static void log_line(const char *text) {
     fsync(log_fd);
 }
 
-static void log_fmt(const char *format, long value) {
+static void log_fmt(const char *format, ...) {
     char message[256];
-    snprintf(message, sizeof(message), format, value);
+    va_list args;
+    va_start(args, format);
+    vsnprintf(message, sizeof(message), format, args);
+    va_end(args);
     log_line(message);
 }
 
@@ -181,11 +185,15 @@ struct inputs {
     int fds[MAX_INPUTS];
     int touch[MAX_INPUTS];
     int count;
+    int keys;
+    int touches;
 };
 
 static int open_inputs(struct inputs *in) {
     char path[64];
     in->count = 0;
+    in->keys = 0;
+    in->touches = 0;
     for (int i = 0; i < 32 && in->count < MAX_INPUTS; i++) {
         snprintf(path, sizeof(path), "/dev/input/event%d", i);
         int fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
@@ -207,12 +215,22 @@ static int open_inputs(struct inputs *in) {
         if (ioctl(fd, EVIOCGRAB, 1)<0) { close(fd); continue; }
         log_line(name);
         in->touch[in->count] = is_touch;
+        if (is_touch) in->touches++; else in->keys++;
         in->fds[in->count++] = fd;
     }
     return in->count;
 }
 
+static void inputs_close(struct inputs *in) {
+    for (long i = 0; i < in->count; i++) {
+        ioctl(in->fds[i], EVIOCGRAB, 0);
+        close(in->fds[i]);
+    }
+    in->count = 0;
+}
+
 #include "touch.h"
+#include "render.h"
 
 #ifdef APOLLO_EARLY
 static int run_choice(enum choice action) { _exit(40+action); }
@@ -387,6 +405,12 @@ int main(int argc, char **argv) {
         char message[320];
         snprintf(message, sizeof(message), "menu: display failed: %s", why);
         log_line(message);
+        /* A forced choice needs no panel: it is used from scripts and while the
+         * desktop already owns the CRTC. */
+        if (forced) {
+            log_fmt("menu: headless forced %ld", (long)forced);
+            return run_choice((enum choice)forced) == 0 ? 0 : 1;
+        }
         return 1; /* never block the boot because the panel was busy */
     }
 
@@ -420,8 +444,17 @@ int main(int argc, char **argv) {
         }
     }
 
-    if (open_inputs(&inputs) == 0) log_line("menu: no input devices");
-    else log_fmt("menu: inputs=%ld", inputs.count);
+    /* udev is still probing input devices when this unit starts, so a single
+       pass can miss the power key or the touchscreen; wait until both kinds are
+       there instead of running with a partial set. */
+    for (int attempt = 0; attempt < 40; attempt++) {
+        open_inputs(&inputs);
+        if ((inputs.keys >= 2 && inputs.touches >= 1) || attempt == 39) break;
+        inputs_close(&inputs);
+        usleep(100000);
+    }
+    if (inputs.count == 0) log_line("menu: no input devices");
+    else log_fmt("menu: inputs=%ld keys=%d touch=%d", inputs.count, inputs.keys, inputs.touches);
     for (int i = 0; i < inputs.count; i++) {
         memset(&touch[i], 0, sizeof(touch[i]));
         if (inputs.touch[i]) {
@@ -474,16 +507,20 @@ int main(int argc, char **argv) {
                     choose(&state,ms,ev.code,ev.value);
                     log_fmt("menu: key %ld",ev.code);
                 }else if(inputs.touch[i]){
-                    int row=touch_event(&touch[i],&ev,ms-state.start>=CHOOSER_ARM_MS);
-                    if(row<0)continue;
-                    log_fmt("menu: tap on %ld",row);
-                    if(state.selected==(unsigned)row && state.armed==2)
-                        choose(&state,ms,POWER_KEY,1);
-                    else {
-                        state.selected=(unsigned)row;
-                        state.armed=2;
-                        state.deadline_base=ms;
-                    }
+                    touch_event(&touch[i],&ev,ms-state.start>=1500,(int64_t)ms);
+                }
+            }
+            for(int i=0;i<inputs.count && !state.result;i++){
+                if(!inputs.touch[i] || inputs.fds[i]<0)continue;
+                int row=touch_take(&touch[i],(int64_t)ms);
+                if(row<0)continue;
+                log_fmt("menu: tap on %ld (fd %d)",row,i);
+                if(state.selected==(unsigned)row && state.armed==2)
+                    choose(&state,ms,POWER_KEY,1);
+                else {
+                    state.selected=(unsigned)row;
+                    state.armed=2;
+                    state.deadline_base=ms;
                 }
             }
         }
@@ -499,12 +536,8 @@ int main(int argc, char **argv) {
         if(previous!=state.selected) log_fmt("menu: highlight %ld",state.selected);
         if(previous!=state.selected || state.deadline_base==ms)
             draw_menu(&state,d.pixels,d.pitch,d.bytes);
-        else if(!state.hold && !state.result){
-            uint64_t base=state.deadline_base?state.deadline_base:state.start;
-            size_t filled=910*(state.timeout_ms-(ms-base))/state.timeout_ms;
-            for(unsigned y=2050;y<2062;y++)
-                for(unsigned x=0;x<910;x++)d.pixels[y*(d.pitch/4)+85+x]=x<filled?0x65e5ca:0x091625;
-        }
+        else if(!state.hold && !state.result)
+            draw_clock(&state,ms,(struct canvas){d.pixels,d.pitch/4});
         if (state.result) {
             display_close(&d);
             return run_choice(state.result) == 0 ? 0 : 1;

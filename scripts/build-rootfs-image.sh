@@ -13,6 +13,7 @@ LABEL='omarchy-root' HOSTNAME_VALUE='apollo' BLOCKS='29695995' INODES='1048576'
 PARTITION_LBA='32505856'
 STAGING='/var/tmp/apollo-rootfs-staging' REPORT='' PROBE='' AUTHKEY='' STATUS_MAP='' DIAGNOSTIC=0
 MENU_BINARY='' ANDROID_BOOT=''
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 fail() { printf 'build-rootfs-image: %s\n' "$1" >&2; exit 2; }
 
@@ -628,6 +629,14 @@ if [ -n "$ANDROID_BOOT" ]; then
     install -m 644 "$ANDROID_BOOT" "$STAGING/boot/android/boot.img"
     printf '  menu: LineageOS boot image staged in /boot/android/boot.img\n'
 fi
+# Restore tooling for the Android side is staged in /boot/android so it can be
+# copied into /data (root) when LineageOS is running: Android cannot read this
+# ext4 filesystem by itself, but it can mount it once booted.
+for tool in apollo-boot-menu.sh to-omarchy.sh; do
+    [ -f "$ROOT/tools/android/$tool" ] || continue
+    install -m 755 -o 0 -g 0 "$ROOT/tools/android/$tool" "$STAGING/boot/android/$tool"
+    printf '  menu: android tool staged in /boot/android/%s\n' "$tool"
+done
 
 FILES=$(find "$STAGING" -xdev | wc -l)
 printf '== %s entries staged\n' "$FILES"

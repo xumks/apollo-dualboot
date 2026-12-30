@@ -29,7 +29,8 @@ def entry(i,name,mode,data):
 def digest(b):
     return hashlib.sha256(b).hexdigest()
 
-def build(trial=False):
+def build(trial=False, *, anthen=False):
+    if trial and anthen: raise ValueError('Interactive menu required')
     if not __debug__: raise RuntimeError('Checks required')
     base=Path('artifacts/shared')
     linux=Path('artifacts/persistent-boot-menu/root/omarchy-boot.img').read_bytes()
@@ -44,6 +45,8 @@ def build(trial=False):
     extra={'early':(0o40755,b''),'dispatch':(0o100755,(base/dispatch).read_bytes()),'early/omarchy':om['init']}
     for name in ['menu','libdrm.so.2','libc.so.6','ld-linux-aarch64.so.1']:
         extra['early/'+name]=(0o100755,(base/'early'/name).read_bytes())
+    if anthen:
+        extra['early/menu']=(0o100755,Path('artifacts/anthen-menu').read_bytes())
     for name,(mode,data) in extra.items():
         if data: assert data[:5]==b'\x7fELF\x02' and data[18:20]==b'\xb7\x00' and mode&0o100
     assert b'by-partlabel' not in extra['early/menu'][1]
@@ -68,5 +71,21 @@ def build(trial=False):
     for name in ['dtb','kernel']: assert payload(img,check,name)==payload(linux,l,name)
     assert read_archive(gzip.decompress(payload(img,check,'ramdisk')))[0]=={**original,**extra}
     print(len(img),digest(img),cmd)
+    if anthen:
+        old=(base/'shared.img').read_bytes()
+        assert digest(old)=='1ed1fdf12767d9ae7c147738c47a5a4776e2725cce75f8e82700d405c8f34922'
+        oh=parse(old,True)
+        assert oh['cmdline']==cmd
+        for k in ('kernel','dtb'): assert payload(old,oh,k)==payload(img,check,k)
+        original_files,_=read_archive(gzip.decompress(payload(old,oh,'ramdisk')))
+        assert original_files['early/menu']!=extra['early/menu']
+        original_files['early/menu']=extra['early/menu']
+        assert original_files=={**original,**extra}
+        (base/'anthen.img').write_bytes(img)
+        return
     (base/('lineage-trial.img' if trial else 'shared.img')).write_bytes(img)
-if __name__=='__main__': build()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--anthen',action='store_true')
+    build(anthen=parser.parse_args().anthen)

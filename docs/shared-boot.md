@@ -50,3 +50,21 @@ patching or replacing boot may remove this selector.
   boot completed, user 0 RUNNING_UNLOCKED, encrypted and SELinux Enforcing.
 - Full boot, recovery and dtbo digests matched across transitions. No cold
   power cycle or menu-triggered rescue action was included in this run.
+
+## Follow-up rescue and cold-start checks
+
+- Normal LineageOS reboot, menu FASTBOOT. The bootloader answered product
+  (apollo) and boot size (0x8000000) queries. A normal fastboot reboot
+  returned to the selector.
+- The operator selected RECOVERY and confirmed Lineage Recovery visually.
+  Recovery ADB was unauthorized. Reboot system now returned to the selector.
+  The kernel logged two taps on row 0 at 7.140 and 7.307 seconds. Android
+  completed startup and unlocked user 0.
+- With USB unplugged the operator shut down, waited, powered on and selected
+  LineageOS. Android reported shutdown,userrequested during startup and a new
+  boot ID. The selector started at 2.549 seconds and logged taps on row 0 at
+  4.105 and 4.362 seconds. Android completed startup with user 0 unlocked and
+  SELinux enforcing.
+- Full SHA-256 values for boot, recovery and dtbo matched the installed
+  release above before testing, after rescue and after the cold start.
+  No flash, format or repartition commands were used.

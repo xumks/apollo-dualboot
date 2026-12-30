@@ -268,3 +268,74 @@ Hyprland 0.57.2（Aquamarine 0.16.0）已安装并能进入事件循环，但 Aq
 ### 当前设备状态
 
 `boot` 分区为菜单镜像（`b30d784c…`），`recovery`、`dtbo`、`vbmeta*` 未改动，Linux 根分区为持久系统。回退方式：`fastboot flash boot backups/20261228T032658Z/boot.img`（或在 Linux 内 `dd` 同一文件到 `/dev/disk/by-partlabel/boot`），随后设备恢复为纯 LineageOS。
+
+## 第十一轮：OTA/Magisk 后的菜单恢复与镜像备份
+
+### 现场问题
+
+第十二轮刷入后，设备上又出现了 LineageOS 的 OTA 与 Magisk 31.1。两者的共同点是都会重写 `boot` 分区，而菜单镜像只存在于 ext4 的 `/boot/menu-boot.img` 和 `/data/apollo/omarchy-boot.img`，于是菜单消失。旧脚本 `to-omarchy.sh` 只把菜单镜像写回 `boot`，不会保存被覆盖的 LineageOS 镜像，结果菜单虽然回来了，`LINEAGEOS` 项写回的仍是 12 月 28 日的旧 boot：
+
+- 备份 `backups/20261228T032658Z/boot.img` 的 kernel 53,467,160 / ramdisk 1,317,517；
+- 现场 `boot` 分区里的镜像 kernel 53,497,880 / ramdisk 3,432,410（OTA 后的内核 + Magisk 加大的 ramdisk），两者不是同一份。
+
+因此这一轮要解决的不只是“把菜单写回去”，而是“写回菜单的同时，把当前这份 LineageOS boot 变成菜单链式启动的目标”。
+
+### 备份
+
+`backups/20261231T-dual-boot/`（被 `.gitignore` 排除，只留在本地）保存了刷入前的现场：
+
+| 文件 | 大小 | sha256 |
+| --- | --- | --- |
+| `boot-menu.img` | 134,217,728 | `43bf257c…da55fbf`（菜单恢复并实际启动成功后抓取的整分区转储；镜像本体 55,832,576 字节 / `b30d784c…`，尾部是旧镜像残留） |
+| `boot-lineage-original.img` | 134,217,728 | `3a4f3bd7…1f0fceb`（12 月 28 日的原厂 boot） |
+| `recovery.img` | 134,217,728 | `4c764efb…dcb9359` |
+| `dtbo.img` | 33,554,432 | `d9e1db27…7914843a1` |
+| `manifest.json` | – | 镜像角色、分区表、当时的 LineageOS/Magisk 版本 |
+
+`recovery` 与 `dtbo` 只做只读转储，没有任何写入。
+
+### 机制：Android 挂载 ext4 反向同步
+
+`/data` 是 FBE，Linux 侧读不到；但反方向可行：LineageOS 内核带 ext4，`mount -t ext4 -o rw /dev/block/by-name/linux /mnt/apollo` 实测成功。于是恢复工具在 Android 里一次完成两件事：
+
+1. 把 `boot` 分区当前的镜像（OTA 后的、Magisk 修补过的、都算）转储到 `/data/adb/apollo/lineage-boot.img`，哈希自校验；
+2. 挂载 linux 分区，把它写到 `<linux>/boot/android/boot.img`——这正是菜单 `LINEAGEOS` 项会写回 `boot` 的镜像；
+3. 再把菜单镜像写入 `boot`，`cmp -n` 只比较镜像长度内的字节（分区尾部本来就有旧镜像残留），不一致就把步骤 1 的镜像写回去并报错；
+4. 重启。
+
+### 三个工具
+
+- [tools/android/apollo-boot-menu.sh](../tools/android/apollo-boot-menu.sh)：Android 端一键恢复。`--status` 只读报告；`--stash-only` 只保存当前 boot；`--no-reboot` 写完不重启；`--menu/--expect/--force` 覆盖镜像与期望哈希。默认菜单哈希固定在脚本里（`b30d784c…`），不匹配就拒绝写入。
+- [tools/apollo-menu-install.sh](../tools/apollo-menu-install.sh)：Linux 端安装器，写 `/boot/menu-boot.img` 并用 `cmp -n` 读回验证，成功后更新同名 `.sha256` 旁注文件。用于重编内核或 initramfs 之后。
+- [tools/restore-menu-fastboot.sh](../tools/restore-menu-fastboot.sh)：fastboot 急救，默认取 `backups/*/boot-menu.img` 里最新的一个，校验 `.sha256` 后只 `flash boot` 再重启。WSL 下会自动改用 `fastboot.exe`。
+
+`to-omarchy.sh` 保留为兼容包装，内部转调新工具；`build-rootfs-image.sh` 会把两个 Android 脚本放进 `/boot/android/`，方便新装系统时复制到 `/data`。
+
+### 校验
+
+| 场景 | 证据 |
+| --- | --- |
+| 模拟 OTA/Magisk 改写 boot | 在分区 100 MiB 偏移处写一个字节，boot 哈希从 `3a4f3bd7…` 变成 `26e419ed…`，Android 仍能正常启动 |
+| 一键恢复 | 工具输出 `menu image b30d784c…` → `stashing current boot` → `lineage image updated in /boot/android/boot.img` → `menu installed and verified` → 重启后菜单出现，日志 `menu: inputs=3 keys=2 touch=1` / `omarchy: continuing to the desktop` |
+| 链式启动的是新镜像 | 恢复后 `/boot/android/boot.img` 的哈希等于被 stash 的 `26e419ed…`；从菜单选 `LINEAGEOS` 后设备进入 LineageOS（adb 在线），证明写回的就是新 boot |
+| 幂等 | `boot` 已是菜单镜像时工具报 `menu already installed in the boot partition; nothing to restore` 并退出 |
+| Linux 端安装器 | 真实分区上写入 + `cmp -n` 读回通过，`.sha256` 旁注更新 |
+| fastboot 端 | 哈希校验、镜像选择与设备检测路径验证；当次设备不在 fastboot，`flash boot` 分支沿用此前已验证的同一条 fastboot 流程 |
+
+### 顺带修掉的两个菜单隐患
+
+1. **输入枚举竞争**：开机时 udev 尚未就绪，菜单只看到 3 个设备（缺 `qpnp_pon` 电源键或触摸），日志在 `inputs=4` 与 `inputs=3` 之间抖动。现改为等待 `keys>=2 && touches>=1`，最多 4 秒。
+2. **幽灵触摸**：面板刚被编程时控制器会吐出一两次短接触，旧逻辑下日志出现 `menu: tap on 1`（两次就会把高亮停在那一行，若落在第一行就是 LINEAGEOS）。现在要求触摸在菜单启动 1.5 秒后才有效、按压 80–1200 ms、且抬起后 200 ms 内没有新接触才确认；修复后同一启动路径的日志里不再出现 `tap on`。
+
+### 新版界面与触摸确认
+
+第十二轮之后菜单换成了 Anthen's Menu（`menu/make_art.py` 生成 `art.h`，`render.h` 负责绘制）：顶部 APOLLO / DUAL BOOT，四张卡片 LineageOS、Omarchy、Fastboot、Recovery，底部是 `Auto-start Omarchy` 倒计时条与 `Tap twice to open` / `Volume to select / Power to confirm` 提示，`/etc/apollo/menu.env` 改为 `APOLLO_MENU_TIMEOUT=16000`。
+
+触摸确认的第一个版本有个真 bug：抬起后要等 200 ms 静默才认这一拍，而双击的第二下（间隔通常 <200 ms）会把待确认的一拍取消掉，于是双击永远只等于“按一下”——只能移动高亮，确认必须按电源键。现在改为：待确认的一拍在“面板静默 200 ms”或“下一次接触开始”时立刻提交，短于 50 ms 的接触仍按幽灵触摸丢弃。修复后日志出现连续两行 `menu: tap on 1 (fd 2)` 并直接 `omarchy: continuing to the desktop`，LineageOS 侧同样可以用双击切过去。
+
+### 维护流程
+
+- **OTA 或 Magisk 修补之后**：`su -c 'sh /data/adb/apollo/apollo-boot-menu.sh'`，设备重启回菜单，`LINEAGEOS` 项自动指向新 boot。
+- **只更新内核/initramfs**（运行 Omarchy 时）：`apollo-menu-install --image /boot/menu-boot.img`。
+- **菜单彻底丢失且进不了系统**：`tools/restore-menu-fastboot.sh`。
+- **回退成纯 LineageOS**：`fastboot flash boot backups/20261228T032658Z/boot.img`。

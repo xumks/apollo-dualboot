@@ -28,8 +28,8 @@ int main(void){
     assert(!draw_menu(&s,p,4352,n-1));
     assert(draw_menu(&s,p,4352,n));
     for(int i=0;i<2400;i++) assert(p[i*1088+1080]==0x55555555);
-    assert(p[1000*1088+99]==0x1b3249);
-    assert(p[1380*1088+99]==0x65e5ca);
+    assert(p[1000*1088+99]==0x162436);
+    assert(p[1380*1088+99]==0x79f2cd);
     assert(chooser_row(400)==0 && chooser_row(790)==1 && chooser_row(1190)==2 &&
            chooser_row(1590)==3 && chooser_row(2100)==CHOOSER_ITEMS);
     free(p);

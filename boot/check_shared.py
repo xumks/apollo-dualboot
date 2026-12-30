@@ -5,9 +5,10 @@ import gzip
 from bootv2 import parse,payload
 from build_shared import read_archive
 
-def verify(path):
+def verify(path,anthen=False):
     b=path.read_bytes()
-    if sha256(b).hexdigest()!='1ed1fdf12767d9ae7c147738c47a5a4776e2725cce75f8e82700d405c8f34922':
+    expected='0f3000fd5a32e5d82f4989786adfa1289d20c6cb72a38a632bdb600c2e051489' if anthen else '1ed1fdf12767d9ae7c147738c47a5a4776e2725cce75f8e82700d405c8f34922'
+    if sha256(b).hexdigest()!=expected:
         raise ValueError('Not the reviewed release')
     h=parse(b,True)
     archive,_=read_archive(gzip.decompress(payload(b,h,'ramdisk')))
@@ -22,4 +23,8 @@ def verify(path):
                 raise ValueError(name)
     print('Reviewed shared boot image OK',len(b))
 if __name__=='__main__':
-    verify(Path('artifacts/shared/shared.img'))
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--anthen',action='store_true')
+    anthen=parser.parse_args().anthen
+    verify(Path('artifacts/shared')/('anthen.img' if anthen else 'shared.img'),anthen)

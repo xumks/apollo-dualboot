@@ -9,6 +9,7 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
+#define APOLLO_NO_RENDER
 #include "chooser.h"
 
 static void restart(const char *target) {
