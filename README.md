@@ -7,10 +7,25 @@ Xiaomi `apollo`（LineageOS 代号 `apollon`）上的原生 Linux 双启动：�
 - **菜单已刷入并验证**：`boot` 分区是 Anthen's Menu 镜像（镜像本体 55,832,576 字节，sha256 `b30d784c…`），开机 16 秒倒计时后默认进入 Omarchy。
 - **四个入口全部实测**：LineageOS、Omarchy、Fastboot、Recovery。触摸双击、音量键、电源键三种操作都可用。
 - **持久系统可用**：4.19.325-cip136-st20-perf-omarchy + 持久 ext4 根，systemd 263 `running`、失败单元 0，Hyprland 0.57.2（llvmpipe 软件渲染）桌面稳定。
+- **界面是手机形态**：主屏是图标网格（[Omamobile](https://github.com/derekross/omarchy-mobile) shell），应用全屏运行，顶部状态栏、底部手势条、应用抽屉与屏键都在，触摸点图标即可启动与返回。
 - **未改动的分区**：`recovery`（`4c764efb…`）与 `dtbo`（`d9e1db27…`）与备份一致，未重新分区，`vbmeta` 未改。
 - **切换代价**：选一次 LineageOS 就会重写 `boot` 分区（约 56 MiB）；LineageOS 侧要用一条命令把菜单写回来。
 
 `EDL/QDL 救援在本机不可用`，所以任何写分区的操作都先在真机验证、再保留可回退镜像（见 [P0 EDL 结论](docs/p0-edl-rescue.md)）。
+
+## 手机界面（Omamobile shell）
+
+Hyprland 只是合成器，界面来自 Omamobile 的 `omamobile-shell`：主屏 4×6 图标网格与时钟、应用抽屉、状态栏、手势条、squeekboard 屏键。桌面形态的 waybar + foot 已经不再启动。
+
+| 项 | 状态 |
+| --- | --- |
+| 来源 | `pkgs.omamobile.org` 与 `pkgs.omarchy.org` 的 `stable/aarch64`，`omamobile-shell 0.2.189` + `omarchy 4.5.0-3` + `omamobile-omarchy 0.1.68`（42 个上游补丁全部 applied） |
+| 跳过 | `sddm`、`networkmanager`、`xdg-desktop-portal-gnome`、桌面主题与安全助手包：本机直接由 systemd 单元起会话，没有显示管理器和无线驱动 |
+| 启动桥 | `/usr/local/bin/uwsm-app` shim：会话不是 uwsm 拉起的，`app.slice` 不存在，原版会让每个应用都启动失败 |
+| 渲染 | 面板无 GPU 驱动，llvmpipe + `QT_QUICK_BACKEND=software` |
+| 配置 | Omarchy 骨架（`~/.config/hypr`）+ `monitors.lua`（DSI-1 scale 2）+ `phone.lua`（窗口规则、状态栏、触摸手势）；主屏布局是 `~/.config/omamobile/home.json` |
+
+整套安装固化成 [scripts/install-omamobile-shell.sh](scripts/install-omamobile-shell.sh)，在设备上以 root 运行且幂等；[scripts/build-rootfs-image.sh](scripts/build-rootfs-image.sh) 会把同一批静态文件放进镜像。细节、坑与验证见 [P5 第十二轮](docs/p5-systemd-tail.md#第十二轮手机化界面omamobile-shell)。
 
 ## 为什么是“镜像交换”而不是 kexec
 
@@ -62,6 +77,7 @@ adb shell su -c 'sh /data/adb/apollo/apollo-boot-menu.sh --stash-only'
 
 ```
 boot/       启动镜像构建（AOSP boot header 复用原 DTB）
+desktop/    手机壳的配置、launcher 桥与主屏种子（omamobile）
 initramfs/  持久 initramfs、dispatch、选择逻辑
 kernel/     内核配置审计与补丁（挂载接口、spawn、kexec 尝试）
 menu/       Anthen's Menu 源码与字体/图形生成
@@ -81,6 +97,10 @@ ssh root@<device> 'sh /root/menu/build.sh'
 # 根镜像（WSL2，root）
 sudo scripts/build-rootfs-image.sh --tarball <arch-arm-tar> --output <img> \
     --menu-binary <apollo-menu> --android-boot <boot.img>
+
+# 手机壳（在设备上以 root 运行，幂等；需要外网与准确时钟）
+scp -r scripts/install-omamobile-shell.sh desktop/omamobile root@<device>:/root/
+ssh root@<device> 'sh /root/install-omamobile-shell.sh --assets /root/omamobile'
 
 # 测试
 python -m unittest discover -s tests

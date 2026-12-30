@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "grid": {
+    "columns": 4,
+    "rows": 6
+  },
+  "home": 0,
+  "nextId": 21,
+  "pages": [
+    {
+      "items": [
+        {
+          "id": "w1",
+          "kind": "widget",
+          "type": "clock",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "config": {
+            "timeFormat": "",
+            "dateFormat": "dddd d MMMM"
+          }
+        },
+        {
+          "id": "a2",
+          "kind": "app",
+          "app": "omamobile-agent",
+          "x": 0,
+          "y": 2,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a3",
+          "kind": "app",
+          "app": "omacam",
+          "x": 1,
+          "y": 2,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a4",
+          "kind": "app",
+          "app": "cmake-gui",
+          "x": 2,
+          "y": 2,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a5",
+          "kind": "app",
+          "app": "org.omamobile.Contacts",
+          "x": 3,
+          "y": 2,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a6",
+          "kind": "app",
+          "app": "org.gnome.Loupe",
+          "x": 0,
+          "y": 3,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a7",
+          "kind": "app",
+          "app": "org.gnome.Maps",
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a8",
+          "kind": "app",
+          "app": "org.omamobile.Messages",
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a9",
+          "kind": "app",
+          "app": "org.omamobile.Phone",
+          "x": 3,
+          "y": 3,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a10",
+          "kind": "app",
+          "app": "qv4l2",
+          "x": 0,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a11",
+          "kind": "app",
+          "app": "qvidcap",
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a12",
+          "kind": "app",
+          "app": "org.omamobile.Settings",
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a13",
+          "kind": "app",
+          "app": "foot",
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a14",
+          "kind": "app",
+          "app": "omamobile-update",
+          "x": 0,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a15",
+          "kind": "app",
+          "app": "uuctl",
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a16",
+          "kind": "app",
+          "app": "vim",
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "id": "a17",
+          "kind": "app",
+          "app": "xgps",
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "id": "a18",
+          "kind": "app",
+          "app": "xgpsspeed",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "id": "w19",
+          "kind": "widget",
+          "type": "media",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 1,
+          "config": {}
+        },
+        {
+          "id": "w20",
+          "kind": "widget",
+          "type": "battery",
+          "x": 0,
+          "y": 1,
+          "w": 2,
+          "h": 1,
+          "config": {}
+        }
+      ]
+    }
+  ]
+}

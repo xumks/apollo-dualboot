@@ -339,3 +339,71 @@ Hyprland 0.57.2（Aquamarine 0.16.0）已安装并能进入事件循环，但 Aq
 - **只更新内核/initramfs**（运行 Omarchy 时）：`apollo-menu-install --image /boot/menu-boot.img`。
 - **菜单彻底丢失且进不了系统**：`tools/restore-menu-fastboot.sh`。
 - **回退成纯 LineageOS**：`fastboot flash boot backups/20261228T032658Z/boot.img`。
+
+## 第十二轮：手机化界面（Omamobile shell）
+
+### 为什么换
+
+第九轮之后的桌面是 Hyprland + waybar + foot：能跑，但形态是桌面——顶上一条状态栏，下面一个终端窗口，应用要靠键位或命令行启动。设备是手机，要求是“像安卓那样有图标”。自己写一个 GTK 图标启动器试过一版（`desktop/apollo-home.c`，图标网格 + 底部 home 胶囊），能点开应用，但抽屉、状态栏、手势、屏键都要自己补，等于重做一个手机壳。最终改为移植 [Omamobile](https://github.com/derekross/omarchy-mobile) 的 `omamobile-shell`：那是 Omarchy 的手机壳，本身就是主屏图标网格 + 应用抽屉 + 手势条 + 状态栏 + squeekboard 屏键。
+
+`apollo-home.c` 因此删除，它的图标网格已被 shell 自带的主屏取代。
+
+### 两个仓库和安装
+
+```sh
+# /etc/pacman.conf 追加
+[omamobile]
+Server = https://pkgs.omamobile.org/stable/$arch
+[omarchy]
+Server = https://pkgs.omarchy.org/stable/$arch
+```
+
+密钥环 `omarchy-keyring`、`omamobile-keyring` 从各自仓库的 `…/aarch64/<name>.db` 里读 `%FILENAME%` 取得，`pacman -U` 装入后 `pacman-key --populate omarchy omamobile`。仓库目录不允许列目录，所以脚本按这个办法取文件名，而不写死版本号。
+
+一次 `pacman -S --assume-installed … omamobile-shell` 拉入 167 个包、230 MiB，含 `omarchy 4.5.0-3`、`omamobile-omarchy 0.1.68`（42 个上游补丁全部 applied）、`quickshell`、`qt6-declarative`、`squeekboard`、`wtype`、`uwsm`、`omamobile-apps/settings/owl-widgets`。
+
+跳过依赖的原因（`--assume-installed`）：
+
+| 跳过 | 原因 |
+| --- | --- |
+| `sddm` | 会话由 systemd 单元直接拉起，本机没有显示管理器，也不该有 |
+| `networkmanager` | 本机网络是 networkd + USB NCM，没有无线驱动 |
+| `xdg-desktop-portal-gnome` | 用 Hyprland 自己的 portal |
+| `omarchy-themes-intros/backgrounds`、`omarchy-security-functions` | 桌面专用主题/安全助手，手机壳不用 |
+
+这些包只在对应功能被触发时才需要，桌面与主屏不涉及。
+
+### 三处必须改的地方
+
+1. **`uwsm-app` shim**。omamobile 通过 `uwsm-app` 启动每个应用，让它在会话的 `app-graphical.slice` 下得到独立 scope。本机会话不是 uwsm 拉起的（没有登录管理器，Hyprland 由 systemd 单元直接启动），`app.slice` 不存在，点图标只得到 `Unit app.slice failed to load properly`，应用永远起不来。`/usr/local/bin/uwsm-app` 改成丢弃选项后直接 `exec`，与 shell 在没装 uwsm-app 时的回退行为一致。
+2. **Qt 后端**。面板没有 GPU 驱动，走 llvmpipe；`/usr/lib/omamobile/shell-env.d/10-apollo.conf` 里设 `QT_QUICK_BACKEND=software`，否则 Qt Quick 的 OpenGL 路径会卡住。
+3. **会话单元**。`apollo-hypr.service` 增加 `Environment=OMARCHY_PATH=/usr/share/omarchy`（用户配置靠它找发行版默认值）、`Requires/After=user@1001.service`（`/run/user/1001` 由 systemd 重建，否则 Wayland socket 消失）、`ExecStart=/usr/bin/dbus-run-session -- /usr/bin/Hyprland`（Omarchy 的辅助工具要会话总线）。
+
+### 配置与主屏
+
+- `~/.config/hypr/` 换成 Omarchy 的骨架（`/usr/share/omarchy/config/hypr/*.lua`），`monitors.lua` 设 DSI-1 scale 2、`Virtual-1` 关闭，`looknfeel.lua` 末尾 `dofile("/usr/share/omamobile/shell/hypr/phone.lua")` 加载手机规则（窗口规则、状态栏、触摸手势）。旧的独立配置留成 `hyprland.apollo.lua`。
+- `~/.config/omamobile/home.json` 是主屏布局：4 列 × 6 行，首页 clock 小组件 + 16 个应用图标，后面是溢出页与 media/battery 页。
+- `omamobile-setup-user --adopt` 补齐 shell 的 profile、插件链接和一次性步骤；`omarchy-theme-set tokyo-night` 设主题（需要 `OMARCHY_PATH`，否则报 “theme does not exist”）。
+
+### 实测
+
+| 观察 | 结果 |
+| --- | --- |
+| 主屏 | 图标网格 + 顶部时钟，触摸点图标即启动 |
+| 应用全屏 | 点 Foot 得到全屏 540×1112 逻辑分辨率终端，顶部状态栏、底部手势条都在 |
+| 返回 | 关闭窗口后回到应用抽屉，再从抽屉可再开应用 |
+| 会话 | `systemctl is-system-running` running，失败单元 0；`/run/user/1001` 由 `user@1001.service` 持有 |
+
+截图在本地 `artifacts/p5-evidence/desktop-hypr/omarchy-phone-2.png`（主屏）、`omarchy-phone-app2.png`（应用全屏）、`omarchy-phone-3.png`（抽屉），`artifacts/` 不入库。
+
+### 已知缺口
+
+- 图标里混着 `qv4l2`、`qvidcap`、`uuctl`、`xgps`、`cmake-gui` 这类随包带进来的开发工具，主屏可读性一般；换图标只需改 `home.json`。
+- 首次登录会弹 “Setup Wi-Fi / Git” 之类的引导提示，本机没有无线也没有 git 身份，可以直接关掉。
+- `omatel-agent.service` 无法启用，原因与 `uwsm-app` 相同（`app.slice` 不存在）；它只影响 AI 助手入口，登录时会再试一次。
+
+### 固化
+
+- [scripts/install-omamobile-shell.sh](../scripts/install-omamobile-shell.sh)：在设备上执行的幂等安装器——加仓库、装密钥环、装包、写 shim 与 shell-env、装 Hyprland 骨架并适配面板、改会话单元、跑用户设置、种子主屏。已在本机连跑两次，第二次逐项 no-op。
+- [scripts/build-rootfs-image.sh](../scripts/build-rootfs-image.sh) 现在把同样的静态文件（`desktop/omamobile/`）放进镜像，并在 tarball 里带 omarchy 时直接铺骨架配置。
+- 前提：pacman 需要外网与准确时钟。本机的通道是主机 HTTP 代理 + `ssh -R 3128:localhost:3128`，设备内先 `date -u -s`，否则 TLS 报证书未生效。

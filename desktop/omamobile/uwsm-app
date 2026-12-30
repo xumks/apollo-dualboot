@@ -1,0 +1,19 @@
+#!/bin/sh
+# Launch path for the home screen on this device.
+#
+# Omamobile starts every app through uwsm-app so that each one gets its own
+# systemd scope under the session's app-graphical.slice. This session is not
+# started by uwsm (the persistent image boots Hyprland from a system unit and
+# has no login manager), so that scope tree does not exist and uwsm-app fails
+# with "Unit app.slice failed to load properly": apps then never start. This
+# shim keeps the same command line and starts the app directly, which is the
+# same fallback the launcher takes when uwsm-app is not installed.
+set -u
+while [ $# -gt 0 ]; do
+    case $1 in
+        --) shift; break ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+exec "$@"
