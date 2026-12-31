@@ -96,8 +96,9 @@ say '== phone apps'
 # the ordinary phone apps the home screen expects, plus the Yaru icon theme the
 # Omarchy themes name: without it every themed icon draws as an empty tile.
 pacman -S --noconfirm --needed chromium gnome-calculator gnome-clocks \
-    gnome-calendar amberol gnome-text-editor yaru-icon-theme
-say "  $(pacman -Q chromium gnome-calculator gnome-clocks gnome-calendar amberol gnome-text-editor yaru-icon-theme | cut -d' ' -f1 | tr '\n' ' ')"
+    gnome-calendar amberol gnome-text-editor yaru-icon-theme \
+    noto-fonts-cjk bluez-utils
+say "  $(pacman -Q chromium gnome-calculator gnome-clocks gnome-calendar amberol gnome-text-editor yaru-icon-theme noto-fonts-cjk bluez-utils | cut -d' ' -f1 | tr '\n' ' ')"
 
 say '== launcher bridge'
 # omamobile starts apps through uwsm-app, which belongs to a uwsm-started session.
