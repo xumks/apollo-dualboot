@@ -1,0 +1,23 @@
+#!/bin/sh
+# Apollo shim: the Omamobile shell drives the rear flash LED as "white:torch",
+# the name it has on the phones the shell was written for.  On Apollo the flash
+# is /sys/class/leds/wled_torch (qcom,spmi-flash) and no "white:torch" device
+# exists, so the quick-settings torch tile reported "No torch" and stayed grey.
+# Rewrite only that device name and hand everything else to the real tool.
+real=/usr/bin/brightnessctl
+[ -x "$real" ] || exit 127
+
+tmp=$(mktemp) || exit 1
+for arg in "$@"; do
+    case "$arg" in
+        --device=white:torch|white:torch) arg=${arg/white:torch/wled_torch} ;;
+        --device=white:flash|white:flash) arg=${arg/white:flash/wled_flash} ;;
+    esac
+    printf '%s\n' "$arg" >> "$tmp"
+done
+set --
+while IFS= read -r line; do
+    set -- "$@" "$line"
+done < "$tmp"
+rm -f "$tmp"
+exec "$real" "$@"

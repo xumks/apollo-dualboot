@@ -44,7 +44,7 @@ done
 
 [ "$(id -u)" -eq 0 ] || fail 'must run as root on the device'
 [ -n "$ASSETS" ] || fail 'required: --assets <dir with the desktop/omamobile files>'
-for f in uwsm-app 10-apollo.conf home.json monitors.lua; do
+for f in uwsm-app 10-apollo.conf home.json monitors.lua brightnessctl; do
     [ -f "$ASSETS/$f" ] || fail "missing asset: $ASSETS/$f"
 done
 [ -f /home/apollo/.config/hypr/hyprland.lua ] || say 'note: no Hyprland config yet; the session unit is rewritten but nothing starts it'
@@ -107,7 +107,12 @@ say '== launcher bridge'
 # which is the same fallback the shell takes when uwsm-app is absent.
 install -Dm755 "$ASSETS/uwsm-app" /usr/local/bin/uwsm-app
 install -Dm644 "$ASSETS/10-apollo.conf" /usr/lib/omamobile/shell-env.d/10-apollo.conf
-say '  /usr/local/bin/uwsm-app, /usr/lib/omamobile/shell-env.d/10-apollo.conf'
+# The quick-settings torch tile talks to the flash LED as "white:torch", the name
+# it has on the phones the shell was written for.  On Apollo the flash is
+# wled_torch, so the tile reported "No torch" and stayed grey; this shim rewrites
+# that one device name and leaves every other brightnessctl call alone.
+install -Dm755 "$ASSETS/brightnessctl" /usr/local/bin/brightnessctl
+say '  /usr/local/bin/uwsm-app, /usr/local/bin/brightnessctl, /usr/lib/omamobile/shell-env.d/10-apollo.conf'
 
 say '== Hyprland configuration'
 install -d -o apollo -g apollo /home/apollo/.config/hypr /home/apollo/.config/omamobile
@@ -134,6 +139,23 @@ LUA
     chown apollo:apollo "$HYPR/looknfeel.lua"
 fi
 say '  monitors.lua and looknfeel.lua adapted to the panel'
+
+say '== on-screen keyboard'
+# The shell's keyboard tile drives squeekboard over sm.puri.OSK0, so the session
+# has to start it.  Squeekboard speaks input-method-v2, which Hyprland implements,
+# so a plain exec at session start is enough and the system IME path then shows it
+# when a text field takes focus.
+AUTOSTART=/home/apollo/.config/hypr/autostart.lua
+if ! grep -q 'squeekboard' "$AUTOSTART" 2>/dev/null; then
+    install -o apollo -g apollo -m 644 /dev/null "$AUTOSTART" 2>/dev/null || true
+    cat >> "$AUTOSTART" <<'LUA'
+
+-- Apollo: the keyboard tile toggles squeekboard over sm.puri.OSK0.
+o.launch_on_start("squeekboard")
+LUA
+    chown apollo:apollo "$AUTOSTART"
+fi
+say "  $AUTOSTART launches squeekboard"
 
 say '== session unit'
 UNIT=/etc/systemd/system/apollo-hypr.service
